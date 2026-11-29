@@ -26,5 +26,11 @@ export const ICONS = {
     PROFILE: svg(`
         <circle cx="12" cy="7" r="4"/>
         <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
-    `)
+    `),
+
+    USER_IMAGE: svg(`
+        <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662" />
+        <circle cx="12" cy="10" r="3" />
+        <circle cx="12" cy="12" r="10" />
+        `),
 };

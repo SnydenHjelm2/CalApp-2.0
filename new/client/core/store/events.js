@@ -27,8 +27,10 @@ export const EVENTS = {
     POPUP: {
         OPEN: {
             EVENT: "popup::open::event",
+            EDIT_EVENT: "popup::open::editevent",
+            CANCEL_EVENT: "popup::open::cancelevent",
+            INVITE_PEOPLE: "popup::open::invitetoevent",
             NEW_EVENT: "popup::open::newevent",
-            EDIT_EVENT: "popup::open::editevet",
             CAL: "popup::open::cal"
         },
         CLOSE: {

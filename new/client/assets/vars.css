@@ -1,16 +1,26 @@
 :root {
+    /*fonts*/
+    --font-family: Verdana, Geneva, Tahoma, sans-serif;
+
     --font-size-system: 12px;
-    --font-size-button: 16px;
+    --font-size-button: 14px;
     --font-size-title: 16px;
 
+    /*colors*/
     --background-color: rgba(217, 217, 217);
     --nav-color: rgba(223, 197, 171);
     --active-color: black;
     --inactive-color: rgba(180, 180, 180);
     --accent-background-color: rgba(196, 196, 196);
+    --card-background-color: rgb(255 255 255 / 0.85);
     --shadow-color: rgba(0, 0, 0, 0.5);
 
-    --font-family: Verdana, Geneva, Tahoma, sans-serif;
+    /*decorations*/
+    --shadow: 1px 1px 6px -1px rgba(0, 0, 0, 0.5);
+
+    /*sizes*/
+    --distance-module: 16px;
+    --distance-module-small: 8px;
 }
 
 html,

@@ -10,3 +10,5 @@ import { PubSub } from "./core/store/pubsub.js";
 import { AppRoot } from "./views/app/ApptRoot.js";
 import { BottomNav } from "./views/app/Nav/BottomNav.js";
 import { TopBar } from "./views/app/Top/TopBar.js";
+
+import {EventCard} from "./views/app/Event-card/EventCard.js"

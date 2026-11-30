@@ -52,7 +52,6 @@ export class LoginRegister extends HTMLElement {
             await apiRequest("login", `users?email=${data.email}&pwd=${data.pwd}`);
         });
         PubSub.subscribe(EVENTS.AUTH.LOGIN.SUCCESS, (data) => {
-            this.shadowRoot.querySelector(".lr-status").textContent = "Success!";
             console.log(data);
         });
         PubSub.subscribe(EVENTS.AUTH.LOGIN.FAILED, (data) => {

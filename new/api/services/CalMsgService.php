@@ -44,6 +44,11 @@ class CalMsgService
         return $db->getAll();
     }
 
+    public static function getByCal($cal) {
+        $db = new DBAccess("cal_msgs");
+        return array_values(array_filter($db->getAll(), fn($x) => $x["calId"] === $cal));
+    }
+
     /* --- POST ---- */
     public static function create($input)
     {

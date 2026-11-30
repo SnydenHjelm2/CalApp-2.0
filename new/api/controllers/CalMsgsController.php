@@ -14,6 +14,8 @@ class CalMsgsController {
 
             try {
                 if(isset($input["calId"], $input["actor"])) return Response::send(CalMsgService::getSpecific($input), 200);
+
+                if(isset($input["calId"])) return Response::send(CalMsgService::getByCal($input["calId"]), 200);
             } catch (Exception $exc) {
                 return Response::send($exc->getMessage(), 404);
             }

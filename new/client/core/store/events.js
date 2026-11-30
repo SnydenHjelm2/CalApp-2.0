@@ -52,7 +52,8 @@ export const EVENTS = {
             FAILED: "auth::register::failed",
             PENDING: "auth::register::pending",
             START: "auth::register::start",
-        }
+        },
+        LOGOUT: "auth::logout"
     },
     FILTER: {       // Används för <filter-bar>
         HOME: {
@@ -81,12 +82,22 @@ export const EVENTS = {
             REQUEST: "filter::people::request"
         }
 
-    },
-    SEARCH: {
-        CALENDARS: "search::calendars",
-        EVENTS: "search::events",
-        USERS: "search::users"
 
-    }
-    
+
+
+
+
+
+
+
+
+    },
+    COMPONENT: {
+        LOGIN_REGISTER: {
+            NAVIGATE: {
+                LOGIN: "component::login-register::navigate::login",
+                REGISTER: "component::login-register::navigate::register",
+            }
+        }
+    }    
 }

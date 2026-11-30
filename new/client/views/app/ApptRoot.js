@@ -4,7 +4,7 @@ import { EVENTS } from "../../core/store/events.js";
 import { PubSub } from "../../core/store/pubsub.js";
 import { store } from "../../core/store/store.js";
 
-const VIEW_COMPONENT_TAGS = {
+const VIEW_COMPONENT_TAGS = {               /* eventName "view::cals"  componentTag: "cals-view"    */
     [EVENTS.VIEW.HOME]: "home-view",
     [EVENTS.VIEW.CALS]: "cals-view",
     [EVENTS.VIEW.SEARCH]: "search-view",
@@ -29,9 +29,7 @@ export class AppRoot extends HTMLElement {
             <link rel="stylesheet" href="views/app/app.css">
 
                 <top-bar></top-bar>
-                <main id="content">
-                    <filter-bar filterGroup="HOME"></filter-bar>
-                </main>
+                <main id="content"></main>
                 <bottom-nav></bottom-nav>
         `;
 
@@ -39,13 +37,24 @@ export class AppRoot extends HTMLElement {
     }
 
     sub() {
-        // PRENUMERERAR FÖR VARJE VIEW (se lista ^)
+        /*  eventName "view::cals"  
+            componentTag: "cals-view" */
         for (const [eventName, componentTag] of Object.entries(VIEW_COMPONENT_TAGS)) {
-            PubSub.subscribe(eventName, () => this.renderContentView(componentTag));
+            PubSub.subscribe(eventName, () => this.renderContentView(componentTag)) // När view::x publiceras - skapa/sätt komponent i main
         }
 
         //LOGIN
         PubSub.subscribe(EVENTS.AUTH.LOGIN.SUCCESS, () => { // LYSSNAR PÅ OM LOGIN SUCESS
+            this.style.display = "grid";
+
+            const state = store.getState();
+            const name = state.user.name.split(" ");
+
+            const initials = name[0][0] + "." + name[1][0];
+            console.log(initials);
+
+            this.shadowRoot.querySelector("top-bar").shadowRoot.querySelector("#initials").textContent = `${initials.toUpperCase()}`
+
             this.pubevent(EVENTS.VIEW.HOME);
         });
     }
@@ -64,6 +73,7 @@ export class AppRoot extends HTMLElement {
     }
 
 
+    /* viewComponentTag är vad komponten som skall visas heter - <cals-view> etc */
     renderContentView(viewComponentTag) {
         if (viewComponentTag == this.currentViewComponentTag) return;
 

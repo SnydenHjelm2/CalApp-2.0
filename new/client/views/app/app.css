@@ -1,6 +1,6 @@
 :host {
     position: relative;
-    display: grid;
+    display: none;
 
     grid-template-rows: 7% 1fr;
     height: 100dvh;
@@ -25,3 +25,4 @@ bottom-nav {
     height: 60px;
     z-index: 9999;
 }
+

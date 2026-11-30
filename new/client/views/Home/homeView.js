@@ -15,10 +15,9 @@ export class homeView extends HTMLElement {
         // Hämta data från store (om den behövs)
         this.data = store.getState();
 
+        //Hämtar alla filter samt sätter default aktivt filter till upcomin
         this.filters = EVENTS.FILTER.HOME;
-        this.activeFilter = "filter::home::upcoming";
-
-        this.unsubscribers = [];
+        this.activeFilter = EVENTS.FILTER.HOME.UPCOMING;
 
         // CSS
         this.shadowRoot.innerHTML = `
@@ -51,31 +50,23 @@ export class homeView extends HTMLElement {
 
     sub() {
         // Lyssna när användaren väljer Upcoming
-        this.unsubscribers.push(
-            PubSub.subscribe(EVENTS.FILTER.HOME.UPCOMING, () => {
-                this.handleFilterChange(EVENTS.FILTER.HOME.UPCOMING);
-            })
-        );
+        PubSub.subscribe(EVENTS.FILTER.HOME.UPCOMING, () => {
+            this.handleFilterChange(EVENTS.FILTER.HOME.UPCOMING);
+        });
 
         // Lyssna när användaren väljer Invited
-        this.unsubscribers.push(
-            PubSub.subscribe(EVENTS.FILTER.HOME.INVITED, () => {
-                this.handleFilterChange(EVENTS.FILTER.HOME.INVITED);
-            })
-        );
+        PubSub.subscribe(EVENTS.FILTER.HOME.INVITED, () => {
+            this.handleFilterChange(EVENTS.FILTER.HOME.INVITED);
+        });
 
         // Lyssna när användaren väljer Hosting
-        this.unsubscribers.push(
-            PubSub.subscribe(EVENTS.FILTER.HOME.HOSTING, () => {
-                this.handleFilterChange(EVENTS.FILTER.HOME.HOSTING);
-            })
-        );
+        PubSub.subscribe(EVENTS.FILTER.HOME.HOSTING, () => {
+            this.handleFilterChange(EVENTS.FILTER.HOME.HOSTING);
+        });
     }
 
     handleFilterChange(eventName) {
         this.activeFilter = eventName;
-
-        console.log("HomeView mottog filter:", eventName);
 
         // Skicka vidare valt filter till EventList
         this.pubevent(EVENTS.EVENT_LIST.HOME.FILTER, {
@@ -87,14 +78,8 @@ export class homeView extends HTMLElement {
         PubSub.publish(eventName, data, true);
     }
 
-    unsubscribe() {
-        this.unsubscribers.forEach(unsubscribe => unsubscribe());
-
-        this.unsubscribers = [];
-    }
-
     disconnectedCallback() {
-        this.unsubscribe();
+
     }
 }
 

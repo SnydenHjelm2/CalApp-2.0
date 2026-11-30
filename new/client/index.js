@@ -13,3 +13,4 @@ import { TopBar } from "./views/app/Top/TopBar.js";
 
 import {EventCard} from "./views/app/Event-card/EventCard.js"
 import {EventEdit} from "./views/app/Event-edit/EventEdit.js"
+import { FilterBar } from "/components/FilterBar/FilterBar.js";

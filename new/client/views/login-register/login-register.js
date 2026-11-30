@@ -66,6 +66,7 @@ export class LoginRegister extends HTMLElement {
         });
         PubSub.subscribe(EVENTS.AUTH.LOGOUT, () => {
             localStorage.removeItem("user");
+            store.resetState(true);
             this.visibility("flex");
         });
     }

@@ -29,40 +29,46 @@ export class FilterBar extends HTMLElement {
         this.shadowRoot.innerHTML = `
             <link rel="stylesheet" href="/components/FilterBar/FilterBar.css">
 
-                ${Object.entries(this.filters).map(([key, eventName], index) => `
-                    <button data-event="${eventName}" class="${index === 0 ? "active" : ""}">
-                        ${key.toLocaleLowerCase()}
-                    </button>
-                `).join("")}
+            ${Object.entries(this.filters).map(([key, eventName], index) => `               
+                <button data-event="${eventName}" class="${index === 0 ? "active" : ""}">
+                    ${key.toLocaleLowerCase()}
+                </button>
+            `).join("")}
         `;
-
+        /* 
+                key får filters key, exempelvis UPCOMING.
+                eventName får motsvarande value - exempelvis filter::home::upcoming
+        */
     }
 
     connectedCallback() {
-        const activeView = this.getAttribute("filterGroup"); // Ex: SEARCH, filterGroup="SEARCH"
-        console.log(activeView);
-        this.setAttribute("class", "filter-bar");
+        const activeView = this.getAttribute("filterGroup"); //  filterGroup="SEARCH" --> för att veta
+        console.log("VIEW JUST NU: " + activeView);
 
-        this.filters = EVENTS.FILTER[activeView];
+        this.filters = EVENTS.FILTER[activeView]; // ex: filters = HOME
+        /* FILTER: { 
+            HOME: {
+                UPCOMING: "filter::home::upcoming",
+                INVITED: "filter::home::invited",
+                HOSTING: "filter::home::hosting",
+        },*/
         this.render();
         this.sub();
 
         this.shadowRoot.addEventListener("click", this.onClick);
 
-        const firstEvent = Object.values(this.filters)[0];
+        const firstEvent = Object.values(this.filters)[0]; // ex: UPCOMING "filter::home::upcoming"
         if (firstEvent) {
-            this.pubevent(firstEvent);
+            this.pubevent(firstEvent); // Pubbar event när filter-bar laddar in
         }
     }
     disconnectedCallback() {
         this.shadowRoot.removeEventListener("click", this.onClick);
-
     }
-
 
     sub() {
         for (const [key, eventName] of Object.entries(this.filters)) {
-            PubSub.subscribe(eventName, () => this.setActiveButton(eventName));
+            PubSub.subscribe(eventName, () => this.setActiveButton(eventName)); // Markera knapp
         }
 
         //LOGIN
@@ -70,8 +76,6 @@ export class FilterBar extends HTMLElement {
             this.pubevent(EVENTS.VIEW.HOME);
         });
     }
-
-
 
 
     onClick = (event) => {
@@ -90,7 +94,7 @@ export class FilterBar extends HTMLElement {
     setActiveButton(activeEventName) {
         const buttons = this.shadowRoot.querySelectorAll("button[data-event]");
 
-        for (const butt of buttons) {
+        for (const butt of buttons) {   // För varje knapp, toggla class "active" OM attr "data-event" är samma som parametern ("filter::x::x")
             const isActive = butt.dataset.event === activeEventName;
             butt.classList.toggle("active", isActive);
         }

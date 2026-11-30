@@ -26,12 +26,16 @@ export class BottomNav extends HTMLElement {
                         </button>
                 `).join("")}
             `;
+        /* 
+            key får EVENTS.VIEW key, exempelvis CALS.
+            eventName får motsvarande value - exempelvis view::cals
+        */
     }
 
     sub() {
         Object.values(EVENTS.VIEW).forEach((eventName) => {
             PubSub.subscribe(eventName, () => {
-                this.setActiveButton(eventName);
+                this.setActiveButton(eventName);  // När view::x publiceras - markera ikon/knapp
             })
         })
     }
@@ -47,7 +51,7 @@ export class BottomNav extends HTMLElement {
         const button = event.target.closest("button[data-event]");
         if (!button) return;
 
-        this.pubevent(button.dataset.event);
+        this.pubevent(button.dataset.event); // --> "view::x" --> 
     }
 
     //MARKERAR KNAPP SOM ÄR TRYCKT

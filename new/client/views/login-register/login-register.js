@@ -158,7 +158,20 @@ export class LoginRegister extends HTMLElement {
 
         //users_users
         let users_users = await apiRequest("prepare::users_users", `users_users?userId=${user.id}`);
+        console.log(users_users);
         state.users_users = users_users.body;
+
+        //cal_msgs
+        let cal_msgs = [];
+        for (let cal of calendars) {
+            let result = await apiRequest("prepare::cal_msgs", `cal_msgs?calId=${cal.id}`);
+            cal_msgs = [...cal_msgs, ...result.body];
+        }
+        state.cal_msgs = cal_msgs;
+
+        //priv_msgs
+        let priv_msgs = await apiRequest("prepare::priv_msgs", `priv_msgs?userId=${user.id}`);
+        state.priv_msgs = priv_msgs.body;
 
         store.setState(state);
     }

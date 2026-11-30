@@ -1,7 +1,7 @@
 
-import { EVENTS } from "../../../core/store/events.js";
-import { PubSub } from "../../../core/store/pubsub.js";
-import { store } from "../../../core/store/store.js";
+import { EVENTS } from "../../core/store/events.js";
+import { PubSub } from "../../core/store/pubsub.js";
+import { store } from "../../core/store/store.js";
 
 
 export class TopBar extends HTMLElement {

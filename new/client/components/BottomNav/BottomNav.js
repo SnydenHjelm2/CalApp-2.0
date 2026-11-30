@@ -1,7 +1,7 @@
-import { EVENTS } from "../../../core/store/events.js";
-import { PubSub } from "../../../core/store/pubsub.js";
-import { store } from "../../../core/store/store.js";
-import { ICONS } from "../icons.js";
+import { EVENTS } from "../../core/store/events.js";
+import { PubSub } from "../../core/store/pubsub.js";
+import { store } from "../../core/store/store.js";
+import { ICONS } from "../../views/app/icons.js";
 
 
 export class BottomNav extends HTMLElement {
@@ -53,7 +53,7 @@ export class BottomNav extends HTMLElement {
     //MARKERAR KNAPP SOM ÄR TRYCKT
     setActiveButton(activeEventName) {
         const buttons = this.shadowRoot.querySelectorAll("button[data-event]");
-        
+
         for (const butt of buttons) {
             const isActive = butt.dataset.event === activeEventName;
             butt.classList.toggle("active", isActive);

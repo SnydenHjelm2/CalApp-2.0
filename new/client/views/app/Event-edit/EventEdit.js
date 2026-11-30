@@ -1,0 +1,83 @@
+
+import { textButton } from "../../../components/text-button/textButton.js";
+
+import { PubSub } from "../../../core/store/pubsub.js";
+import { store } from "../../../core/store/store.js";
+import { EVENTS } from "../../../core/store/events.js";
+
+
+export class EventEdit extends HTMLElement {
+
+    constructor() {
+        super();
+        this.attachShadow({ mode: "open" });
+        this.sub();
+
+        //Optional if needed
+        this.data = store.getState();
+
+        this.cssPathMain = "assets/vars.css";
+        this.cssPathComponent = "views/app/Event-edit/EventEdit.css";
+
+
+        this.render();
+    }
+
+    async render() {
+        const html = await((await fetch("views/app/Event-edit/draft.html")).text());
+        console.log(html);
+        
+        this.shadowRoot.innerHTML = `
+            <link rel="stylesheet" href=${this.cssPathMain}>
+            <link rel="stylesheet" href=${this.cssPathComponent}>
+
+            ${html}
+            `;
+
+            
+         
+            this.shadowRoot.addEventListener("click", (e) =>{
+                console.log(e.target);
+                this.pub(e)
+            })
+
+}
+
+    sub() {
+        PubSub.subscribe(EVENTS.POPUP.OPEN.EDIT_EVENT, () =>{
+            this.render();
+        })
+    }
+    pub(event){
+        console.log(event.target.dataset.event);
+
+        switch(event.target.dataset.event){
+            case "submit":
+            
+            let formData = new FormData(this.shadowRoot.getElementById("event-edit-form"))
+            console.log(formData.entries);
+
+            store.setState()
+            PubSub.publish(EVENTS.POPUP.CLOSE.EDIT_EVENT, null)
+            break
+
+            case "close":
+            PubSub.publish(EVENTS.POPUP.CLOSE.EDIT_EVENT, null)
+            break
+            
+        }
+        
+    }
+
+    connectedCallback() {
+        // this.shadowRoot.addEventlistener("click", (e) => {
+        //     let type = this.getAttribute("type");
+        //     if (type === "create") this.create();
+        // });
+    }
+
+    disconnectedCallback() {}
+
+}
+window.customElements.define("event-edit", EventEdit)
+//home-view event-edit

@@ -12,3 +12,7 @@
 .lr-switch {
     text-decoration: underline;
 }
+
+.lr-switch:hover {
+    cursor: pointer;
+}

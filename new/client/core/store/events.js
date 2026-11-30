@@ -52,7 +52,8 @@ export const EVENTS = {
             FAILED: "auth::register::failed",
             PENDING: "auth::register::pending",
             START: "auth::register::start",
-        }
+        },
+        LOGOUT: "auth::logout"
     },
     FILTER: {       // Används för <filter-bar>
         HOME: {

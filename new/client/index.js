@@ -1,3 +1,6 @@
+//ROUTER
+import { router } from "./core/router/router.js";
+
 //API
 import { apiRequest } from "./services/api.js";
 
@@ -17,7 +20,10 @@ import { FilterBar } from "/components/FilterBar/FilterBar.js";
 //EVENT components
 import { EventEdit } from "./views/app/Event-edit/EventEdit.js"
 import { EventCard } from "./views/app/Event-card/EventCard.js"
+import { EVENTS } from "./core/store/events.js";
 
 
 const appRoot = document.createElement("app-root");
 document.body.appendChild(appRoot);
+
+router.driver();

@@ -52,14 +52,21 @@ export class LoginRegister extends HTMLElement {
             PubSub.publish(EVENTS.AUTH.LOGIN.PENDING);
             await apiRequest("login", `users?email=${data.email}&pwd=${data.pwd}`);
         });
+        PubSub.subscribe(EVENTS.AUTH.LOGIN.PENDING, () => {
+            this.shadowRoot.querySelector(".lr-status").textContent = "Please wait...";
+        });
         PubSub.subscribe(EVENTS.AUTH.LOGIN.SUCCESS, (data) => {
             console.log(data);
             console.log(store.getState());
-            this.remove();
+            this.visibility("none");
         });
         PubSub.subscribe(EVENTS.AUTH.LOGIN.FAILED, (data) => {
             this.shadowRoot.querySelector(".lr-status").textContent = `Error: ${data.body.error}`;
             console.log(data);
+        });
+        PubSub.subscribe(EVENTS.AUTH.LOGOUT, () => {
+            localStorage.removeItem("user");
+            this.visibility("flex");
         });
     }
 
@@ -128,6 +135,10 @@ export class LoginRegister extends HTMLElement {
         } 
     }
 
+    visibility(type) {
+        this.style.display = type;
+    }
+
     async prepareUser(user) {
         let state = {
             user: {...user},
@@ -175,6 +186,8 @@ export class LoginRegister extends HTMLElement {
         state.priv_msgs = priv_msgs.body;
 
         store.setState(state);
+
+        localStorage.setItem("user", JSON.stringify({email: user.email, pwd: user.pwd}));
     }
 }
 

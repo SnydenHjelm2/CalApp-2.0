@@ -1,5 +1,7 @@
 //Import PubSub and components needed
-import { component } from "../component/component.js";
+import "../../components/filterBar/filterBar.js";
+import "../../components/searchBar/searchBar.js";
+import "../../components/eventList/eventList.js";
 import { PubSub } from "../core/store/pubsub.js";
 import { store } from "../core/store/store.js";
 import { events } from "../core/store/events.js";

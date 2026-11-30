@@ -1463,7 +1463,14 @@ const test = {
                 params: null,
                 method: "GET",
                 body: null,
-                desc: "Get all cal_msgs: Missing attributes",
+                desc: "Get all cal_msgs",
+                expected: 200
+            },
+            {   
+                params: "calId=673a1f8b2c4d1",
+                method: "GET",
+                body: null,
+                desc: "Get all cal_msgs by calId",
                 expected: 200
             },
             {

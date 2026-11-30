@@ -19,9 +19,7 @@ export class LoginRegister extends HTMLElement {
             if (data.action === "register") {
                 PubSub.publish(EVENTS.AUTH.REGISTER.SUCCESS, data);
             } else if (data.action === "login") {
-                //set store / get user info here?
                 PubSub.publish(EVENTS.AUTH.LOGIN.SUCCESS, data);
-                //or sub on this event and do it there?
             }
         });
         PubSub.subscribe(EVENTS.API.RESPONSE.RECEIVED.FAILED, (data) => {
@@ -39,9 +37,11 @@ export class LoginRegister extends HTMLElement {
             this.shadowRoot.querySelector(".lr-status").textContent = "Please wait...";
         });
         PubSub.subscribe(EVENTS.AUTH.REGISTER.SUCCESS, (data) => {
-            this.shadowRoot.querySelector(".lr-status").textContent = "Register successfull!";
+            this.shadowRoot.querySelector(".lr-status").textContent = "Register successfull! Redirecting shortly...";
             console.log(data);
-            //möjlig setTimeout som re-directar till login?
+            setTimeout(() => {
+                PubSub.publish(EVENTS.COMPONENT.LOGIN_REGISTER.NAVIGATE.LOGIN, "login");
+            }, 3500);
         });
         PubSub.subscribe(EVENTS.AUTH.REGISTER.FAILED, (data) => {
             this.shadowRoot.querySelector(".lr-status").textContent = `Error: ${data.body.error}`;

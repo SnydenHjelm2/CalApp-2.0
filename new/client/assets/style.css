@@ -1,0 +1,20 @@
+@import './vars.css';
+
+
+.btn-with-text {
+    appearance: none;
+    border: none;
+    font: var(--font-size-button) var(--font-family); 
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 25px;
+    background-color: var(--accent-background-color);
+    color: black;
+    box-shadow: 0 2px 4px var(--shadow-color);
+}
+
+.btn-with-text:hover { filter: brightness(1.08); }
+.btn-with-text:disabled { opacity: 0.5; cursor: not-allowed; }
+
+:host { display: inline-block; }

@@ -55,6 +55,7 @@ export class LoginRegister extends HTMLElement {
         PubSub.subscribe(EVENTS.AUTH.LOGIN.SUCCESS, (data) => {
             console.log(data);
             console.log(store.getState());
+            this.remove();
         });
         PubSub.subscribe(EVENTS.AUTH.LOGIN.FAILED, (data) => {
             this.shadowRoot.querySelector(".lr-status").textContent = `Error: ${data.body.error}`;

@@ -12,17 +12,14 @@ class CalMsgsController {
 
         if ($method == "GET") {
 
-            if(!is_array($input) || !isset($input["calId"], $input["actor"])) {
-                return Response::send(["error" => "Missing Attributes"], 400);
-            }
-
             try {
-                $result = CalMsgService::getAll($input);
-                return Response::send($result, 200);
-
+                if(isset($input["calId"], $input["actor"])) return Response::send(CalMsgService::getSpecific($input), 200);
             } catch (Exception $exc) {
                 return Response::send($exc->getMessage(), 404);
             }
+
+            $result = CalMsgService::getAll($input);
+            return Response::send($result, 200);
         }
 
 

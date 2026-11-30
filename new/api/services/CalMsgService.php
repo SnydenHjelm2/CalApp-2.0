@@ -5,7 +5,7 @@ require_once __DIR__ . "/../repository/DBAccess.php";
 class CalMsgService
 {
     /* ---- GET ---- */
-    public static function getAll($input)
+    public static function getSpecific($input)
     {
         $senderId = $input["actor"] ?? null;
         $calId = $input["calId"] ?? null;
@@ -37,6 +37,11 @@ class CalMsgService
         }
 
         return json_decode(json_encode($filtered), true);
+    }
+
+    public static function getAll() {
+        $db = new DBAccess("cal_msgs");
+        return $db->getAll();
     }
 
     /* --- POST ---- */

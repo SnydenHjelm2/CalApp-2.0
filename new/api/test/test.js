@@ -1464,7 +1464,7 @@ const test = {
                 method: "GET",
                 body: null,
                 desc: "Get all cal_msgs: Missing attributes",
-                expected: 400
+                expected: 200
             },
             {
                 params: "calId=673a1f8b2c4d1&actor=65e10aa11a001",

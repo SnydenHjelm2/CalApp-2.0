@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="assets/vars.css">
 </head>
 <body>
-    <login-register></login-register>
+    
     <script type="module" src="/index.js"></script>
 </body>
 </html>

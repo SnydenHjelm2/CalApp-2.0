@@ -12,7 +12,6 @@ export const router = {
             user = JSON.parse(user);
             await apiRequest("login", `users?email=${user.email}&pwd=${user.pwd}`);
         }
-
     },
 
     getAll() {

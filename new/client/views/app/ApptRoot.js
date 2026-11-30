@@ -37,14 +37,15 @@ export class AppRoot extends HTMLElement {
     }
 
     sub() {
-            /*  eventName "view::cals"  
-                componentTag: "cals-view" */
+        /*  eventName "view::cals"  
+            componentTag: "cals-view" */
         for (const [eventName, componentTag] of Object.entries(VIEW_COMPONENT_TAGS)) {
             PubSub.subscribe(eventName, () => this.renderContentView(componentTag)) // När view::x publiceras - skapa/sätt komponent i main
         }
 
         //LOGIN
         PubSub.subscribe(EVENTS.AUTH.LOGIN.SUCCESS, () => { // LYSSNAR PÅ OM LOGIN SUCESS
+            this.style.display = "grid";
             this.pubevent(EVENTS.VIEW.HOME);
         });
     }

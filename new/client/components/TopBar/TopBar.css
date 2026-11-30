@@ -8,3 +8,14 @@
 img {
     display: block;
 }
+
+:host section {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+#initials {
+    font-weight: bold;
+}

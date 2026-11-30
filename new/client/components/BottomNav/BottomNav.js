@@ -16,11 +16,12 @@ export class BottomNav extends HTMLElement {
         this.sub();
     }
 
-    render() {
+    render() {                          /*  .map()    ger: [`<button></button>`, `<button></button>`, etc ] 
+                                            .join("") ger: `<button></button><button></button>etc`*/
         this.shadowRoot.innerHTML = `
                 <link rel="stylesheet" href="/components/BottomNav/BottomNav.css">
                 
-                ${Object.entries(EVENTS.VIEW).map(([key, eventName], index) => `
+                ${Object.entries(EVENTS.VIEW).map(([key, eventName], index) => `               
                     <button data-event="${eventName}" class="${index === 0 ? "active" : ""}">
                         ${ICONS[key]}
                         </button>

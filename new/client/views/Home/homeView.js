@@ -1,68 +1,95 @@
-//Import PubSub and components needed
-import { component } from "../component/component.js";
 import { PubSub } from "../core/store/pubsub.js";
 import { store } from "../core/store/store.js";
-import { events } from "../core/store/events.js";
+import { EVENTS } from "../core/store/events.js";
+import { FilterBar} from "../components/Filterbar/Filterbar.js";
 
 export class homeView extends HTMLElement {
     constructor() {
         super();
-        this.attachShadow({ mode: "open" });
-        this.sub();
 
-        //Optional if needed
+        this.attachShadow({ mode: "open" });
+
+        // Hämta data från store (om den behövs)
         this.data = store.getState();
 
-        //Use a separate CSS file, link it in the shadowRoots innerHTML
+        this.filters = EVENTS.FILTER.HOME;
+        this.activeFilter = null;
+
+        this.unsubscribers = [];
+
+        // CSS
         this.shadowRoot.innerHTML = `
             <link rel="stylesheet" href="../vars.css">
             <link rel="stylesheet" href="/style.css">
         `;
+    }
 
+    connectedCallback() {
+        // Börja lyssna på filterhändelser
+        this.sub();
+
+        // Rendera innehållet
         this.render();
     }
 
     render() {
-        //Render HTML (via createElement)
-        let main = document.createElement("main");
-        main.innerHTML = `
-        <filter-bar filterGroup="HOME"></filter-bar>
-        <search-bar></search-bar>
-        <event-list></event-list>
-        `
+        const main = document.createElement("main");
 
-        document.body.appendChild(main);
+        main.innerHTML = `
+            <filter-bar filterGroup="HOME"></filter-bar>
+            <search-bar></search-bar>
+            <event-list></event-list>
+        `;
+
+        this.shadowRoot.appendChild(main);
     }
 
     sub() {
-        //PubSub subscriptions go here, should be called in constructor
-        PubSub.subscribe("change:view", (data) => {
-            if (data.url === "/home") {
-                this.render();
-            }
-        })
+        // Lyssna när användaren väljer Upcoming
+        this.unsubscribers.push(
+            PubSub.subscribe(EVENTS.FILTER.HOME.UPCOMING, () => {
+                this.handleFilterChange(EVENTS.FILTER.HOME.UPCOMING);
+            })
+        );
 
-        PubSub.subscribe("change:page", (data) => {
-            if (data.page === "home") {
-                this.render();
-            }
-        })
+        // Lyssna när användaren väljer Invited
+        this.unsubscribers.push(
+            PubSub.subscribe(EVENTS.FILTER.HOME.INVITED, () => {
+                this.handleFilterChange(EVENTS.FILTER.HOME.INVITED);
+            })
+        );
+
+        // Lyssna när användaren väljer Hosting
+        this.unsubscribers.push(
+            PubSub.subscribe(EVENTS.FILTER.HOME.HOSTING, () => {
+                this.handleFilterChange(EVENTS.FILTER.HOME.HOSTING);
+            })
+        );
     }
 
-    connectedCallback() {
-        this.shadowRoot.addEventlistener("click", () => {
-            let type = this.getAttribute("type");
-            if (type === "create") this.create();
+    handleFilterChange(eventName) {
+        this.activeFilter = eventName;
+
+        console.log("HomeView mottog filter:", eventName); 
+
+        // Skicka vidare valt filter till EventList
+        this.pubevent(EVENTS.EVENT_LIST.HOME.FILTER, {
+            filter: eventName
         });
     }
 
-    disconnectedCallback() {
-
+    pubevent(eventName, data = null) {
+        PubSub.publish(eventName, data, true);
     }
 
-    pubevent() {
-        //Publish appropriate event
-        PubSub.publish("event::name");
+    unsubscribe() {
+        this.unsubscribers.forEach(unsubscribe => unsubscribe());
+
+        this.unsubscribers = [];
+    }
+
+    disconnectedCallback() {
+        this.unsubscribe();
     }
 }
 

@@ -18,7 +18,7 @@ export class BottomNav extends HTMLElement {
 
     render() {
         this.shadowRoot.innerHTML = `
-                <link rel="stylesheet" href="views/app/nav/BottomNav.css">
+                <link rel="stylesheet" href="/components/BottomNav/BottomNav.css">
                 
                 ${Object.entries(EVENTS.VIEW).map(([key, eventName], index) => `
                     <button data-event="${eventName}" class="${index === 0 ? "active" : ""}">

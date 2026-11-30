@@ -15,9 +15,9 @@ export class TopBar extends HTMLElement {
     }
 
     render() {
-        const logoPath = "views/app/Top/logo_weSYNC.png";
+        const logoPath = "/components/TopBar/logo_weSYNC.png";
         this.shadowRoot.innerHTML = `
-                <link rel="stylesheet" href="views/app/Top/TopBar.css">
+                <link rel="stylesheet" href="/components/TopBar/TopBar.css">
                 
                 <section>
                     <img src="${logoPath}">

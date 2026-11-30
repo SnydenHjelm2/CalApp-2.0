@@ -51,9 +51,7 @@ export class EventCard extends HTMLElement {
     }
     pub(event){
         console.log(event.target.dataset.event);
-        if(event.target.dataset.event == "edit-event"){
-            PubSub.publish(EVENTS.POPUP.OPEN.EDIT_EVENT, null)
-        }
+
         switch(event.target.dataset.event){
             case "edit-event":
             PubSub.publish(EVENTS.POPUP.OPEN.EDIT_EVENT, null)
@@ -84,10 +82,6 @@ export class EventCard extends HTMLElement {
 
     disconnectedCallback() {}
 
-    pubevent() {
-        //Publish appropriate event
-        PubSub.publish("event::name");
-    }
 }
 window.customElements.define("event-card", EventCard)
 //home-view

@@ -44,6 +44,9 @@ export const apiRequest = async (action, endpoint, method = "GET", body = null) 
             error: e,
             action: action
         });
-        return e.message;
+        return {
+            error: e,
+            action: action
+        };
     }
 }

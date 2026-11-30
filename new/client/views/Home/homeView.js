@@ -26,20 +26,9 @@ export class homeView extends HTMLElement {
         //Render HTML (via createElement)
         let main = document.createElement("main");
         main.innerHTML = `
-        <div><p>Filter placeholder</p></div>
-        <form>
-            <input type="search" placeholder="search"></input>
-        </form>
-        <div id="list">
-            <h1>Today</h1>
-            <div><p>Event1</p></div>
-            <h1>Tomorrow</h1>
-            <div><p>Event2</p></div>
-            <h1>Upcoming</h1>
-            <div><p>Event3</p></div>
-            <div><p>Event4</p></div>
-        </div>
-        <p>Load 5 more</p>
+        <filter-bar filterGroup="HOME"></filter-bar>
+        <search-bar></search-bar>
+        <event-list></event-list>
         `
 
         document.body.appendChild(main);

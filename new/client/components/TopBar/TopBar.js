@@ -16,11 +16,13 @@ export class TopBar extends HTMLElement {
 
     render() {
         const logoPath = "/components/TopBar/logo_weSYNC.png";
+
         this.shadowRoot.innerHTML = `
                 <link rel="stylesheet" href="/components/TopBar/TopBar.css">
                 
                 <section>
                     <img src="${logoPath}">
+                    <p id="initials"></p>
                 </section>
             `;
     }

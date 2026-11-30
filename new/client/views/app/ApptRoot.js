@@ -46,6 +46,15 @@ export class AppRoot extends HTMLElement {
         //LOGIN
         PubSub.subscribe(EVENTS.AUTH.LOGIN.SUCCESS, () => { // LYSSNAR PÅ OM LOGIN SUCESS
             this.style.display = "grid";
+
+            const state = store.getState();
+            const name = state.user.name.split(" ");
+
+            const initials = name[0][0] + "." + name[1][0];
+            console.log(initials);
+
+            this.shadowRoot.querySelector("top-bar").shadowRoot.querySelector("#initials").textContent = `${initials.toUpperCase()}`
+
             this.pubevent(EVENTS.VIEW.HOME);
         });
     }

@@ -1,6 +1,7 @@
-//import { EVENTS } from "../core/store/events";
+import { EVENTS } from "../../core/store/events.js";
+import { Pubsub } from "../../core/store/pubsub.js";
 
-class Card extends HTMLElement {
+export class Card extends HTMLElement {
     constructor(){
         super();
         this.attachShadow({mode : 'open'});
@@ -65,9 +66,9 @@ class Card extends HTMLElement {
 
         textCLD.innerHTML = `${this.getAttribute('day')}<br>${this.getAttribute('month')}`;
 
-        //test
-        h3Middle.textContent = this.getAttribute('title');
-        textMiddle.innerHTML = `${this.getAttribute('time')}<br>${this.getAttribute('group')}`;
+        // //test html <card-ce type="event" id="e1" day="13" month="Okt"title="Try bouldering Triangeln" time="11:20" group="Bucketlist gang"></card-ce>
+        // h3Middle.textContent = this.getAttribute('title');
+        // textMiddle.innerHTML = `${this.getAttribute('time')}<br>${this.getAttribute('group')}`;
 
         return cardBackg;
     }

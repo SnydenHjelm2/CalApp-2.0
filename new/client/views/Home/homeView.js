@@ -36,15 +36,17 @@ export class homeView extends HTMLElement {
     }
 
     render() {
-        const main = document.createElement("main");
+        let main = this.shadowRoot.querySelector("main");
+        if (!main) {
+            main = document.createElement("main");
+            this.shadowRoot.appendChild(main);
+        }
 
         main.innerHTML = `
             <filter-bar filterGroup="HOME"></filter-bar>
             <search-bar></search-bar>
             <event-list></event-list>
         `;
-
-        this.shadowRoot.appendChild(main);
     }
 
     sub() {
@@ -73,7 +75,7 @@ export class homeView extends HTMLElement {
     handleFilterChange(eventName) {
         this.activeFilter = eventName;
 
-        console.log("HomeView mottog filter:", eventName); 
+        console.log("HomeView mottog filter:", eventName);
 
         // Skicka vidare valt filter till EventList
         this.pubevent(EVENTS.EVENT_LIST.HOME.FILTER, {

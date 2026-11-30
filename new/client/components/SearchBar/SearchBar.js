@@ -2,6 +2,7 @@
 import { PubSub } from "../store/pubsub.js";
 import { store } from "../store/store.js";
 import { apiRequest } from "../../services/api.js";
+import { EVENTS } from "../../core/store/events.js";
 
 class SearchBar extends HTMLElement {
     constructor() {
@@ -21,11 +22,14 @@ class SearchBar extends HTMLElement {
     }
 
     render() {
-        let searchBar = document.createElement("input").type("search").placeholder("Search...");
+        let searchBar = document.createElement("input");
+        searchBar.type = "search";
+        searchBar.placeholder = `Search ${this.context}...`;
         searchBar.classList.add("search-bar");
         searchBar.addEventListener("change", (e) => {
-            this.search(e.target.values);
+            this.search(e.target.value);
         })
+        this.shadowRoot.append(searchBar);
     }
 
     sub() {
@@ -33,10 +37,10 @@ class SearchBar extends HTMLElement {
     }
 
     async connectedCallback() {
-       this.context = this.dataset.searchContext;
-        
+        //exvis "users", "calendars", "events"
+        this.context = this.dataset.searchContext;
         this.resource = getResource(context);
-
+        this.render();
     }
 
     async getResource(resource){
@@ -44,19 +48,21 @@ class SearchBar extends HTMLElement {
             try {
                 let data = await apiRequest(resource, "GET");
                 PubSub.publish(EVENTS.API.RESPONSE.RECEIVED.SUCCESS, { resource, data }, true);
-                PubSub.publish(EVENTS.FILTER.SEARCH[this.context.toUpperCase()], Object.assign(data, usersEvents))
+                PubSub.publish(EVENTS.SEARCH[this.context.toUpperCase()], Object.assign(data, usersEvents))
             } catch (error) {
                 PubSub.publish(EVENTS.API.RESPONSE.RECEIVED.FAILED, { resource, error: error.message }, true)
             }
             
-            PubSub.publish(EVENTS.FILTER.SEARCH[this.context.toUpperCase()], usersEvents);
+            PubSub.publish(EVENTS.SEARCH[this.context.toUpperCase()], usersEvents);
     }
 
     search(input){
-        if (input) {
-            PubSub.publish(EVENTS.FILTER.SEARCH[this.context.toUpperCase()], this.resource.filter(x => x.tags.filter(y => y.contains(input)) || x.name.filter(y => y.contains(input)));
-        }
-        return this.resource;
+        const q = input.trim().toLowerCase();
+        const results = this.resource.filter(x => {
+            x.name?.toLowerCase().includes(q) ||
+            x.tags?.some(t => t.toLowerCase().includes(q));
+        })
+        PubSub.publish(EVENTS.SEARCH[this.context.toUpperCase()], results);
     }
 
     disconnectedCallback() {

@@ -1,7 +1,9 @@
+@import '../assets/vars.css';
+
 :host{
     display: inline-block;
 }
 .search-bar {
-    padding: 4px; 
+    background-color: var(--accent-background-color); 
 }
 

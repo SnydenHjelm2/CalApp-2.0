@@ -1,7 +1,8 @@
 //Import PubSub and components needed
 import { component } from "../component/component.js";
-import { PubSub } from "../store/pubsub.js";
-import { store } from "../store/store.js";
+import { PubSub } from "../core/store/pubsub.js";
+import { store } from "../core/store/store.js";
+import { events } from "../core/store/events.js";
 
 export class homeView extends HTMLElement {
     constructor() {

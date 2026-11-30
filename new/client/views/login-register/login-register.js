@@ -15,10 +15,11 @@ export class LoginRegister extends HTMLElement {
     sub() {
         PubSub.subscribe(EVENTS.COMPONENT.LOGIN_REGISTER.NAVIGATE.LOGIN, (data) => {this.render(data)});
         PubSub.subscribe(EVENTS.COMPONENT.LOGIN_REGISTER.NAVIGATE.REGISTER, (data) => {this.render(data)});
-        PubSub.subscribe(EVENTS.API.RESPONSE.RECEIVED.SUCCESS, (data) => {
+        PubSub.subscribe(EVENTS.API.RESPONSE.RECEIVED.SUCCESS, async (data) => {
             if (data.action === "register") {
                 PubSub.publish(EVENTS.AUTH.REGISTER.SUCCESS, data);
             } else if (data.action === "login") {
+                await this.prepareUser(data.body);
                 PubSub.publish(EVENTS.AUTH.LOGIN.SUCCESS, data);
             }
         });
@@ -53,6 +54,7 @@ export class LoginRegister extends HTMLElement {
         });
         PubSub.subscribe(EVENTS.AUTH.LOGIN.SUCCESS, (data) => {
             console.log(data);
+            console.log(store.getState());
         });
         PubSub.subscribe(EVENTS.AUTH.LOGIN.FAILED, (data) => {
             this.shadowRoot.querySelector(".lr-status").textContent = `Error: ${data.body.error}`;
@@ -123,6 +125,42 @@ export class LoginRegister extends HTMLElement {
                 });
             });
         } 
+    }
+
+    async prepareUser(user) {
+        let state = {
+            user: {...user},
+        }
+        delete state.user.pwd;
+        //users_calendars
+        let users_calendars = await apiRequest("prepare::users_calendars", `users_calendars?userId=${user.id}`);
+        state.users_calendars = users_calendars.body;
+
+        //calendars
+        let calendars = [];
+        for (let connection of users_calendars.body) {
+            let result = await apiRequest("prepare::calendars", `calendars?id=${connection.calId}`);
+            calendars.push(result.body);
+        }
+        state.calendars = calendars;
+
+        //users_events
+        let users_events = await apiRequest("prepare::users_events", `users_events?userId=${user.id}`);
+        state.users_events = users_events.body;
+
+        //events
+        let events = [];
+        for (let connection of users_events.body) {
+            let result = await apiRequest("prepare::events", `events?eventId=${connection.eventId}`);
+            events.push(result.body);
+        }
+        state.events = events;
+
+        //users_users
+        let users_users = await apiRequest("prepare::users_users", `users_users?userId=${user.id}`);
+        state.users_users = users_users.body;
+
+        store.setState(state);
     }
 }
 

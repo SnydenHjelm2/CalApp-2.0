@@ -27,8 +27,10 @@ export const EVENTS = {
     POPUP: {
         OPEN: {
             EVENT: "popup::open::event",
+            EDIT_EVENT: "popup::open::editevent",
+            CANCEL_EVENT: "popup::open::cancelevent",
+            INVITE_PEOPLE: "popup::open::invitetoevent",
             NEW_EVENT: "popup::open::newevent",
-            EDIT_EVENT: "popup::open::editevet",
             CAL: "popup::open::cal"
         },
         CLOSE: {
@@ -40,9 +42,53 @@ export const EVENTS = {
     },
     AUTH: {
         LOGIN: {
-            SUCCESS: "login::success",
-            FAILED: "login::failed",
-            PENDING: "login::pending"
+            SUCCESS: "auth::login::success",
+            FAILED: "auth::login::failed",
+            PENDING: "auth::login::pending",
+            START: "auth::login::start"
+        },
+        REGISTER: {
+            SUCCESS: "auth::register::success",
+            FAILED: "auth::register::failed",
+            PENDING: "auth::register::pending",
+            START: "auth::register::start",
         }
+    },
+    FILTER: {       // Används för <filter-bar>
+        HOME: {
+            UPCOMING: "filter::home::upcoming",
+            INVITED: "filter::home::invited",
+            HOSTING: "filter::home::hosting",
+        },
+        CALS: {
+            ALL: "filter::cals::all",
+            PRIVATE: "filter::cals::private",
+            PUBLIC: "filter::cals::public"
+        },
+        SEARCH: {
+            EVENT: "filter::search::event",
+            CAL: "filter::search::cal",
+            USER: "filter::search::user",
+        },
+        CHAT: {
+            ALL: "filter::chat::all",
+            DM: "filter::chat::dm",
+            CAL: "filter::chat::cal"
+        },
+        PEOPLE: {
+            FRIENDS: "filter::people::friends",
+            BLOCKED: "filter::people::blocked",
+            REQUEST: "filter::people::request"
+        }
+
+
+
+
+
+
+
+
+
+
     }
 }

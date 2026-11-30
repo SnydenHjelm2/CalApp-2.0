@@ -1,0 +1,11 @@
+button {
+    background-color: var(--accent-background-color);
+    border: none;
+    padding: 5px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    color: var(--active-color);
+    font-family: var(--font-family);
+    font-size: var(--font-size-button);
+
+}

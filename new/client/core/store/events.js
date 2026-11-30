@@ -37,5 +37,10 @@ export const EVENTS = {
             EDIT_EVENT: "popup::close::editevent",
             CAL: "popup::close::cal"
         }
+    },
+    EVENT_LIST: {
+        HOME: {
+            FILTER: "event-list::home::filter"
+        }
     }
 }

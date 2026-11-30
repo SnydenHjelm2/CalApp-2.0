@@ -16,7 +16,7 @@ export class homeView extends HTMLElement {
         this.data = store.getState();
 
         this.filters = EVENTS.FILTER.HOME;
-        this.activeFilter = null;
+        this.activeFilter = "filter::home::upcoming";
 
         this.unsubscribers = [];
 

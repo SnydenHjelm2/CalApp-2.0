@@ -99,5 +99,11 @@ export const EVENTS = {
                 REGISTER: "component::login-register::navigate::register",
             }
         }
-    }    
+    },
+    SEARCH: {
+        CALENDARS: "search::calendars",
+        EVENTS: "search::events",
+        USERS: "search::users"
+
+    }
 }

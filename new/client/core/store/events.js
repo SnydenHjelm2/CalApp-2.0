@@ -81,14 +81,12 @@ export const EVENTS = {
             REQUEST: "filter::people::request"
         }
 
-
-
-
-
-
-
-
-
+    },
+    SEARCH: {
+        CALENDARS: "search::calendars",
+        EVENTS: "search::events",
+        USERS: "search::users"
 
     }
+    
 }

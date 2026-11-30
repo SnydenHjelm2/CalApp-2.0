@@ -1,6 +1,11 @@
 import { PubSub } from "../core/store/pubsub.js";
 import { EVENTS } from "../core/store/events.js";
 
+//Args: 
+//action - name of the action the request is for (ex register, login etc). Used to identify response.
+//endpoint - endpoint of API to be reached (without /)
+//method: request HTTP method (set to GET by default)
+//body: request-body if request requires one. Set to null by default
 export const apiRequest = async (action, endpoint, method = "GET", body = null) => {
     let options = {
         headers: {"Content-Type": "application/json"},

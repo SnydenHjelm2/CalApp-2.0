@@ -20,7 +20,7 @@ export const EVENTS = {
         PROFILE: "view::profile"
     },
     SUBVIEW: {
-        CHAT: "subview::chat",
+        CONVO: "subview::convo",
         PEOPLE: "subview::people"
 
     },

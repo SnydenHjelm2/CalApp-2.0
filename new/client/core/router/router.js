@@ -12,6 +12,8 @@ export const router = {
             user = JSON.parse(user);
             await apiRequest("login", `users?email=${user.email}&pwd=${user.pwd}`);
         }
+
+        this.sub();
     },
 
     getAll() {
@@ -53,9 +55,23 @@ export const router = {
         PubSub.subscribe(EVENTS.VIEW.HOME, () => {
             router.navigate("");
         });
+        PubSub.subscribe(EVENTS.VIEW.CALS, () => {
+            router.navigate("calendars");
+        });
+        PubSub.subscribe(EVENTS.VIEW.SEARCH, () => {
+            router.navigate("search");
+        });
+        PubSub.subscribe(EVENTS.VIEW.CHAT, () => {
+            router.navigate("chat");
+        });
+        PubSub.subscribe(EVENTS.VIEW.PROFILE, () => {
+            router.navigate("profile");
+        });
     },
 
     url() {
         return new URL(window.location.href);
     }
 }
+
+console.log(router.url());

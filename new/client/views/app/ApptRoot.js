@@ -26,7 +26,7 @@ export class AppRoot extends HTMLElement {
 
     render() {
         this.shadowRoot.innerHTML = `
-            <link rel="stylesheet" href="views/app/app.css">
+            <link rel="stylesheet" href="/views/app/app.css">
 
                 <top-bar></top-bar>
                 <main id="content"></main>

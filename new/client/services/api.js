@@ -1,7 +1,12 @@
 import { PubSub } from "../core/store/pubsub.js";
 import { EVENTS } from "../core/store/events.js";
 
-export const apiRequest = async (endpoint, method = "GET", body = null) => {
+//Args: 
+//action - name of the action the request is for (ex register, login etc). Used to identify response.
+//endpoint - endpoint of API to be reached (without /)
+//method: request HTTP method (set to GET by default)
+//body: request-body if request requires one. Set to null by default
+export const apiRequest = async (action, endpoint, method = "GET", body = null) => {
     let options = {
         headers: {"Content-Type": "application/json"},
         method: method.toUpperCase()
@@ -10,12 +15,18 @@ export const apiRequest = async (endpoint, method = "GET", body = null) => {
 
     try {
         let req = new Request(`http://localhost:8000/${endpoint}`, options);
-        PubSub.publish(EVENTS.API.REQUEST.SENT, req);
+        PubSub.publish(EVENTS.API.REQUEST.SENT, {
+            req: req,
+            action: action
+        });
         let resp = await fetch(req);
 
         let reso = await resp.json();
 
         let obj = {
+            action: action,
+            endpoint: endpoint,
+            method: method.toUpperCase(),
             status: resp.status,
             statusText: resp.statusText,
             body: reso
@@ -29,7 +40,13 @@ export const apiRequest = async (endpoint, method = "GET", body = null) => {
 
         return obj;
     } catch (e) {
-        PubSub.publish(EVENTS.API.REQUEST.NETWORKERROR, e);
-        return e.message;
+        PubSub.publish(EVENTS.API.REQUEST.NETWORK_ERROR, {
+            error: e,
+            action: action
+        });
+        return {
+            error: e,
+            action: action
+        };
     }
 }

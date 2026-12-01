@@ -20,15 +20,17 @@ export const EVENTS = {
         PROFILE: "view::profile"
     },
     SUBVIEW: {
-        CHAT: "subview::chat",
+        CONVO: "subview::convo",
         PEOPLE: "subview::people"
 
     },
     POPUP: {
         OPEN: {
             EVENT: "popup::open::event",
+            EDIT_EVENT: "popup::open::editevent",
+            CANCEL_EVENT: "popup::open::cancelevent",
+            INVITE_PEOPLE: "popup::open::invitetoevent",
             NEW_EVENT: "popup::open::newevent",
-            EDIT_EVENT: "popup::open::editevet",
             CAL: "popup::open::cal"
         },
         CLOSE: {
@@ -38,9 +40,63 @@ export const EVENTS = {
             CAL: "popup::close::cal"
         }
     },
+
+    AUTH: {
+        LOGIN: {
+            SUCCESS: "auth::login::success",
+            FAILED: "auth::login::failed",
+            PENDING: "auth::login::pending",
+            START: "auth::login::start"
+        },
+        REGISTER: {
+            SUCCESS: "auth::register::success",
+            FAILED: "auth::register::failed",
+            PENDING: "auth::register::pending",
+            START: "auth::register::start",
+        },
+        LOGOUT: "auth::logout"
+    },
+
+    FILTER: {       // Används för <filter-bar>
+        HOME: {
+            UPCOMING: "filter::home::upcoming",
+            INVITED: "filter::home::invited",
+            HOSTING: "filter::home::hosting",
+        },
+        CALS: {
+            ALL: "filter::cals::all",
+            PRIVATE: "filter::cals::private",
+            PUBLIC: "filter::cals::public"
+        },
+        SEARCH: {
+            EVENT: "filter::search::event",
+            CAL: "filter::search::cal",
+            USER: "filter::search::user",
+        },
+        CHAT: {
+            ALL: "filter::chat::all",
+            DM: "filter::chat::dm",
+            CAL: "filter::chat::cal"
+        },
+        PEOPLE: {
+            FRIENDS: "filter::people::friends",
+            BLOCKED: "filter::people::blocked",
+            REQUEST: "filter::people::request"
+        }
+    },
+    
     EVENT_LIST: {
         HOME: {
             FILTER: "event-list::home::filter"
         }
-    }
+    },
+
+    COMPONENT: {
+        LOGIN_REGISTER: {
+            NAVIGATE: {
+                LOGIN: "component::login-register::navigate::login",
+                REGISTER: "component::login-register::navigate::register",
+            }
+        }
+    }    
 }

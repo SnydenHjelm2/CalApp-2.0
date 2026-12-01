@@ -7,6 +7,7 @@
     background: rgb(255 255 255 / 0.85);
     backdrop-filter: blur(4px);
     box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+    padding: 0 4px;
 }
 
 button {
@@ -18,7 +19,24 @@ button {
     background: none;
     color: #6b7280;
     cursor: pointer;
+    width: 100%;
+    border-radius: 25px;
 
+
+    transition: background-color 0.3s ease, color 0.3s ease;
+
+}
+
+:host button.active {
+    background-color: rgb(209, 209, 209);
+    /* transition: 350ms; */
+    view-transition-name: active-bg;
+    background-size: 100% 100%;
+}
+
+::view-transition-group(active-bg) {
+    animation-duration: 0.3s;
+    animation-timing-function: cubic-bezier(0.75, 1, 0.75, 1);
 }
 
 /* Standardfärg på ikonen */
@@ -31,5 +49,6 @@ button {
 
 /* Färg när knappen har klassen .active */
 :host button.active svg {
-    color: var(--active-color);
+    fill: rgb(175, 175, 175);
+    color: rgb(120, 120, 120);
 }

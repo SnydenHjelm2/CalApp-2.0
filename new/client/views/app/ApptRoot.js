@@ -49,16 +49,19 @@ export class AppRoot extends HTMLElement {
 
             const state = store.getState();
             const name = state.user.name.split(" ");
-
             const initials = name[0][0] + "." + name[1][0];
-            console.log(initials);
 
-            this.shadowRoot.querySelector("top-bar").shadowRoot.querySelector("#initials").textContent = `${initials.toUpperCase()}`
+            this.shadowRoot.querySelector("top-bar")
+                    .shadowRoot.querySelector("#initials")
+                    .textContent = `${initials.toUpperCase()}`
 
             this.pubevent(EVENTS.VIEW.HOME);
         });
-    }
 
+        PubSub.subscribe(EVENTS.AUTH.LOGOUT, () => {
+            this.style.display = "none";
+        });
+    }
 
     connectedCallback() {
         this.sub();

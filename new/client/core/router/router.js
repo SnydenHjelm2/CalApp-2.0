@@ -50,7 +50,9 @@ export const router = {
     },
 
     sub() {
-
+        PubSub.subscribe(EVENTS.VIEW.HOME, () => {
+            router.navigate("");
+        });
     },
 
     url() {

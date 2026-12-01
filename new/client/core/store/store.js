@@ -7,7 +7,7 @@ class Store {
     static allListeners = {};
 
     constructor(initialState) {
-        this._state = initialState;
+        this._state = structuredClone(initialState);
         this.lastState = null;
         Store.allStates.push(this._state)
     }
@@ -41,6 +41,7 @@ class Store {
                 continue;
             }
 
+            if (newState[key].length === 0) continue;
             newState[key] = [...this._state[key], ...newState[key]];
         }
         this._state = Object.assign(this._state, newState);
@@ -56,6 +57,24 @@ class Store {
         }
 
         return true;
+    }
+
+    //key: key-name in state, obj: the object you want to remove from state
+    removeFromState(key, obj) {
+        if (typeof obj !== "object" || Array.isArray(obj)) {
+            return false;
+        }
+
+        let stateKey = this.getState()[key];
+        if (!stateKey) return false;
+
+        let index = stateKey.findIndex((x) => x.id === obj.id);
+        if (index < 0) return false;
+
+        stateKey.splice(index, 1);
+
+        this._state[key] = stateKey;
+        this.notify(key, stateKey);
     }
 
     set state(value) {
@@ -96,18 +115,16 @@ class Store {
 
     // Reset state.js (if user logs ut etc)
     resetState(consoleLogIt = false) {
+        this.setState(structuredClone(state));
 
         if (consoleLogIt) {
-            console.log("New store resetState");
+            console.log("New store resetState", this.getState());
         }
-        
-        this._state = structuredClone(state);
 
         // Notify about state change per key
         for (let keyName in this._state) {
             this.notify(keyName, this._state[keyName]);
         }
-
     }
 
 }

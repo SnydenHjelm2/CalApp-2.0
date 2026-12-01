@@ -68,6 +68,7 @@ export class LoginRegister extends HTMLElement {
             localStorage.removeItem("user");
             store.resetState(true);
             this.visibility("flex");
+            this.render();
         });
     }
 

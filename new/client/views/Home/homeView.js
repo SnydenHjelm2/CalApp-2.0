@@ -35,6 +35,7 @@ export class homeView extends HTMLElement {
     }
 
     render() {
+        //Letar efter main, om inte finns, skapar en ny
         let main = this.shadowRoot.querySelector("main");
         if (!main) {
             main = document.createElement("main");

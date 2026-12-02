@@ -9,15 +9,17 @@ export class EventList extends HTMLElement {
 
         // Samma startvärde som i homeView
         this.activeFilter = EVENTS.FILTER.HOME.UPCOMING;
-        this.unsubscribers = [];
     }
 
     connectedCallback() {
+        // Börja lyssna på filterhändelser
         this.sub();
+        //Rendera innehållet
         this.render();
     }
 
     sub() {
+        //Hämta vilken filterknapp som är aktiv
         PubSub.subscribe(EVENTS.EVENT_LIST.HOME.FILTER, (data) => {
             if (!data || data.filter == null) {
                 return;
@@ -33,14 +35,17 @@ export class EventList extends HTMLElement {
         const events = state.events || [];
         const currentDate = new Date();
 
+        //Om användare inte är admin och kalendern är public, visa invited
         if (this.activeFilter === EVENTS.FILTER.HOME.INVITED) {
             return events.filter((ev) => !ev.isAdmin && !this.isCalPublic(ev.calId));
         }
 
+        //Om användare är admin, visa hosting
         else if (this.activeFilter === EVENTS.FILTER.HOME.HOSTING) {
             return events.filter((ev) => ev.isAdmin);
         }
 
+        //Om eventets datum är senare än dagens datum, visa upcoming
         else if (this.activeFilter === EVENTS.FILTER.HOME.UPCOMING) {
             return events.filter((ev) => ev.date > currentDate); //Hypotetiskt, osäker på hur vi skriver datum. Fixar senare.
         }

@@ -40,7 +40,7 @@ export class homeView extends HTMLElement {
 
         main.innerHTML = `
             <filter-bar filterGroup="HOME"></filter-bar>
-            <search-bar></search-bar>
+            <search-bar context="HOME"></search-bar>
             <event-list></event-list>
         `;
     }

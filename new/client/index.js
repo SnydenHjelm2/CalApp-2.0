@@ -26,6 +26,9 @@ import { EVENTS } from "./core/store/events.js";
 import { homeView } from "./views/Home/homeView.js";
 import { EventList } from "./components/eventList/eventList.js";
 
+//SEARCH
+import { SearchBar } from "./components/SearchBar/SearchBar.js";
+
 
 const appRoot = document.createElement("app-root");
 document.body.appendChild(appRoot);

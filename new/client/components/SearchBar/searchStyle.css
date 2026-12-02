@@ -1,9 +1,18 @@
 @import '../assets/vars.css';
 
 :host{
-    display: inline-block;
+    display: flex;
+    padding: 8px 0;
 }
 .search-bar {
+    border-radius: 8px;
+    border: none;
+    color: black;
     background-color: var(--accent-background-color); 
+    padding: 8px;
+    font: var(--font-size-system) var(--font-family);
+    flex-grow: 1;
+
+    
 }
 

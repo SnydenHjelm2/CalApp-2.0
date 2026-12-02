@@ -88,5 +88,5 @@ export class EventCard extends HTMLElement {
 }
 // window.customElements.define("event-card", EventCard)
 //window.customElements.define("home-view", EventCard)
-const eventCard = new EventCard()
+// const eventCard = new EventCard()
 

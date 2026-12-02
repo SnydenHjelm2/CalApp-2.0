@@ -5,6 +5,10 @@ export const state = {
         email: ""
     },
 
+    users: [
+        
+    ],
+
     users_users: [
 
     ],

@@ -18,7 +18,7 @@ class Store {
 
 
     // Expects: {key1: callback1, key2: callback2...}, supports multiple keys
-    setState(newState, consoleLogIt = false) {
+    setState(newState, data, consoleLogIt = false) {
         // Reject invalid format
         if (typeof newState !== "object" || Array.isArray(newState)) {
             return false;
@@ -37,18 +37,19 @@ class Store {
             }
 
             if (key === "user") {
-                newState[key] = {...this._state[key], ...newState[key]};
+                newState[key] = {...this.getState()[key], ...newState[key]};
+                delete newState[key].pwd; 
                 continue;
             }
 
             if (newState[key].length === 0) continue;
-            newState[key] = [...this._state[key], ...newState[key]];
+            newState[key] = [...this.getState()[key], ...newState[key]];
         }
         this._state = Object.assign(this._state, newState);
 
         // Notify about state change per key
         for (let keyName in newState) {
-            this.notify(keyName, newState[keyName]);
+            this.notify(keyName);
         }
 
         if (consoleLogIt) {
@@ -123,7 +124,7 @@ class Store {
 
         // Notify about state change per key
         for (let keyName in this._state) {
-            this.notify(keyName, this._state[keyName]);
+            this.notify(keyName);
         }
     }
 

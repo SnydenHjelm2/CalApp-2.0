@@ -55,8 +55,7 @@ export class LoginRegister extends HTMLElement {
         PubSub.subscribe(EVENTS.AUTH.LOGIN.PENDING, () => {
             this.shadowRoot.querySelector(".lr-status").textContent = "Please wait...";
         });
-        PubSub.subscribe(EVENTS.AUTH.LOGIN.SUCCESS, (data) => {
-            console.log(data);
+        PubSub.subscribe(EVENTS.AUTH.LOGIN.SUCCESS, () => {
             console.log(store.getState());
             this.visibility("none");
         });

@@ -1,5 +1,6 @@
 import { PubSub } from "../core/store/pubsub.js";
 import { EVENTS } from "../core/store/events.js";
+import { store } from "../core/store/store.js";
 
 //Args: 
 //action - name of the action the request is for (ex register, login etc). Used to identify response.

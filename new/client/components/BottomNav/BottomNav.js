@@ -18,14 +18,18 @@ export class BottomNav extends HTMLElement {
 
     render() {                          /*  .map()    ger: [`<button></button>`, `<button></button>`, etc ] 
                                             .join("") ger: `<button></button><button></button>etc`*/
+        const navButtons = Object.entries(EVENTS.VIEW)
+            .map(([key, eventName], index) => `               
+                    <button data-event="${eventName}" class="${index === 0 ? "active" : ""}">
+                        ${ICONS[key]}
+                    </button>
+                `)
+            .join("")
+
         this.shadowRoot.innerHTML = `
                 <link rel="stylesheet" href="/components/BottomNav/BottomNav.css">
                 
-                ${Object.entries(EVENTS.VIEW).map(([key, eventName], index) => `               
-                    <button data-event="${eventName}" class="${index === 0 ? "active" : ""}">
-                        ${ICONS[key]}
-                        </button>
-                `).join("")}
+               ${navButtons}
             `;
         /* 
             key får EVENTS.VIEW key, exempelvis CALS.
@@ -40,9 +44,6 @@ export class BottomNav extends HTMLElement {
             })
         })
     }
-    pubevent(eventName, data = null) {
-        PubSub.publish(eventName, data, true); // "view::home" etc
-    }
 
     connectedCallback() {
         this.shadowRoot.addEventListener("click", this.onclick);
@@ -52,7 +53,8 @@ export class BottomNav extends HTMLElement {
         const button = event.target.closest("button[data-event]");
         if (!button) return;
 
-        this.pubevent(button.dataset.event); // --> "view::x" --> 
+        PubSub.publish(button.dataset.event, null, true); // --> "view::x" --
+
     }
 
     //MARKERAR KNAPP SOM ÄR TRYCKT
@@ -60,6 +62,7 @@ export class BottomNav extends HTMLElement {
         const buttons = this.shadowRoot.querySelectorAll("button[data-event]");
 
         for (const butt of buttons) {
+
             const isActive = butt.dataset.event === activeEventName;
             butt.classList.toggle("active", isActive);
         }

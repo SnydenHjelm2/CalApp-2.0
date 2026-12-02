@@ -33,12 +33,8 @@ export class TopBar extends HTMLElement {
     }
 
     onclick() {
-        PubSub.publish(EVENTS.AUTH.LOGOUT)
+        PubSub.publish(EVENTS.AUTH.LOGOUT, null, true);
         //this.pubevent(EVENTS.AUTH.LOGOUT);
-    }
-
-    pubevent(eventname) {
-        PubSub.publish(eventname, null, true);
     }
 }
 

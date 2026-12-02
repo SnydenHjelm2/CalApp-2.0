@@ -40,7 +40,9 @@ export class AppRoot extends HTMLElement {
         /*  eventName "view::cals"  
             componentTag: "cals-view" */
         for (const [eventName, componentTag] of Object.entries(VIEW_COMPONENT_TAGS)) {
-            PubSub.subscribe(eventName, () => this.renderContentView(componentTag)) // När view::x publiceras - skapa/sätt komponent i main
+            PubSub.subscribe(eventName, () => {
+                this.renderContentView(componentTag) // När view::x publiceras - skapa/sätt komponent i main
+            })
         }
 
         //LOGIN
@@ -52,10 +54,10 @@ export class AppRoot extends HTMLElement {
             const initials = name[0][0] + "." + name[1][0];
 
             this.shadowRoot.querySelector("top-bar")
-                    .shadowRoot.querySelector("#initials")
-                    .textContent = `${initials.toUpperCase()}`
+                .shadowRoot.querySelector("#initials")
+                .textContent = `${initials.toUpperCase()}`
 
-            this.pubevent(EVENTS.VIEW.HOME);
+            PubSub.publish(EVENTS.VIEW.HOME, null, true);
         });
 
         PubSub.subscribe(EVENTS.AUTH.LOGOUT, () => {
@@ -71,9 +73,6 @@ export class AppRoot extends HTMLElement {
 
     }
 
-    pubevent(eventName, data = null) {
-        PubSub.publish(eventName, data, true); // VISA HOME!
-    }
 
 
     /* viewComponentTag är vad komponten som skall visas heter - <cals-view> etc */

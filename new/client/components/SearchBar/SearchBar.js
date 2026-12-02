@@ -11,7 +11,6 @@ class SearchBar extends HTMLElement {
         this.sub();
         this.searchResult = getResource()
         this.resource;
-        this.inSearchView = false;
         this.context;
 
         //Use a separate CSS file, link it in the shadowRoots innerHTML
@@ -36,34 +35,32 @@ class SearchBar extends HTMLElement {
 
     sub() {
         //PubSub subscriptions go here, should be called in constructor
-        //I HomeView!!!
+        
+        //HOME
         if(this.context.toUpperCase() == "HOME"){
             const homeFilters = EVENTS.FILTER.HOME;
-            const calsFilters = EVENTS.FILTER.CALS;
-            const chatFilters = EVENTS.FILTER.CHAT;
-            //home
-            for ([key, pubEvent] of Object.entries(homeFilters)){
+            for ([key, pubEvent] of Object.entries(homeFilters)) {
                 PubSub.subscribe(homefilters[pubEvent], () => {
                     this.resource = "events";
                 })
             }
-        if(this.context.toUpperCase() == "CALS") {
-            //Cals
+        } else if (this.context.toUpperCase() == "CALS") {
+            const calsFilters = EVENTS.FILTER.CALS;
             for ([key, pubEvent] of Object.entries(calsFilter)){
                 PubSub.subscribe(calsFilters[pubEvent], () => {
                     this.resource = "calendars";
                 })
             }
-        }
-        if(this.context.toUpperCase() == "CHAT")
+        } else if (this.context.toUpperCase() == "CHAT") {
             //Chat - users + calendars, users eller calendars
+            const chatFilters = EVENTS.FILTER.CHAT;
             for ([key, pubEvent] of Object.entries(chatFilters)){
                 let last = pubEvent.split("::")[2];
                 let res;
-                if (last == "all"){
+                if (last == "all") {
                     res = "users, calendars";
                 }
-                if (last == "dm"){
+                if (last == "dm") {
                     res = "users";
                 }
                 if (last = "cal") {
@@ -73,26 +70,28 @@ class SearchBar extends HTMLElement {
                     this.resource = res;
                 })
             }
-        }
-        if (this.context == "SEARCH"){
+        } else if (this.context == "SEARCH") {
             let filterSearchEvents = EVENTS.FILTER.SEARCH;
-            for ([key , pubEvent] of Object.entries(filterSearchEvents)){
+            for ([key , pubEvent] of Object.entries(filterSearchEvents)) {
                 let last = pubEvent.split("::")[2];
                 let res;
-                if (last == "event"){
+                if (last == "event") {
                     res = "events"
                 }
-                if (last == "cal"){
+                if (last == "cal") {
                     res = "calendars"
                 }
-                if (last == "user"){
+                if (last == "user") {
                     res = "users";
                 }
                 PubSub.subscribe(filterSearchEvents[pubEvent], () => {
                     this.resource = res;
                 })
             }
+        } else {
+            this.resource = "users";
         }
+        
 
     }
                 
@@ -105,7 +104,7 @@ class SearchBar extends HTMLElement {
     }
 
     async getResource(resource){
-        if (this.context == "SEARCH"){
+        if (this.context == "SEARCH") {
             let usersEvents = store.getState().events;
             try {
                 let data = await apiRequest(resource, "GET");
@@ -115,19 +114,26 @@ class SearchBar extends HTMLElement {
                 PubSub.publish(EVENTS.API.RESPONSE.RECEIVED.FAILED, { resource, error: error.message }, true)
             }
         }
-        if (this.context == "INVITE_PEOPLE"){
+        if (this.context == "INVITE_PEOPLE") {
             // Kolla kalender, hämta användarIdn
         }
         if(this.context == "EDIT_MEMBERS") {
             //Sök alla users? Filtrera utifrån state: users_users & users_calendars
         }
-        if (this.context == "CHAT"){
+        if (this.context == "CHAT") {
             //Oklart vad det är som önskas här, men antar att man vill söka fram en användare man känner eller en calender-konvo
             if(resource == "users, calendars"){
                 let resources = resource.split(", ");
                 for (res of resources) {
-                    let usersUsers = store.getState().filter(x=> x.users_users);
+                    //Hämta alla användare från users_users som inte är currentUser
+                    let currUserId = store.getState().user.id;
+                    let friendsUsersIds = store.getState().users_users.filter(x => x.userId1 == currUserId ? userId2 : userId1);
+                    try {
+                        let data = await apiRequest(res, "GET");
+                    }
+
                     let usersCalendars = store.getState().filter(x=> x.users_calendars);
+
                 }
             }
         }
@@ -152,4 +158,4 @@ class SearchBar extends HTMLElement {
 
 customElements.define("search-bar", SearchBar);
 
-//<search-bar context="HOME / CALENDARS / CHAT" >
+//<search-bar context="HOME / CALENDARS / CHAT / etc." >

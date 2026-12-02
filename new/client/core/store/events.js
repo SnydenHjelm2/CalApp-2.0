@@ -103,7 +103,12 @@ export const EVENTS = {
     SEARCH: {
         CALENDARS: "search::calendars",
         EVENTS: "search::events",
-        USERS: "search::users"
+        USERS: "search::users",
+        RESULT: {
+            CALENDARS: "search::result::calendars",
+            EVENTS: "search::result::events",
+            USERS: "search::result::users"
+        }
 
     }
 }

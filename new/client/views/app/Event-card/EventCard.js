@@ -86,7 +86,7 @@ export class EventCard extends HTMLElement {
     disconnectedCallback() {}
 
 }
-// window.customElements.define("event-card", EventCard)
+window.customElements.define("event-card", EventCard)
 //window.customElements.define("home-view", EventCard)
-const eventCard = new EventCard()
+// const eventCard = new EventCard()
 

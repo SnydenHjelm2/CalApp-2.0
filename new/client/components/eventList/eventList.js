@@ -49,7 +49,7 @@ export class EventList extends HTMLElement {
     }
 
     isCalPublic(calId) {
-        let cals = store.getState().calenders;
+        let cals = store.getState().calendars;
 
         for (let cal of cals) {
             if (cal.id === calId) {
@@ -76,8 +76,8 @@ export class EventList extends HTMLElement {
             let eventCard = document.createElement("card-ce");
             eventCard.setAttribute("type", "event");
             eventCard.setAttribute("id", "e" + event.id);
-            eventCard.setAttribute("day", event.Date.split("-")[2]);
-            eventCard.setAttribute("month", getMonth(event.Date.split("-")[1]));
+            eventCard.setAttribute("day", event.date.split("-")[2]);
+            eventCard.setAttribute("month", this.getMonth(event.date.split("-")[1]));
             eventCard.setAttribute("title", event.name);
             eventCard.setAttribute("time", event.time);
             eventCard.setAttribute("group", event.calId);

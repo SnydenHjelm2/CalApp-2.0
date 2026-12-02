@@ -12,6 +12,7 @@ export class EventEdit extends HTMLElement {
         super();
         this.attachShadow({ mode: "open" });
         this.sub();
+        
 
         //Optional if needed
         this.data = store.getState();
@@ -20,21 +21,23 @@ export class EventEdit extends HTMLElement {
         this.cssPathComponent = "views/app/Event-edit/EventEdit.css";
 
 
-        this.render();
     }
 
     async render() {
         const html = await((await fetch("views/app/Event-edit/draft.html")).text());
-        console.log(html);
         
         this.shadowRoot.innerHTML = `
-            <link rel="stylesheet" href=${this.cssPathMain}>
-            <link rel="stylesheet" href=${this.cssPathComponent}>
+            <link rel="stylesheet" href="${this.cssPathMain}">
+            <link rel="stylesheet" href="${this.cssPathComponent}">
 
             ${html}
             `;
+            //const app = document.querySelector("app-root");
+            //console.log(app);
+            // const content = app.shadowRoot.getElementById("content");
+            // 
+            // content.appendChild(document.createElement("event-edit"));
 
-            
          
             this.shadowRoot.addEventListener("click", (e) =>{
                 console.log(e.target);
@@ -44,9 +47,11 @@ export class EventEdit extends HTMLElement {
 }
 
     sub() {
+
         PubSub.subscribe(EVENTS.POPUP.OPEN.EDIT_EVENT, () =>{
+            console.log("ecs");
             this.render();
-        })
+        },true)
     }
     pub(event){
         console.log(event.target.dataset.event);
@@ -80,4 +85,4 @@ export class EventEdit extends HTMLElement {
 
 }
 window.customElements.define("event-edit", EventEdit)
-//home-view event-edit
+const eventEdit = new EventEdit()

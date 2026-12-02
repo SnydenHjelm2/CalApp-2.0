@@ -40,6 +40,7 @@ export const EVENTS = {
             CAL: "popup::close::cal"
         }
     },
+
     AUTH: {
         LOGIN: {
             SUCCESS: "auth::login::success",
@@ -55,6 +56,7 @@ export const EVENTS = {
         },
         LOGOUT: "auth::logout"
     },
+
     FILTER: {       // Används för <filter-bar>
         HOME: {
             UPCOMING: "filter::home::upcoming",
@@ -81,17 +83,14 @@ export const EVENTS = {
             BLOCKED: "filter::people::blocked",
             REQUEST: "filter::people::request"
         }
-
-
-
-
-
-
-
-
-
-
     },
+    
+    EVENT_LIST: {
+        HOME: {
+            FILTER: "event-list::home::filter"
+        }
+    },
+
     COMPONENT: {
         LOGIN_REGISTER: {
             NAVIGATE: {

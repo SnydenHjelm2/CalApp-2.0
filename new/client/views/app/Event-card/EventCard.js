@@ -23,16 +23,14 @@ export class EventCard extends HTMLElement {
         this.cssPathComponent = "views/app/Event-Card/EventCard.css";
 
 
-        this.render();
     }
 
     async render() {
         const html = await((await fetch("views/app/Event-Card/draft.html")).text());
-        console.log(html);
         
         this.shadowRoot.innerHTML = `
-            <link rel="stylesheet" href=${this.cssPathMain}>
-            <link rel="stylesheet" href=${this.cssPathComponent}>
+            <link rel="stylesheet" href="${this.cssPathMain}">
+            <link rel="stylesheet" href="${this.cssPathComponent}">
 
             ${html}
             `;
@@ -45,16 +43,21 @@ export class EventCard extends HTMLElement {
 }
 
     sub() {
-        PubSub.subscribe(EVENTS.POPUP.OPEN.EVENT, () =>{
+        // PubSub.subscribe(EVENTS.POPUP.OPEN.EVENT, () =>{
+        //     this.render();
+        // })
+        console.log("ecs");
+        
+        PubSub.subscribe(EVENTS.VIEW.HOME, () =>{
             this.render();
-        })
+        }, true)
     }
     pub(event){
         console.log(event.target.dataset.event);
 
         switch(event.target.dataset.event){
             case "edit-event":
-            PubSub.publish(EVENTS.POPUP.OPEN.EDIT_EVENT, null)
+            PubSub.publish(EVENTS.POPUP.OPEN.EDIT_EVENT, null, true)
             break
 
             case "cancel-event":
@@ -83,5 +86,7 @@ export class EventCard extends HTMLElement {
     disconnectedCallback() {}
 
 }
-window.customElements.define("event-card", EventCard)
-//home-view
+// window.customElements.define("event-card", EventCard)
+//window.customElements.define("home-view", EventCard)
+const eventCard = new EventCard()
+

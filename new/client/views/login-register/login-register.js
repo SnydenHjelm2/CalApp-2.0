@@ -66,13 +66,15 @@ export class LoginRegister extends HTMLElement {
         });
         PubSub.subscribe(EVENTS.AUTH.LOGOUT, () => {
             localStorage.removeItem("user");
+            store.resetState(true);
             this.visibility("flex");
+            this.render();
         });
     }
 
     render(version) {
         this.shadowRoot.innerHTML = `
-            <link rel="stylesheet" href="views/login-register/login-register.css">
+            <link rel="stylesheet" href="/views/login-register/login-register.css">
             <h1>weSYNC</h1>
         `;
         if (!version) {

@@ -26,6 +26,20 @@ export class TopBar extends HTMLElement {
                 </section>
             `;
     }
+
+    connectedCallback() {
+        const logoutBtn = this.shadowRoot.querySelector("#initials");
+        logoutBtn.addEventListener("click", this.onclick);
+    }
+
+    onclick() {
+        PubSub.publish(EVENTS.AUTH.LOGOUT)
+        //this.pubevent(EVENTS.AUTH.LOGOUT);
+    }
+
+    pubevent(eventname) {
+        PubSub.publish(eventname, null, true);
+    }
 }
 
 customElements.define("top-bar", TopBar)

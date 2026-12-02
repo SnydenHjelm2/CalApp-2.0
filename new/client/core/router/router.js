@@ -3,7 +3,10 @@ import { EVENTS } from "../store/events.js";
 import { PubSub } from "../store/pubsub.js";
 
 export const router = {
-    all: [],
+    change(path) {
+        history.pushState({path: `/${path}`}, "", `/${path}`);
+        this.pub();
+    },
 
     async driver() {
         let user = localStorage.getItem("user");
@@ -11,42 +14,46 @@ export const router = {
             console.log("Logged in: " + user);
             user = JSON.parse(user);
             await apiRequest("login", `users?email=${user.email}&pwd=${user.pwd}`);
+            this.read();
+        } else {
+            this.change("");
+            this.read();
+        }
+
+        this.sub();
+    },
+
+    pub() {
+        let urlData = this.read();
+        if (urlData.subview) {
+            PubSub.publish(EVENTS.SUBVIEW[urlData.subview.toUpperCase()], urlData);
+        } else {
+            PubSub.publish(EVENTS.VIEW[urlData.view.toUpperCase()], urlData);
         }
     },
 
-    getAll() {
-        return [...this.all];
-    },
+    read() {
+        let url = this.url();
+        let path = url.pathname;
+        let view = url.pathname.split("/")[1];
+        let subview = url.pathname.split("/")[2];
+        let params = url.searchParams;
 
-    getLast() {
-        return this.last;
-    },
+        if (view === "") view = "home";
 
-    last: {},
-
-    navigate(view, subview, params = {}) {
-        this.last = this.url();
-        this.all.push(this.url());
-
-        let obj = { path: `/${view}`, view: view };
-        if (subview) {
-            obj.subview = subview;
-            obj.path += `/${subview}`;
-        }
-        let paramKeys = Object.keys(params);
-        if (paramKeys.length > 0) {
-            obj.params = params;
-            for (let key in params) {
-                obj.path += `?${key}=${params[key]}`;
+        let obj = { path: `${path}`, view: view };
+        if (subview) obj.subview = subview;
+        if (params.size > 0) {
+            obj.params = Object.fromEntries(params);
+            let paramKeys = Object.keys(obj.params);
+            for (let key in obj.params) {
+                obj.path += `?${key}=${obj.params[key]}`;
                 if (key !== paramKeys[paramKeys.length - 1]) obj.path += "&";
             }
         }
 
-        history.pushState(obj, "", obj.path);
-    },
-
-    pub() {
-        
+        //console.log(obj);
+        return obj;
     },
 
     sub() {

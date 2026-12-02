@@ -25,15 +25,18 @@ export class FilterBar extends HTMLElement {
     }
 
     render() {
-        this
-        this.shadowRoot.innerHTML = `
-            <link rel="stylesheet" href="/components/FilterBar/FilterBar.css">
-
-            ${Object.entries(this.filters).map(([key, eventName], index) => `               
+        const filterButtons = Object.entries(this.filters)
+            .map(([key, eventName], index) => `               
                 <button data-event="${eventName}" class="${index === 0 ? "active" : ""}">
                     ${key.toLocaleLowerCase()}
                 </button>
-            `).join("")}
+            `)
+            .join("");
+
+        this.shadowRoot.innerHTML = `
+            <link rel="stylesheet" href="/components/FilterBar/FilterBar.css">
+
+           ${filterButtons}
         `;
         /* 
                 key får filters key, exempelvis UPCOMING.
@@ -43,7 +46,7 @@ export class FilterBar extends HTMLElement {
 
     connectedCallback() {
         const activeView = this.getAttribute("filterGroup"); //  filterGroup="SEARCH" --> för att veta
-        console.log("VIEW JUST NU: " + activeView);
+        console.log("active view for filter: " + activeView);
 
         this.filters = EVENTS.FILTER[activeView]; // ex: filters = HOME
         /* FILTER: { 
@@ -59,7 +62,7 @@ export class FilterBar extends HTMLElement {
 
         const firstEvent = Object.values(this.filters)[0]; // ex: UPCOMING "filter::home::upcoming"
         if (firstEvent) {
-            this.pubevent(firstEvent); // Pubbar event när filter-bar laddar in
+            PubSub.publish(firstEvent); // Pubbar event när filter-bar laddar in
         }
     }
     disconnectedCallback() {
@@ -70,25 +73,13 @@ export class FilterBar extends HTMLElement {
         for (const [key, eventName] of Object.entries(this.filters)) {
             PubSub.subscribe(eventName, () => this.setActiveButton(eventName)); // Markera knapp
         }
-
-        //LOGIN
-        PubSub.subscribe(EVENTS.AUTH.LOGIN.SUCCESS, () => {
-            this.pubevent(EVENTS.VIEW.HOME);
-        });
     }
-
 
     onClick = (event) => {
         const button = event.target.closest("button[data-event]");
         if (!button) return;
 
-        console.log("TRYCKT FILTER: " + button.dataset.event);
-
-        this.pubevent(button.dataset.event); // filter::x::x // filter::home::upcoming
-    }
-
-    pubevent(eventName, data = null) {
-        PubSub.publish(eventName, data, true); // FILTRERA RESULTAT
+        PubSub.publish(button.dataset.event, null, true); // filter::x::x // filter::home::upcoming
     }
 
     setActiveButton(activeEventName) {

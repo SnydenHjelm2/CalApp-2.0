@@ -19,12 +19,13 @@ import { FilterBar } from "/components/FilterBar/FilterBar.js";
 
 //EVENT components
 import { EventEdit } from "./views/app/Event-edit/EventEdit.js"
-import { EventCard } from "./views/app/Event-card/EventCard.js"
+//import { EventCard } from "./views/app/Event-card/EventCard.js"
 import { EVENTS } from "./core/store/events.js";
 
 //VIEW components
 import { homeView } from "./views/Home/homeView.js";
 import { EventList } from "./components/eventList/eventList.js";
+import { SearchView } from "./views/Search/SearchView.js";
 
 //SEARCH
 import { SearchBar } from "./components/SearchBar/SearchBar.js";

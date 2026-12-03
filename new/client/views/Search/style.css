@@ -1,0 +1,17 @@
+@import '../assets/vars.css';
+
+:host {
+    display: block;      /* eller flex; fyller förälderns bredd automatiskt */
+    padding: 8px 0;
+}
+
+.search-bar {
+    width: 100%;
+    box-sizing: border-box;  /* annars blir 100% + padding bredare än värden */
+    border-radius: 8px;
+    border: none;
+    color: black;
+    background-color: var(--accent-background-color);
+    padding: 8px;
+    font: var(--font-size-system) var(--font-family);
+}

@@ -10,7 +10,7 @@
     border-radius: 8px;
 }
 .search-bar {
-    
+    border-radius: 8px 0 0 8px;
     border: none;
     color: black;
     background-color: var(--accent-background-color); 
@@ -25,9 +25,11 @@
     width: 30px;
     height: inherit;
 }
-.search-icon {
+.search-button .search-icon {
     display: block;
-    background-color: var(--accent-background-color);
-    mask: url("./assets/Search/undefined/Glyph_ undefined.svg") center / contain no-repeat;
-    -webkit-mask: url("./assets/Search/undefined/Glyph_ undefined.svg") center / contain no-repeat;
+    width: 20px;
+    height: 20px;
+    background-color: var(--active-color);
+    mask: url("../../assets/Search/undefined/Glyph_ undefined.svg") center / contain no-repeat;
+    -webkit-mask: url("../../assets/Search/undefined/Glyph_ undefined.svg") center / contain no-repeat;
 }

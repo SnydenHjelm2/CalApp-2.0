@@ -1,6 +1,12 @@
-// import { EVENTS } from "../../core/store/events.js";
-// import { PubSub } from "../../core/store/pubsub.js";
-// import { personWidget } from "../person-widget/personWidget.js";
+import { EVENTS } from "../../core/store/events.js";
+import { PubSub } from "../../core/store/pubsub.js";
+import { personWidget } from "../person-widget/personWidget.js";
+import { ButtonWithText } from "../button-with-text.js" // obs kan bli fel när nån lägger komp i en mapp
+
+/** ATT GÖRA
+ * Kryss- och add-knappen har ingen klickhanterare.
+
+**/
 
  class MiniUserCard extends HTMLElement {
     constructor(){
@@ -9,7 +15,7 @@
         this.attachShadow({mode: 'open'});
         
         this.shadowRoot.innerHTML = `
-            <link rel="stylesheet" href="userCompCard.css">
+            <link rel="stylesheet" href="/components/add-edit-userComp/userCompCard.css">
         `;
     }
 
@@ -41,7 +47,6 @@
         backG.classList.add("card");
 
         //customComp 
-        // (bytte namn från personWidget -> personWidgetEl, annars skuggar den importen ovan)
         let personWidgetEl = document.createElement("person-widget");
         
         // div för Namn o email
@@ -53,7 +58,7 @@
         nameEmail.textContent = this.getAttribute("email") ?? "";
 
         //dropDown 
-        const alternatives = ["Edit", "View"]; // kankse fler kanske inte ska vara hårdkodad. Kanske ska hämtas från state
+        const alternatives = ["Edit", "View"]; // kankse fler,  kanske inte ska vara hårdkodad. Kanske ska hämtas från state? canAll, canAddEvent, canPostMsg och canAddUser är i json
         const select = document.createElement("select");
         select.id = "authority"; 
         select.classList.add("authority");
@@ -83,7 +88,7 @@
         backG.classList.add("card");
 
         //customComp 
-        //let personWidgetEl = document.createElement("person-widget");
+        let personWidgetEl = document.createElement("person-widget");
         
         // div för Namn o email
         const nameEmailContainer = document.createElement("div");
@@ -93,7 +98,7 @@
         nameH3.textContent = this.getAttribute("name") ?? "";
         nameEmail.textContent = this.getAttribute("email") ?? "";
 
-        const addButton = document.createElement("user-button-with-text"); // kanske 
+        const addButton = document.createElement("button-with-text"); // kanske 
         addButton.setAttribute("text","add");
         addButton.classList.add("add-button");
 

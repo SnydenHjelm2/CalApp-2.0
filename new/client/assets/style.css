@@ -20,14 +20,18 @@
     padding: 2px;
     cursor: pointer;
     border-radius: 25px;
-    box-shadow: 0 1px 2px var(--shadow-color);
+    
     background-color: transparent;
     .btn-icon {
         display: block;
         width: 16px;
         height: 16px;
-        background-color: var(--active-color);
+        background-color: rgba(0, 0, 0, 0.435);
     }
+}
+
+.btn-with-icon:hover {
+    filter: brightness(1.08);
 }
 
 .btn:hover { filter: brightness(1.08); }

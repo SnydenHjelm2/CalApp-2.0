@@ -16,14 +16,9 @@ export class ButtonWithText extends HTMLElement{
         this.render();
     }
 
-    async create(resource, payload){
-        try {
-            let data = await apiRequest(resource, "POST", payload);
-            PubSub.publish(EVENTS.API.RESPONSE.RECEIVED.SUCCESS, { action: "create", resource, data }, true);
-        }
-        catch(error){
-            PubSub.publish(EVENTS.API.RESPONSE.RECEIVED.FAILED, { action: "create", resource, error: error.message }, true)
-        }
+    create(resource, payload){
+        PubSub.publish("THIS IS NOT DONE", {resource, payload}, true);
+
         
     }
 

@@ -35,6 +35,9 @@ export const apiRequest = async (action, endpoint, method = "GET", body = null) 
 
         if (resp.ok) {
             PubSub.publish(EVENTS.API.RESPONSE.RECEIVED.SUCCESS, obj);
+            let state = {};
+            state[endpoint.split("?")[0]] = obj.body;
+            store.setState(state, obj);
         } else {
             PubSub.publish(EVENTS.API.RESPONSE.RECEIVED.FAILED, obj);
         }

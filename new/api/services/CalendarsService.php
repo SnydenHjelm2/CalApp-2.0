@@ -28,6 +28,21 @@ class CalendarsService{
         }
     }
 
+    public static function calendarsByUserId($input) {
+        $calDb = new DBAccess("calendars");
+        $usersCalsDb = new DBAccess("users_calendars");
+
+        $userId = $input["userId"] ?? null;
+
+        $connections = array_values(array_filter($usersCalsDb->getAll(), fn($x) => $x["userId"] === $userId));
+
+        $cals = [];
+        foreach($connections as $conn) {
+            $cals = [...$cals, ...array_values(array_filter($calDb->getAll(), fn($x) => $x["id"] === $conn["calId"]))];
+        }
+        return $cals;
+    }
+
     public static function calendarsPost($input){
         $db = new DBAccess("calendars");
         $calendarTable = $db->getAll();

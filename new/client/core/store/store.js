@@ -12,16 +12,40 @@ class Store {
         Store.allStates.push(this._state)
     }
 
+    //Edit an object in the state, key: name of the key, obj: the object you want to edit
+    editInState(key, obj) {
+        if (typeof obj !== "object" || Array.isArray(obj)) {
+            return false;
+        }
+
+        let state = this.getState();
+        if (!Object.hasOwn(state, key)) return false;
+
+        let index = state[key].findIndex((x) => x.id === obj.id);
+        if (index < 0) return false;
+
+        state[key][index] = obj;
+        return state[key];
+    }
+
     getState() {
         return structuredClone(this._state);
     }
 
 
     // Expects: {key1: callback1, key2: callback2...}, supports multiple keys
-    setState(newState, data, consoleLogIt = false) {
+    setState(newState, responseData = {}, consoleLogIt = false) {
         // Reject invalid format
         if (typeof newState !== "object" || Array.isArray(newState)) {
             return false;
+        }
+
+        //Actions that do not update state should return early. Don't know if there are other than "register".
+        if (responseData.action === "register") return false;
+
+        //Removes keys from newState that do not exist in state
+        for (let key in newState) {
+            if (!Object.hasOwn(this._state, key)) delete newState[key];
         }
 
         if (consoleLogIt) {
@@ -30,21 +54,50 @@ class Store {
 
         this.lastState = this.getState();
 
-        for (let key in newState) {
-            if (!this._state[key]) {
-                delete newState[key];
-                continue;
-            }
-
-            if (key === "user") {
-                newState[key] = {...this.getState()[key], ...newState[key]};
-                delete newState[key].pwd; 
-                continue;
-            }
-
-            if (newState[key].length === 0) continue;
-            newState[key] = [...this.getState()[key], ...newState[key]];
+        //Checks if the "action" was "login" - should alter the "user" key and not "users" key
+        if (responseData.action === "login") {
+            newState.user = newState.users;
+            delete newState.users;
+            delete newState.user.pwd;
+            this._state = Object.assign(this._state, newState);
+            return true;
         }
+
+        //Checks for GET and POST methods. I think they should work with the same logic (adding data to state)
+        if (responseData.method === "GET" || responseData.method === "POST") {
+            for (let key in newState) {
+
+                if (Array.isArray(newState[key])) {
+                    newState[key] = [...this.getState()[key], ...newState[key]];
+                } else {
+                    if (key === "users") delete newState[key].pwd;
+                    newState[key] = [...this.getState()[key], newState[key]];
+                }
+            }
+        }
+
+        //Check for PATCH method. Alters existing objects in state. Returns false if no matching object in state was found
+        if (responseData.method === "PATCH") {
+            for (let key in newState) {
+                for (let obj in newState[key]) {
+                    let alteredArr = this.editInState(key, obj);
+                    if (!alteredArr) return false;
+                    newState[key] = alteredArr;
+                }
+            }
+        }
+
+        //Check for DELETE method. Deletes existing objects from state. Returns false if object was not found in state.
+        if (responseData.method === "DELETE") {
+            for (let key in newState) {
+                for (let obj in newState[key]) {
+                    let alteredArr = this.removeFromState(key, obj);
+                    if (!alteredArr) return false;
+                    newState[key] = alteredArr;
+                }
+            }
+        }
+
         this._state = Object.assign(this._state, newState);
 
         // Notify about state change per key
@@ -66,16 +119,14 @@ class Store {
             return false;
         }
 
-        let stateKey = this.getState()[key];
-        if (!stateKey) return false;
+        let state = this.getState();
+        if (!Object.hasOwn(state, key)) return false;
 
-        let index = stateKey.findIndex((x) => x.id === obj.id);
+        let index = state[key].findIndex((x) => x.id === obj.id);
         if (index < 0) return false;
 
-        stateKey.splice(index, 1);
-
-        this._state[key] = stateKey;
-        this.notify(key, stateKey);
+        state[key].splice(index, 1);
+        return state[key];
     }
 
     set state(value) {

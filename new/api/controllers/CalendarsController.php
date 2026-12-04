@@ -17,6 +17,8 @@ class CalendarsController{
                     if(isset($input["id"])){
                         return Response::send(CalendarsService::calendarsGetById($input), 200);
     
+                    } else if (isset($input["userId"])) {
+                        return Response::send(CalendarsService::calendarsByUserId($input), 200);
                     } else {
                         return Response::send(["error" => "Value missing"], 400);
                     }

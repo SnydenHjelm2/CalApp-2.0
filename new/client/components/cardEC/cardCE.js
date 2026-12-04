@@ -1,5 +1,6 @@
 import { EVENTS } from "../../core/store/events.js";
 import { PubSub } from "../../core/store/pubsub.js";
+import { store } from "../../core/store/store.js"; 
 
 const MONTHS = ["Jan","Feb","Mar","Apr","Maj","Jun","Jul","Aug","Sep","Okt","Nov","Dec"];
 
@@ -9,6 +10,15 @@ const REQUIRED = {
 };
 
 
+/* 
+    ändringar som sker hur löser vi det?? lyssnare på event editNågot går till state eventnyckel sub på state
+    när kort försvinner vad händer då?? 
+    lyssnar jag finns jag ens? EJ BORT annars uppdate
+
+    hämta hela state 
+    members är är inte en siffra utan en lista, users_calenders i state som har relation mellan user o cal
+
+*/
 export class Card extends HTMLElement {
 
     constructor(){
@@ -78,6 +88,8 @@ export class Card extends HTMLElement {
 
     buildEvent(){
 
+        const state = store.getState(); // kanske inte 
+
         const date = this.getAttribute("date");
         const [y, m, d] = date.split("-");
         
@@ -113,6 +125,9 @@ export class Card extends HTMLElement {
     }
     
     buildCal() {
+
+        const state = store.getState(); // kanske inte 
+
         const cardBackg = document.createElement('div');
         cardBackg.classList.add('card', 'cardCal');
         cardBackg.setAttribute("type", "cal");

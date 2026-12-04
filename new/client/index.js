@@ -6,6 +6,7 @@ import { apiRequest } from "./services/api.js";
 
 //STORE
 import { store } from "./core/store/store.js";
+import { EVENTS } from "./core/store/events.js";
 
 //PUBSUB
 import { PubSub } from "./core/store/pubsub.js";
@@ -17,15 +18,17 @@ import { BottomNav } from "./components/BottomNav/BottomNav.js";
 import { TopBar } from "./components/TopBar/TopBar.js";
 import { FilterBar } from "/components/FilterBar/FilterBar.js";
 
-//EVENT components
+//POPUP components
 import { EventEdit } from "./views/app/Event-edit/EventEdit.js"
-//import { EventCard } from "./views/app/Event-card/EventCard.js"
-import { EVENTS } from "./core/store/events.js";
+import { EventCard } from "./views/app/Event-card/EventCard.js"
+
 
 //VIEW components
 import { homeView } from "./views/Home/homeView.js";
+
+
+//COMPONENTS 
 import { EventList } from "./components/eventList/eventList.js";
-import { SearchView } from "./views/Search/SearchView.js";
 
 //SEARCH
 import { SearchBar } from "./components/SearchBar/SearchBar.js";

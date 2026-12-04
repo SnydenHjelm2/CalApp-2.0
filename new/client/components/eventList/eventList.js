@@ -1,3 +1,4 @@
+import "../../components/cardEC/cardCE.js";
 import { PubSub } from "../../core/store/pubsub.js";
 import { store } from "../../core/store/store.js";
 import { EVENTS } from "../../core/store/events.js";
@@ -7,8 +8,10 @@ export class EventList extends HTMLElement {
         super();
         this.attachShadow({ mode: "open" });
 
-        // Samma startvärde som i homeView
+        // Sätter startvärde på filter menyn
         this.activeFilter = EVENTS.FILTER.HOME.UPCOMING;
+
+        this.searchResults = null;
     }
 
     connectedCallback() {
@@ -20,52 +23,96 @@ export class EventList extends HTMLElement {
 
     sub() {
         //Hämta vilken filterknapp som är aktiv
-        PubSub.subscribe(EVENTS.EVENT_LIST.HOME.FILTER, (data) => {
-            if (!data || data.filter == null) {
-                return;
-            }
+        const filterEvents = [
+            EVENTS.FILTER.HOME.UPCOMING,
+            EVENTS.FILTER.HOME.INVITED,
+            EVENTS.FILTER.HOME.HOSTING
+        ];
 
-            this.activeFilter = data.filter;
+        filterEvents.forEach((filterEvent) => {
+            PubSub.subscribe(filterEvent, () => {
+                this.activeFilter = filterEvent;
+                this.render();
+            });
+        });
+
+        // Rendera om när storen ändras
+        store.subscribe("events", () => this.render());
+
+        // Cals påverkar INVITED filtret
+        store.subscribe("calendars", () => this.render());
+
+        // Sökresultat från searchbar
+        PubSub.subscribe(EVENTS.SEARCH.RESULT.EVENTS, (results) => {
+            this.searchResults = Array.isArray(results) ? results : null;
             this.render();
-        })
+        });
+    }
+
+    getEventDate(ev) {
+        return new Date(`${ev.date}T${ev.time}`);
     }
 
     getFilteredEvents() {
         const state = store.getState();
         const events = state.events || [];
-        const currentDate = new Date();
+        let result;
 
         //Om användare inte är admin och kalendern är public, visa invited
         if (this.activeFilter === EVENTS.FILTER.HOME.INVITED) {
-            return events.filter((ev) => !ev.isAdmin && !this.isCalPublic(ev.calId));
+            result = events.filter((ev) => !ev.isAdmin && !this.isCalPublic(ev.calId));
         }
 
         //Om användare är admin, visa hosting
         else if (this.activeFilter === EVENTS.FILTER.HOME.HOSTING) {
-            return events.filter((ev) => ev.isAdmin);
+            result = events.filter((ev) => ev.isAdmin);
         }
 
-        //Om eventets datum är senare än dagens datum, visa upcoming
+        //Om eventets datum och tid är senare än tillfället, visa upcoming
         else if (this.activeFilter === EVENTS.FILTER.HOME.UPCOMING) {
-            return events.filter((ev) => ev.date > currentDate); //Hypotetiskt, osäker på hur vi skriver datum. Fixar senare.
+            const currentTime = new Date();
+            result = events.filter((ev) => this.getEventDate(ev) > currentTime);
+        } else {
+            result = events;
         }
 
-        return events || [];
+        const kept = [];
+
+        for (const ev of result) {                 
+            let foundInSearch = false;
+
+            for (const r of this.searchResults) { 
+                if (r.id === ev.id) {              
+                    foundInSearch = true;
+                }
+            }
+
+            if (foundInSearch) {
+                kept.push(ev);
+            }
+        }
+
+        result = kept;
+
+        // Sorterar efter närmsta event
+        return result.sort((a, b) => this.getEventDate(a) - this.getEventDate(b));
     }
 
     isCalPublic(calId) {
-        let cals = store.getState().calenders;
+        let cals = store.getState().calendars || [];
 
         for (let cal of cals) {
             if (cal.id === calId) {
                 return cal.isPublic === 1;
             }
         }
+
+        return false;
     }
 
     getMonth(monthNumber) {
         let months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-        return months[parseInt(monthNumber) - 1];
+        return months[Number(monthNumber) - 1];
     }
 
     render() {
@@ -73,7 +120,9 @@ export class EventList extends HTMLElement {
         this.shadowRoot.innerHTML = "";
 
         if (filteredEvents.length === 0) {
-            this.shadowRoot.innerHTML = "No events found.";
+            const message = document.createElement("p");
+            message.textContent = "No events found.";
+            this.shadowRoot.appendChild(message);
             return;
         }
 
@@ -81,8 +130,8 @@ export class EventList extends HTMLElement {
             let eventCard = document.createElement("card-ce");
             eventCard.setAttribute("type", "event");
             eventCard.setAttribute("id", "e" + event.id);
-            eventCard.setAttribute("day", event.Date.split("-")[2]);
-            eventCard.setAttribute("month", getMonth(event.Date.split("-")[1]));
+            eventCard.setAttribute("day", event.date.split("-")[2]);
+            eventCard.setAttribute("month", this.getMonth(event.date.split("-")[1]));
             eventCard.setAttribute("title", event.name);
             eventCard.setAttribute("time", event.time);
             eventCard.setAttribute("group", event.calId);

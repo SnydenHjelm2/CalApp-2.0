@@ -3,6 +3,7 @@ import { PubSub } from "../../core/store/pubsub.js";
 import { store } from "../../core/store/store.js";
 import { EVENTS } from "../../core/store/events.js";
 import { apiRequest } from "../../services/api.js";
+import { SearchList } from "./SearchList.js";
 
 export class SearchView extends HTMLElement {
     constructor() {
@@ -17,7 +18,6 @@ export class SearchView extends HTMLElement {
         this.filters = EVENTS.FILTER.SEARCH;
         this.activeFilter = EVENTS.FILTER.SEARCH.EVENT;
         this.db = store.getState();
-        console.log(this.db);
 
         // CSS
         this.shadowRoot.innerHTML = `
@@ -39,6 +39,7 @@ export class SearchView extends HTMLElement {
         this.shadowRoot.innerHTML += `
             <filter-bar filterGroup="SEARCH"></filter-bar>
             <search-bar context="SEARCH" data-resource="${this.db}"></search-bar>
+            <search-list></search-list>
         `;
         
     }
@@ -55,6 +56,7 @@ export class SearchView extends HTMLElement {
         PubSub.subscribe(EVENTS.API.RESPONSE.RECEIVED.SUCCESS, (data) => {
             if (data.action == action) {
                 this.db = data.reso;
+                
             }
         })
         PubSub.subscribe(EVENTS.API.RESPONSE.RECEIVED.FAILED, (data) => {

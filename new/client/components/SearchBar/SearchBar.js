@@ -22,6 +22,7 @@ export class SearchBar extends HTMLElement {
         this.resource;
         this.context;
         this.searchResult;
+        this.input;
 
         //Use a separate CSS file, link it in the shadowRoots innerHTML
         this.shadowRoot.innerHTML = `
@@ -49,6 +50,11 @@ export class SearchBar extends HTMLElement {
         button.appendChild(icon);
         searchWrapper.append(this.input, button);
         this.shadowRoot.appendChild(searchWrapper)
+
+        button.addEventListener("click", () => {
+            console.log("click");
+            this.search(this.input.value);
+        })
     }
 
     sub() {
@@ -71,18 +77,45 @@ export class SearchBar extends HTMLElement {
     connectedCallback() {
         this.context = this.getAttribute("context");
         this.resource = this.dataset.resource;
+        console.log(this.resource);
         this.render();
         this.sub();
     }
 
 
-    search(input){
+    async search(input){
         const q = input.trim().toLowerCase();
-        const results = this.resource.filter(x => {
-            x.name?.toLowerCase().includes(q) ||
-            x.tags?.some(t => t.toLowerCase().includes(q));
-        })
-        PubSub.publish(EVENTS.SEARCH[this.context.toUpperCase()], results);
+        console.log(q)
+        const searchAction = `Search action in: ${this.context}`;
+        const req = await apiRequest(searchAction, `${this.resources[0]}`, "GET");
+        /*PubSub.subscribe(EVENTS.API.RESPONSE.RECEIVED, (data) => {
+            if (searchAction == data.action) {
+                console.log("In if")
+                const results = data.body.filter(x => x.name.includes(q));
+                console.log(results);
+                if (results) {
+                    if (this.context != "SEARCH") {
+                        PubSub.publish(EVENTS.SEARCH.RESULT[this.context.toUpperCase()], results);
+                    } else {
+                        PubSub.publish
+                    }
+                } else {
+                    PubSub.publish(EVENTS.SEARCH.RESULT[this.context.toUpperCase()], {results: "Not found"});
+                }
+            }
+        })*/
+        if (req.statusText = "OK") {
+            const results = req.body.filter(x => x.name.includes(q));
+            if (results) {
+                PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], results, true);
+            } else {
+                PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], {results: "Not found"}, true);
+            }
+        } else {
+            console.log(req);
+        }
+        
+        
     }
 
     disconnectedCallback() {

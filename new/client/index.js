@@ -25,10 +25,13 @@ import { EventCard } from "./views/app/Event-card/EventCard.js"
 
 //VIEW components
 import { homeView } from "./views/Home/homeView.js";
+import { SearchView } from "./views/Search/SearchView.js";
 
 
 //COMPONENTS 
 import { EventList } from "./components/eventList/eventList.js";
+import { ButtonWithText } from "./components/buttons/button-with-text.js";
+import { ButtonWithIcon } from "./components/buttons/button-with-icon.js";
 
 //SEARCH
 import { SearchBar } from "./components/SearchBar/SearchBar.js";

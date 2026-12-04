@@ -25,6 +25,8 @@ export class SearchView extends HTMLElement {
             <link rel="stylesheet" href="./assets/style.css">
             <link rel="stylesheet" href="./views/Search/style.css">
         `;
+
+        this.unsubscribe = [];
     }
 
     connectedCallback() {
@@ -39,15 +41,22 @@ export class SearchView extends HTMLElement {
         this.shadowRoot.innerHTML += `
             <filter-bar filterGroup="SEARCH"></filter-bar>
             <search-bar context="SEARCH" data-resource="${this.db}"></search-bar>
+            <button-with-text text="Add", data-action="add-user", data-event="button::user::add" data-user-id=" [insert user id] "></button-with-text>
+            <button-with-icon iconType="add" data-action="add" data-event="${EVENTS.BUTTON.USER.ADD}"></button-with-icon>
+            <button-with-icon iconType="close" data-action="close" data-event="${EVENTS.POPUP.CLOSE.CAL}"></button-with-icon>
+            <button-with-icon iconType="chat" data-action="open-chat" data-event="${EVENTS.VIEW.CHAT}"></button-with-icon>
             <search-list></search-list>
         `;
         
     }
 
     sub() {
-        PubSub.subscribe(EVENTS.FILTER.SEARCH.CAL, () => this.getResource("search cals", "calendars"));
-        PubSub.subscribe(EVENTS.FILTER.SEARCH.EVENT, () => this.getResource("search events", "events"));
-        PubSub.subscribe(EVENTS.FILTER.SEARCH.USER, () => this.getResource("search users", "users"));
+        let subscription1 = PubSub.subscribe(EVENTS.FILTER.SEARCH.CAL, () => this.getResource("search cals", "calendars"));
+        let subscription2 = PubSub.subscribe(EVENTS.FILTER.SEARCH.EVENT, () => this.getResource("search events", "events"));
+        let subscription3 = PubSub.subscribe(EVENTS.FILTER.SEARCH.USER, () => this.getResource("search users", "users"));
+
+        this.unsubscribe.push(subscription1, subscription2, subscription3);
+        console.log(this.unsubscribe);
     }
 
     async getResource(action, resource){

@@ -76,23 +76,25 @@ export class EventList extends HTMLElement {
             result = events;
         }
 
-        const kept = [];
+        if (this.searchResults) {
+            const kept = [];
 
-        for (const ev of result) {                 
-            let foundInSearch = false;
+            for (const ev of result) {
+                let foundInSearch = false;
 
-            for (const r of this.searchResults) { 
-                if (r.id === ev.id) {              
-                    foundInSearch = true;
+                for (const r of this.searchResults) {
+                    if (r.id === ev.id) {
+                        foundInSearch = true;
+                    }
+                }
+
+                if (foundInSearch) {
+                    kept.push(ev);
                 }
             }
 
-            if (foundInSearch) {
-                kept.push(ev);
-            }
+            result = kept;
         }
-
-        result = kept;
 
         // Sorterar efter närmsta event
         return result.sort((a, b) => this.getEventDate(a) - this.getEventDate(b));

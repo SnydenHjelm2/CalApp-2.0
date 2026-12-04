@@ -1,5 +1,5 @@
 import { EVENTS } from "../../core/store/events.js";
-import { Pubsub } from "../../core/store/pubsub.js";
+import { PubSub } from "../../core/store/pubsub.js";
 
 export class Card extends HTMLElement {
     constructor(){
@@ -7,7 +7,7 @@ export class Card extends HTMLElement {
         this.attachShadow({mode : 'open'});
 
         this.shadowRoot.innerHTML = `
-            <link rel="stylesheet" href="cardCE.css">
+            <link rel="stylesheet" href="/compontents/cardCE/cardCE.css">
         `;
     }
 

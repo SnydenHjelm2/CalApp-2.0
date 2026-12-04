@@ -80,6 +80,7 @@ export class FilterBar extends HTMLElement {
         if (!button) return;
 
         PubSub.publish(button.dataset.event, null, true); // filter::x::x // filter::home::upcoming
+
     }
 
     setActiveButton(activeEventName) {

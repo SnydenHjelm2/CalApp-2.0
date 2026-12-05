@@ -1,4 +1,5 @@
-import "../../components/cardEC/cardCE.js";
+import "../cardEC/cardCE.js";
+import "../text-button/textButton.js";
 import { PubSub } from "../../core/store/pubsub.js";
 import { store } from "../../core/store/store.js";
 import { EVENTS } from "../../core/store/events.js";
@@ -10,8 +11,9 @@ export class EventList extends HTMLElement {
 
         // Sätter startvärde på filter menyn
         this.activeFilter = EVENTS.FILTER.HOME.UPCOMING;
-
         this.searchResults = null;
+        //Sätter showAll till false eftersom att endast 5 events ska visas i listan till en början
+        this.showAll = false;
     }
 
     connectedCallback() {
@@ -117,6 +119,7 @@ export class EventList extends HTMLElement {
         return months[Number(monthNumber) - 1];
     }
 
+    /* Orginal render
     render() {
         const filteredEvents = this.getFilteredEvents();
         this.shadowRoot.innerHTML = "";
@@ -139,6 +142,68 @@ export class EventList extends HTMLElement {
             eventCard.setAttribute("group", event.calId);
 
             this.shadowRoot.appendChild(eventCard);
+        }
+    } */
+
+    //Affes försök på att hantera visa mer och visa mindre
+    render() {
+        const filteredEvents = this.getFilteredEvents();
+        this.shadowRoot.innerHTML = "";
+
+        if (filteredEvents.length === 0) {
+            const message = document.createElement("p");
+            message.textContent = "No events found.";
+            this.shadowRoot.appendChild(message);
+            return;
+        }
+
+        //Maxantalet events som ska visas i listan by default
+        const limit = 5;
+        //Samlar alla eventIds i en array för att senare kontrollera att det inte skapas dubletter
+        const addedIds = [];
+        //Ifall det finns fler events än vad som visas
+        let hasMoreEvents = false;
+
+        for (let event of filteredEvents) {
+            //Kontrollerar så att inga dubletter skapas
+            if (addedIds.includes(event.id)) {
+                continue;
+            }
+            //Om showAll är false (som det är av default) och det finns fler events än limit, ändras hasMoreEvents till true och loopen avbryts
+            if (!this.showAll && addedIds.length >= limit) {
+                hasMoreEvents = true;
+                break;
+            }
+
+            let eventCard = document.createElement("card-ce");
+            eventCard.setAttribute("type", "event");
+            eventCard.setAttribute("id", "e" + event.id);
+            eventCard.setAttribute("day", event.date.split("-")[2]);
+            eventCard.setAttribute("month", this.getMonth(event.date.split("-")[1]));
+            eventCard.setAttribute("title", event.name);
+            eventCard.setAttribute("time", event.time);
+            eventCard.setAttribute("group", event.calId);
+
+            this.shadowRoot.appendChild(eventCard);
+            //Lägger till eventId i addedIds
+            addedIds.push(event.id);
+        }
+
+        //Skapar en visa mer knapp om det finns fler events som inte visas
+        if (hasMoreEvents) {
+            const showMoreBtn = document.createElement("text-button");
+            if (!this.showAll) {
+                showMoreBtn.textContent = "Show more";
+            }
+            else {
+                showMoreBtn.textContent = "Show less";
+            }
+
+            showMoreBtn.addEventListener("click", () => {
+                this.showAll = true;
+                this.render();
+            });
+            this.shadowRoot.appendChild(showMoreBtn);
         }
     }
 

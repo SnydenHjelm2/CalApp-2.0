@@ -1,3 +1,15 @@
+/* 
+
+
+    hämta hela state 
+    members är är inte en siffra utan en lista, users_calenders i state som har relation mellan user o cal
+
+    * Nytt
+    vad händer om event / cal försvinner men inte är synlig? Borde inte det ändras eller visas med css
+    Listan måste hålla kolla på ändringar av kort för att hålla de sorted
+    Listan måste kontrollera om nytt event kommer med i state o sedan skapa det
+
+*/
 import { EVENTS } from "../../core/store/events.js";
 import { PubSub } from "../../core/store/pubsub.js";
 import { store } from "../../core/store/store.js"; 
@@ -9,21 +21,18 @@ const REQUIRED = {
     cal:   ["calId", "title", "creator", "members"]
 };
 
+const KEY = { event: "events", cal: "calendars" };
+const ID_ATTR = { event: "eventId", cal: "calId" };
 
-/* 
-    ändringar som sker hur löser vi det?? lyssnare på event editNågot går till state eventnyckel sub på state
-    när kort försvinner vad händer då?? 
-    lyssnar jag finns jag ens? EJ BORT annars uppdate
-
-    hämta hela state 
-    members är är inte en siffra utan en lista, users_calenders i state som har relation mellan user o cal
-
-*/
 export class Card extends HTMLElement {
 
     constructor(){
         super();
         this.attachShadow({mode : 'open'});
+
+        this.refs = null;
+        this.shown = null;
+        this.unsubs = [];
 
         this.shadowRoot.innerHTML = `
             <link rel="stylesheet" href="/compontents/cardCE/cardCE.css">
@@ -32,9 +41,38 @@ export class Card extends HTMLElement {
 
     connectedCallback(){
         this.render();
+        this.unsubscribe = store.subscribe(KEY[this.getAttribute("type")], (list) => {
+            this.onStoreUpdate(list);
+        });
     }
 
-    disconnectedCallback(){} // behövs inte den för att ta bort ifall vy byts?? 
+    disconnectedCallback() {
+        if (this.unsubscribe) this.unsubscribe();
+    }
+
+    onStoreUpdate(list){
+        const type = this.getAttr("type");
+        const record = list.find(item => item.id === this.getAttribute(ID_ATTR[type]));
+
+        if (!record || record.isDeleted) {
+            this.remove();
+        return;
+        }
+
+
+        const next = this.toDisplay(record);
+        const changed = Object.keys(next).some(key => next[key] !== this.shown[key]);
+        if (!changed) return;
+        this.shown = next;
+        this.applyValues();
+    }
+
+    toDisplay(record) {
+        if (this.getAttribute("type") === "event") {
+            return { title: record.name, date: record.date, time: record.time };
+        }
+        return { title: record.name };
+    }
 
     render(){
         if (this.shadowRoot.querySelector(".card")) return; // redan renderad
@@ -82,13 +120,24 @@ export class Card extends HTMLElement {
         return true;
     }
 
+    applyValues() {
+        if (this.getAttribute("type") === "event") {
+            const [, m, d] = this.shown.date.split("-");
+            const { textCLD, h3Middle, textMiddle } = this.refs;
+            textCLD.replaceChildren(String(Number(d)), document.createElement("br"), MONTHS[Number(m) - 1]);
+            h3Middle.textContent = this.shown.title;
+            textMiddle.replaceChildren(this.shown.time, document.createElement("br"), this.getAttribute("group"));
+        } else {
+            this.refs.h3Cal.textContent = this.shown.title;
+            this.refs.textCal.textContent = `${this.getAttribute("creator")} · ${this.getAttribute("members")} medlemmar`;
+        }
+    }
+
     getAttr(attrString) {
         return this.getAttribute(attrString);
     }
 
     buildEvent(){
-
-        const state = store.getState(); // kanske inte 
 
         const date = this.getAttribute("date");
         const [y, m, d] = date.split("-");
@@ -111,22 +160,22 @@ export class Card extends HTMLElement {
 
         const cardRightDiv = document.createElement('div');
         cardRightDiv.classList.add('cardRight');
-        
+
         cardLeftDiv.append(textCLD);
         cardMiddleDiv.append(h3Middle, textMiddle);
         cardBackg.append(cardLeftDiv, cardMiddleDiv, cardRightDiv);
 
-        // //test html <card-ce type="event" id="e1" date="2026-12-02" title="Try bouldering Triangeln" time="11:20" group="Bucketlist gang"></card-ce>
-        textCLD.innerHTML = `${Number(d)}<br>${MONTHS[Number(m) - 1]}`;
-        h3Middle.textContent = this.getAttribute('title');
-        textMiddle.innerHTML = `${this.getAttribute('time')}<br>${this.getAttribute('group')}`;
-
+        this.refs = { textCLD, h3Middle, textMiddle };
+        this.shown = {
+            title: this.getAttribute("title"),
+            date: this.getAttribute("date"),
+            time: this.getAttribute("time")
+        };
+        this.applyValues();
         return cardBackg;
     }
     
     buildCal() {
-
-        const state = store.getState(); // kanske inte 
 
         const cardBackg = document.createElement('div');
         cardBackg.classList.add('card', 'cardCal');
@@ -144,9 +193,9 @@ export class Card extends HTMLElement {
         cardMiddleDiv.append(h3Cal, textCal);
         cardBackg.append(cardMiddleDiv, cardRightDiv);
 
-        h3Cal.textContent = this.getAttribute('title');
-        textCal.textContent = `${this.getAttribute('creator')} · ${this.getAttribute('members')} medlemmar`;
-
+        this.refs = { h3Cal, textCal };
+        this.shown = { title: this.getAttribute("title") };
+        this.applyValues();
         return cardBackg;
     }
 

@@ -200,8 +200,15 @@ export class EventList extends HTMLElement {
             }
 
             showMoreBtn.addEventListener("click", () => {
-                this.showAll = true;
-                this.render();
+                if (!this.showAll) {
+                    this.showAll = true;
+                    this.render();
+                }
+                else {
+                    this.showAll = false;
+                    this.render();
+                }
+
             });
             this.shadowRoot.appendChild(showMoreBtn);
         }

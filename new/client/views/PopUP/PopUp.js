@@ -31,7 +31,7 @@ export class PopUp extends HTMLElement {
 
     openPopUp(eventName,data) {
 
-        console.log("pop!",POPUP_COMPONENT_TAGS[eventName], data);
+        console.log("pop!",POPUP_COMPONENT_TAGS[eventName], eventName, data);
         
 
         let popup = this.shadowRoot.getElementById("pop-up")
@@ -43,7 +43,7 @@ export class PopUp extends HTMLElement {
                 content.setAttribute(key, value);
             });
         }
-        popup.appendChild(content)
+        popup.replaceChildren(content)
         
     }
 

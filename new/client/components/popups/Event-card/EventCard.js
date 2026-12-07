@@ -20,7 +20,6 @@ export class EventCard extends HTMLElement {
         this.data = store.getState();
         this.cssPathMain = "../../../assets/vars.css";
         this.cssPathComponent = "../../../components/popups/Event-card/EventCard.css";
-        this.render()
 
 
     }
@@ -79,6 +78,8 @@ export class EventCard extends HTMLElement {
         //     let type = this.getAttribute("type");
         //     if (type === "create") this.create();
         // });
+        this.render()
+
     }
 
     disconnectedCallback() {}

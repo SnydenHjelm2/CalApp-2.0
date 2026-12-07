@@ -1,7 +1,8 @@
 import { EVENTS } from "../../core/store/events.js";
 import { PubSub } from "../../core/store/pubsub.js";
 import { personWidget } from "../person-widget/personWidget.js";
-import { ButtonWithText } from "../button-with-text.js" // obs kan bli fel när nån lägger komp i en mapp
+import { ButtonWithText } from "../buttons/button-with-text.js";
+import { ButtonWithIcon } from "../buttons/button-with-icon.js" ;
 
 /** ATT GÖRA
  * Kryss- och add-knappen har ingen klickhanterare.
@@ -27,7 +28,14 @@ import { ButtonWithText } from "../button-with-text.js" // obs kan bli fel när 
         const type = this.getAttribute("type");
         let card;
         const mode = this.getAttribute("mode"); // Vet ej om vi ska ha type eller mode
-       
+
+        if (this.shadowRoot.querySelector(".card")) return; // redan renderad
+
+        if (!this.hasAttribute("user-id")) {
+            console.log("mini-user-card saknar attribut: user-id");
+            return;
+        }
+            
         // tillfälligt för att kunna testa korten: <mini-user-card mode="edit"> / mode="add"
         if(mode === "edit"){
             card = this.buildUserEditCard();
@@ -69,16 +77,17 @@ import { ButtonWithText } from "../button-with-text.js" // obs kan bli fel när 
             select.appendChild(option);
         }
 
-        //const cancelButton = document.createElement() // customComp inte skapat än 
-        // tillfällig vanlig knapp med kryss tills customComp finns
-        const cancelButton = document.createElement("button");
-        cancelButton.type = "button";
-        cancelButton.classList.add("cancel-button");
-        cancelButton.setAttribute("aria-label", "Remove");
-        cancelButton.textContent = "x";
+        
+        // remove X icon
+        const removeButton = document.createElement("button-with-icon");
+        removeButton.dataset.action = "remove-user";
+        removeButton.dataset.event = EVENTS.BUTTON.USER.REMOVE;
+        removeButton.dataset.userId = this.getAttribute("user-id");
+        removeButton.classList.add("remove-user");
+        
 
         nameEmailContainer.append(nameH3, nameEmail);
-        backG.append(personWidgetEl, nameEmailContainer, select, cancelButton); // obs lägg till cancelbutton när den finns
+        backG.append(personWidgetEl, nameEmailContainer, select, removeButton); 
 
         return backG;
     }
@@ -98,8 +107,11 @@ import { ButtonWithText } from "../button-with-text.js" // obs kan bli fel när 
         nameH3.textContent = this.getAttribute("name") ?? "";
         nameEmail.textContent = this.getAttribute("email") ?? "";
 
-        const addButton = document.createElement("button-with-text"); // kanske 
-        addButton.setAttribute("text","add");
+        const addButton = document.createElement("button-with-text");
+        addButton.setAttribute("text", "Add");
+        addButton.dataset.action = "add-user";
+        addButton.dataset.event = EVENTS.BUTTON.USER.ADD;
+        addButton.dataset.userId = this.getAttribute("user-id");
         addButton.classList.add("add-button");
 
         nameEmailContainer.append(nameH3, nameEmail);

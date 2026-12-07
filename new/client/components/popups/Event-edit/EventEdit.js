@@ -11,7 +11,6 @@ export class EventEdit extends HTMLElement {
     constructor() {
         super();
         this.attachShadow({ mode: "open" });
-        this.sub();
         
 
         //Optional if needed
@@ -48,10 +47,10 @@ export class EventEdit extends HTMLElement {
 
     sub() {
 
-        PubSub.subscribe(EVENTS.POPUP.OPEN.EDIT_EVENT, () =>{
-            console.log("ecs");
-            this.render();
-        },true)
+        // PubSub.subscribe(EVENTS.POPUP.OPEN.EDIT_EVENT, () =>{
+        //     console.log("ecs");
+        //     this.render();
+        // },true)
     }
     pub(event){
         console.log(event.target.dataset.event);
@@ -79,10 +78,14 @@ export class EventEdit extends HTMLElement {
         //     let type = this.getAttribute("type");
         //     if (type === "create") this.create();
         // });
+        this.render()
+
+        this.sub();
+
     }
 
     disconnectedCallback() {}
 
 }
 window.customElements.define("event-edit", EventEdit)
-const eventEdit = new EventEdit()
+// const eventEdit = new EventEdit()

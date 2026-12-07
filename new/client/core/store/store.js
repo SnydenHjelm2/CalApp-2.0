@@ -40,7 +40,8 @@ class Store {
             return false;
         }
 
-        //Actions that do not update state should return early. Don't know if there are other than "register".
+        //Actions that do not update state should return early. 
+        // Don't know if there are other than "register".
         if (responseData.action === "register") return false;
 
         //Removes keys from newState that do not exist in state

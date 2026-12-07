@@ -1,4 +1,4 @@
-@import '../assets/vars.css';
+@import '/assets/vars.css';
 
 :host{
     display: block;

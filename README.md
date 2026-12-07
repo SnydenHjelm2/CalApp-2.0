@@ -1,1762 +1,824 @@
-# NOTE: REDUNDANT
-Note that the documentation in this file is currently redudant and not an accurate description of the API or how to launch the project. This documentation only applies to files in the "OLD-CalApp" directory
-
-# PENTACal: Documentation
-Short description...
-
-# Basic necessities
-## PHP Developmental Server
-> To run the project in its current stage you need PHPs Developmental server installed on your device.
-Download PHP: https://www.php.net/downloads.php 
-To test if PHP has been installed correctly, run:
-php -v
-in your terminal (read more about the terminal in the next paragraph). If you run into problems with the install, consult generative AI or Google for assistance.
-
-## BASH-terminal
-> To start and run the server you need a BASH-terminal. If you are using Mac, a BASH terminal is built into your system (terminal). If you are using Windows, we recomend downloading and using Git Bash: https://git-scm.com/install/ 
-
-# Start server(s)
-For the project to work, you need to start 2 different servers. Both these servers will be PHP Developmental Servers.
-
-## Client
-> To serve the client, navigate to the projects client folder in your terminal. The pathway to this folder can differ from device to device, depending on where you decide to store the repo. When you have navigated to the client-folder run: `php -S localhost:8001`
-in your terminal. This will start and run a PHP Developmental Server on port 8001 of localhost. To visit the server, simply type into your web browser:
-http://localhost:8001
-
-NOTE: The port on which the client folder is served on does not matter as long as it is NOT served on port 8000 which is reserved for backend.
-
-## API
-> To serve the API, navigate to the projects api folder in yor terminal. The pathway to this folder can differ from device to device, depending on where you decide to store the repo. When you have navigated to the api-folder run: `php -S localhost:8000 index.php`
-in your terminal. This will start and run a PHP Developmental Server on port 8000 of localhost.
-If you attempt to visit this server via the web browser, you will most likely be met by the message:
-{error: "Route not found"}
-This server serves the backend / api of the project, and is not meant to be reached directly. But the server served on the client folder needs to contact this api server to fetch data from our database.
-
-NOTE: This server NEEDS to be served on port 8000. This port is reserved for the api and the api will be unreachable if served on any other port.
-
-# Folder Structure
-> This project is made up of two primary folders, "api" and "client". The "api" folder handles everything backend and contains all API-code (PHP). The "client" folder handles the client / frontend. Components and views exists inside this folder.
-
-## API folder
-> The api folder includes:
-- index.php - php file
-- controllers - directory
-- middleware - directory
-- services - directory
-- repository - directory
-- test - directory
-
-### index.php
-> This index.php file acts as the gateway to out API. All requests are first handled by this file. If you start a PHP developemental server without specifying a file, all requests will default to index.php. To make sure that everything goes smoothly however, we recomend to assign index.php as the root file when starting the server (See Start server(s)/API).
-
-### controllers
-> The controllers directory includes router.php and controllers for evert endpoint in the API. router.php is where the request first is handled, and the endpoint is checked. If the endpoint is valid the router will run the appropriate controller-file. The controller-files handle the request on a surface level. They control and checks request-method and runs appropriate service-file. The controller-files also sends response when it has gotten an answer from the service-files.
-
-### middleware
-> The middleware directory only includes one file: Middleware.php. This file sets CORS-headers for to allow requests from foreign origins. It also checks if the requests Content-Type header was set to application/json in case of POST, PATCH and DELETE-requests.
-
-### services
-> The services folder includes service-files for every endpoint handled by the API. These service-files are called from the controller and include methods to handle, send and receive data from the database. The services have methods for each of the different HTTP-methods that the specific endpoint handles. The service-files then returns the appropriate response to controller or throws an Exception if an error was encountered.
-
-### repository
-> The repository directory includes DBAccess.php, DBIO.php and the database folders. The database folders include json-files for each endpoint. These json-files include the data for each specific endpoint. The db-backup folder is a failsafe database that is not used for anything other than being a backup, to restore the db to a neutral state. This was mostly used during development to test endpoints. DBAccess.php includes method to get, post, patch or delete data from a specific db. Each service creates a new instance of the DBAccess class with the name of the endpoint sent to the contstructor. The service-file can then access these methods to perform actions which either gets, posts, patches or deletes data from the database. 
-
-### test
-> The test directory includes the test for the API. The test tests all possible endpoints to the API, displays them on a page and shows if the expected response was correct or not. To read about how to run the test, please read README.md file inside the test directory. 
-
-## client folder
-> The client folder includes:
-- index.html - html-file
-- index.js - JavaScript-file
-- core - directory
-- components - directory
-- assets - directory
-
-### index.html
-> A standard HTML-file used to actually view the site. We have very little standard HTML and most is set by JS. 
-
-### index.js
-> Initial js-file that imports components, services, views and runs the router. This is the only JS-file that is connected directly to the HTML-document and is loaded when the HTML-file is loaded. 
-
-### core
-> The core directory includes four directories: router, services, store, views. 
-
-> The router folder includes router.js which checks the URL and publishes a change:view event to alert the views. 
-
-> The services-file includes service-files for the different views. The services are imported into index.js and they run when index.js runs. The service-files subscribe to different events related to the view. For example some of the subscriptions handle getting certain data from the API, before the view is loaded. 
-
-> The store folder includes events.js, pubsub.js, state.js and store.js. state.js and store.js handle the state and notify. events.js include objects containing string to make it easier to send ceratin events. pubsub.js includes handling for pubsub, methods like subscribe and publish.
-
-> The views directory includes all views. Each folder represents a different view. The folders contain a script that loads displays the view and some also include view-specific components.
-
-### components 
-> The components directory includes global custom components. Each folder inside this directory represents a global component. 
-
-### assets
-> The assets directory includes the icons folder. The icons folder contains icons (images) that we use on the site. This directory will also be the place for fonts and site-wide CSS files.
-
 # API Documentation
-The following section includes the API Documentation for the project. It includes all possible endpoints, methods and expected request / response bodies. 
-All responses from are sent as JSON.
-
-## Allowed HTTP-Methods
-The API only accepts HTTP-methods GET, POST, PATCH and DELETE. A request with any other HTTP-method will be rejected.
-
-## JSON Headers 
-If you send a POST, PATCH or DELETE request, the Content-Type header must be set to application/json. If header is set to anything else, the request will be rejected.
-
-## Endpoints
-### /users
-#### GET
-- Used to: Get all users
-- Expected request-body: none
-- Possible response statuses: 200 OK
-- Response-body: array of user-objects
-- Example response(s): 
-> 200 OK
-```json
-[{
-    "id": "65e10aa11a001",
-    "email": "elle@gamil.com",
-    "pwd": "testpass",
-    "name": "Elias"
-}]
-```
 
-#### POST
-- Used to: Create a new user and add it to the database
-- Expected request-body:
-```js
-{
-    name: string,
-    email: string,
-    password: string
-}
-```
-- Possible response-statuses: 201 Created, 400 Bad Request, 409 Conflict
-- Response-body: user-object of created user or error-object
-- Example response(s):
-> 201 Created | User was successfully created
-```js
-{
-    "id": "65e10aa11a001",
-    "email": "elle@gamil.com",
-    "pwd": "testpass",
-    "name": "Elias"
-}
-```
+> Generated from the PHP source code in the supplied `api.zip` archive.
+>
+> **Important:** This API is an in-progress implementation backed by JSON files, not PostgreSQL. Some endpoints have inconsistent status codes or validation. Notes below describe the behavior visible in the source rather than an idealized API.
 
-> 400 Bad Request | One or more required attributes are missing
-```js
-{
-    error: "Missing fields"
-}
-```
+## Base URL and request format
 
-> 409 Conflict | User with username or email already exists
-```js
-{
-    error: "User aldready exists"
-}
-```
+The router maps requests to the root paths shown below. The supplied test setup runs the API at:
 
-#### PATCH 
-- Used to: edit or change existing user credentials
-- Expected request-body:
-```js
-{
-    userId: "string",
-    name: "string?",
-    password: "string?",
-    email: "string?"
-}
+```text
+http://localhost:8000
 ```
-- Possible response statuses: 200, 400, 404
-- Response-body: Edited user-object or error-object
-- Example response:
-> 200 OK | User was successfully edited
-```json
-{
-    "id": "65e10aa11a001",
-    "email": "elle@gamil.com",
-    "pwd": "newpass",
-    "name": "Elias"
-}
-```
 
-> 400 Bad Request | userId attribute missing
-```js
-{
-    error: "Missing userId parameter"
-}
-```
+- `GET` parameters are passed in the query string.
+- `POST`, `PATCH`, and `DELETE` request bodies are JSON.
+- Send `Content-Type: application/json` with JSON requests.
+- Successful and error responses are generally JSON. Some message endpoints return a plain JSON string for certain errors.
+- CORS middleware is invoked by the router; `OPTIONS` requests receive `200`.
 
-> 404 Not Found | User with provided ID was not found
-```js
-{
-    error: "User not found"
-}
-```
+Example:
 
-#### DELETE
-- Used to: Delete user from database
-- Expected request-body: 
-```js
-{
-    userId: string,
-    password: string,
-    email: string
-}
+```http
+GET /users?id=65e10aa11a001
 ```
-- Possible response statuses: 200, 400, 403, 404
-- Response-body: success-object or error-object
-- Example response:
-> 200 OK | User was successfully deleted
-```js
-{
-    message: "User successfully deleted"
-}
-```
 
-> 400 Bad Request | Required attributes missing
-```js
-{
-    error: "Missing fields"
-}
-```
+```http
+POST /users
+Content-Type: application/json
 
-> 403 Forbidden | Sent password or email does not match
-```js
 {
-    error: "Invalid email or password"
+  "name": "Alex",
+  "email": "alex@example.com",
+  "pwd": "secret"
 }
 ```
 
-> 404 Not Found | User was not found
-```js
-{
-    error: "User not found"
-}
-```
+## Conventions
 
-### /users?id=id
-#### GET
-- Used to: get a specific user from their userId
-- Expected request-body: none, but request-param "id" expected
-- Possible response statuses: 200, 404
-- Response-body: User-object or error-object
-- Example response:
-> 200 OK | Appropratie user was found
-```json
-{
-     "id": "65e10aa11a001",
-    "email": "elle@gamil.com",
-    "pwd": "testpass",
-    "name": "Elias"
-}
-```
+### Boolean-like fields
 
-> 404 Not Found | No user with provided ID was found
-```js
-{
-    error: "User not found"
-}
-```
+Many fields are represented as integers:
 
-### /calendars
-#### GET
-- Used to: Get call calendars from database
-- Expected request-body: none
-- Possible response statuses: 200, 404
-- Reponse-body: array of calendar-objects or error-object
-- Example response:
-> 200 OK | Atleast one calendar was found and the array was returned
-```json
-[{
-    "id": "65e10aa11b001",
-    "creatorId": "65e10aa11a001",
-    "name": "Projekt A",
-    "description": "En samlingsplats f\u00f6r allt som r\u00f6r projektet.",
-    "type": "public"
-}]
-```
+- `0` = false / disabled
+- `1` = true / enabled
 
-> 404 Not Found | No Calendars were found
-```js
-{
-    error: "No calendars found"
-}
-```
+Where validation is implemented, these values are expected to be JSON integers, not strings or JSON booleans.
 
-#### POST
-- Used to: Create a new calendar and add it to the database
-- Expected request-body:
-```js
-{
-    userId: string,
-    name: string,
-    type: string
-}
-```
-- Possible response statuses: 200, 400, 409
-- Response-body: Created calendar-object or error-object
-- Example response:
-> 200 OK | Calendar was created
-```json
-{
-    "id": "65e10aa11b001",
-    "creatorId": "65e10aa11a001",
-    "name": "Projekt A",
-    "description": "En samlingsplats f\u00f6r allt som r\u00f6r projektet.",
-    "type": "public"
-}
-```
+### IDs
 
-> 400 Bad Request | Attributes missing in request-body
-```js
-{
-    error: "Missing attributes"
-}
-```
+New records receive IDs generated with PHP `uniqid()`. Treat IDs as opaque strings.
 
-> 409 Conflict | User trying to create calendar is already in a calendar with provided name
-```js
-{
-    error: "User is already in group with same name"
-}
-```
+### Common response patterns
 
-#### PATCH
-- Used to: edit or change existing calendar
-- Expected request-body: 
-```js
-{
-    id: "string", 
-    name: "string?",
-    description: "string?",
-    type: "string?"
-}
-```
-- Possible response statuses: 200, 400
-- Response-body: Edited calendar-object or error-object
-- Example response:
-> 200 OK | Calendar was successfully edited
-```json
-{
-    "id": "65e10aa11b001",
-    "creatorId": "65e10aa11a001",
-    "name": "New name",
-    "description": "New desc",
-    "type": "public"
-}
-```
+| Status | Meaning in this API |
+|---|---|
+| `200` | Request succeeded |
+| `201` | Resource created |
+| `400` | Missing/invalid request data or other handled error |
+| `401` | Permission check failed (on endpoints that implement it) |
+| `403` | Invalid credentials when deleting a user |
+| `404` | Resource or relationship not found |
+| `405` | Method not allowed (implemented by some controllers) |
+| `409` | Duplicate resource/relationship or forbidden action (varies by endpoint) |
 
-> 400 Bad Request | id attribute was not set
-```js
-{
-    error: "Id missing"
-}
-```
+The exact status code depends on the controller; see each endpoint.
 
-> 400 Bad Request | No values to change were provided
-```js
-{
-    error: "No values to change"
-}
-```
+---
 
-#### DELETE
-- Used to: Delete a calendar from database
-- Expected request-body:
-```js
-{
-    id: string,
-    creatorId: string
-}
-```
-- Possible response statuses: 200, 400, 404
-- Response-body: Deleted calendar-object or error-object
-- Example response:
-> 200 OK | Calendar was successfully deleted
-```json
-{
-    "id": "65e10aa11b001",
-    "creatorId": "65e10aa11a001",
-    "name": "Projekt A",
-    "description": "En samlingsplats f\u00f6r allt som r\u00f6r projektet.",
-    "type": "public"
-}
-```
+# Endpoints
 
-> 400 Bad Request | If id attribute is missing
-```js
-{
-    error: "Missing attribtes"
-}
-```
+## Users — `/users`
 
-> 404 Not Found | No calendar with provided id was found
-```js
-{
-    error: "No calendar exists to delete"
-}
-```
+### `GET /users`
 
-### /calendars?id=id
-#### GET
-- Used to: Get specific calendar from its id
-- Expected request-body: none, but "id" request-param expected
-- Possible response statuses: 200, 400, 404
-- Response-body: calendar-object or error-object
-- Example response:
-> 200 OK | Calendar was found and returned
-```json
-{
-    "id": "65e10aa11b001",
-    "creatorId": "65e10aa11a001",
-    "name": "Projekt A",
-    "description": "En samlingsplats f\u00f6r allt som r\u00f6r projektet.",
-    "type": "public"
-}
-```
+Returns all users.
 
-> 400 Bad Request | If any other parameter but id is set
-```js
-{
-    error: "Value missing"
-}
-```
+**Response:** `200`
 
-> 404 Not Found | No calendar found with provided id
-```js
-{
-    error: "No calendars found"
-}
-```
+### `GET /users?id={userId}`
 
-### /users_calendars
-#### GET
-- Used to: Get all connections between users and calendars
-- Expected request-body: none
-- Possible response statuses 200
-- Response-body: array of user_calendars-objects
-- Example response:
-> 200 OK 
-```json
-{
-    "id": "65e10aa11d001",
-    "userId": "65e10aa11a001",
-    "calId": "65e10aa11b001",
-    "isAdmin": true
-}
-```
+Returns one user by ID.
 
-#### POST
-- Used to: Create a new connection between user and calendar
-- Expexted request-body:
-```js
-{
-    userId: string,
-    calId: string,
-    isAdmin: bool
-}
-```
-- Possible response statuses: 201, 400, 404, 409
-- Response-body: user_calendars conncetion-object or error-object
-- Example response:
-> 201 Created | A new connection was created
-```json
-{
-    "id": "65e10aa11d001",
-    "userId": "65e10aa11a001",
-    "calId": "65e10aa11b001",
-    "isAdmin": true
-}
-```
+| Parameter | Required | Description |
+|---|---:|---|
+| `id` | Yes | User ID |
 
-> 400 Bad Request | Required attributes missing
-```js
-{
-    error: "Missing atttributes"
-}
-```
+**Responses:** `200` on success, `404` if no user is found.
 
-> 404 Not Found | Either provided user or calendar was not found
-```js
-{
-    error: "User or cal not found"
-}
-```
+### `GET /users?email={email}&pwd={password}`
 
-> 409 Conflict | The connection already exists
-```js
-{
-    error: "User is already in cal"
-}
-```
+Looks up a user by email and checks the supplied password.
+
+| Parameter | Required | Description |
+|---|---:|---|
+| `email` | Yes | User email |
+| `pwd` | Yes | Password |
+
+**Responses:** `200` on success; `400` for incorrect email or password.
 
-#### PATCH
-- Used to: change admin-status of a user by editing isAdmin key in connection
-- Expected request-body: 
+If neither `id` nor both `email` and `pwd` are supplied, the endpoint returns all users.
+
+### `POST /users`
+
+Creates a user.
+
+**JSON body:**
+
+| Field | Required | Description |
+|---|---:|---|
+| `name` | Yes | User name |
+| `email` | Yes | Email address; must not already exist |
+| `pwd` | Yes | Password |
+
+Example:
+
 ```json
-{
-    "id": "65e10aa11d001",
-    "userId": "65e10aa11a001",
-    "calId": "65e10aa11b001",
-    "isAdmin": true
-}
-```
-- Possible reponse statuses: 200, 400, 404
-- Response-body: success-object or error-object
-- Example response:
-> 200 OK | Admin status of user was changed
-```js
 {
-    success: "Admin status changed!"
+  "name": "Alex",
+  "email": "alex@example.com",
+  "pwd": "secret"
 }
 ```
 
-> 400 Bad Request | Missing required attributes
-```js
-{
-    error: "User ID / CAL ID missing"
-}
-```
+**Responses:** `201` created, `400` missing fields, `409` email already exists.
 
-> 400 Bad Request | User is not a member of the specified calendar
-```js
-{
-    error: "User not in calendar"
-}
-```
+### `PATCH /users`
 
-> 404 Not Found | No user with specified ID was found
-```js
-{
-    error: "User not found."
-}
-```
+Updates a user's profile fields.
 
-#### DELETE
-- Used to: Delete users_calendars connection
-- Expected request-body: 
-```js
-{
-    userId: string,
-    calId:string
-}
-```
-- Possible response statuses: 200, 400, 404
-- Response-body: success-object or error-object
-- Example response:
-> 200 OK | Connection successfully deleted
-```js
-{
-    message: "Deleted successfully!"
-}
-```
+**JSON body:**
 
-> 400 Bad Request | userId or calId attributes missing
-```js
-{
-    error: "User ID / Cal ID missing"
-}
-```
+| Field | Required | Description |
+|---|---:|---|
+| `id` | Yes | User ID |
+| `name` | No | New name |
+| `email` | No | New email |
+| `pwd` | No | New password |
 
-> 404 Not Found | No user or cal was found for specified ids
-```js
-{
-    error: "User not found / Cal not found"
-}
-```
-> 404 Not Found | No connection with specified ids was found
-```js
-{
-    error: "Relation not found"
-}
-```
+Only supplied/non-null fields are changed.
 
-### /users_calendars?calId=id
-#### GET
-- Used to: Get all users_calendars connections for a specific calId
-- Expected request-body: none, but request-param "calId" expected
-- Possible response statuses: 200, 404
-- Request-body: array of connections or error-object
-- Example response:
-> 200 OK | Connections were found
-```json
-[{
-    "id": "65e10aa11d001",
-    "userId": "65e10aa11a001",
-    "calId": "65e10aa11b001",
-    "isAdmin": true
-}]
-```
+**Responses:** `200` updated, `400` missing ID, `404` user not found.
 
-> 404 Not Found | No calendar was found with specified calId
-```js
-{
-    error: "Calendar not found"
-}
-```
+### `DELETE /users`
 
-### /users_calendars?userId=id
-#### GET
-- Used to: Get all connections from a specific userId
-- Expected request-body: none, but request-param "userId" expected
-- Possible response statuses: 200, 404
-- Request-body: array of connection-objects or error-object
-- Example response:
-> 200 OK | Connections found
-```json
-[{
-    "id": "65e10aa11d001",
-    "userId": "65e10aa11a001",
-    "calId": "65e10aa11b001",
-    "isAdmin": true
-}]
-```
+Deletes a user after checking the supplied credentials.
 
-> 404 Not Found | No connections were found with specified userId
-```js
-{
-    error: "User not found"
-}
-```
+**JSON body:**
 
-### /users_calendars?id=id
-#### GET
-- Used to: Get a specific connections from its id
-- Expected request-body: none, but request-param "id" expected
-- Possible response statuses: 200, 404
-- Response-body: connection-object or error-object
-- Example response:
-> 200 OK | Connection found
-```json
-{
-    "id": "65e10aa11d001",
-    "userId": "65e10aa11a001",
-    "calId": "65e10aa11b001",
-    "isAdmin": true
-}
-```
+| Field | Required | Description |
+|---|---:|---|
+| `id` | Yes | User ID |
+| `email` | Yes | Email belonging to the user |
+| `pwd` | Yes | Password belonging to the user |
 
-> 404 Not Found | No connection with specified id was found
-```js
-{
-    error: "Relation not found"
-}
-```
+**Responses:** `200` deleted, `400` missing fields, `403` invalid email/password, `404` user not found.
 
-### /events
-#### GET
-- Used to: Get all events from database
-- Expected request-body: none
-- Possible response statuses: 200
-- Response-body: array of event-objects
-- Example response:
-> 200 OK
-```json
-{
-    "id": "65e10aa11c001",
-    "date": "2026-03-01",
-    "time": "18:00",
-    "type": "lecture",
-    "name": "Sprint Review",
-    "description": "Genomg\u00e5ng av sprintens leverabler och resultat i enlighet med fastst\u00e4lld agenda.",
-    "location": "Zoom",
-    "needsConfirmation": false,
-    "participationLimits": null,
-    "tags": "review",
-    "calId": "65e10aa11b001"
-}
-```
+---
 
-#### POST
-- Used to: Create a new event and add it to the database
-- Expected request-body:
-```js
-{
-    type: string,
-    name: string,
-    date: string,
-    time: string,
-    location: string,
-    needsConfirmation: bool,
-    tags: "string?",
-    participationLimit: "string?",
-    description: "string?",
-    calId: string
-}
-```
-- Possible response statuses: 201, 400, 404
-- Response-body: created event-object or error-object
-- Example response:
-> 201 Created | Event was created
-```json
-{
-    "id": "65e10aa11c001",
-    "date": "2026-03-01",
-    "time": "18:00",
-    "type": "lecture",
-    "name": "Sprint Review",
-    "description": "Genomg\u00e5ng av sprintens leverabler och resultat i enlighet med fastst\u00e4lld agenda.",
-    "location": "Zoom",
-    "needsConfirmation": false,
-    "participationLimits": null,
-    "tags": "review",
-    "calId": "65e10aa11b001"
-}
-```
+## Calendars — `/calendars`
 
-> 400 Bad Request | Any required attributes are missing
-```js
-{
-    error: "Missing attributes"
-}
-```
+### `GET /calendars`
 
-> 404 Not Found | No calendar for specified calId was found
-```js
-{
-    error: "Cal not found"
-}
-```
+Returns all calendars.
 
-#### PATCH
-- Used to: Edit an existing event
-- Expected request-body:
-```js
-{
-    eventId: string
-    type: "string?",
-    name: "string?",
-    date: "string?",
-    time: "string?",
-    location: "string?",
-    needsConfirmation: "bool?",
-    tags: "string?",
-    participationLimit: "string?",
-    description: "string?",
-    calId: string
-}
-```
-- Possible response statuses: 200, 400, 404
-- Response-body: Edited event-object or error-object
-- Example response:
-> 200 OK | Event was edited
-```json
-{
-    "id": "65e10aa11c001",
-    "date": "2026-03-01",
-    "time": "19:00",
-    "type": "lecture",
-    "name": "New Name",
-    "description": "new desc",
-    "location": "New location",
-    "needsConfirmation": false,
-    "participationLimits": null,
-    "tags": "review",
-    "calId": "65e10aa11b001"
-}
-```
+**Response:** `200` (the service throws when the calendar collection is empty, which the controller reports as `404`).
 
-> 400 Bad Request | Any of the required attributes are missing
-```js
-{
-    error: "Missing attributes"
-}
-```
+### `GET /calendars?id={calId}`
 
-> 404 Not Found | No event or calendar was found for specified calId or eventId
-```js
-{
-    error: "Not found"
-}
-```
+Returns one calendar.
 
-#### DELETE
-- Used to: Delete an event
-- Expected request-body:
-```js
-{
-    calId: string,
-    eventId: string
-}
-```
-- Possible response statuses: 200, 400, 404
-- Response-body: succes-object or error-object
-- Example response:
-> 200 OK | Event deleted
-```js
-{
-    success: "Event deleted successfully"
-}
-```
+| Parameter | Required | Description |
+|---|---:|---|
+| `id` | Yes | Calendar ID |
 
-> 400 Bad Request | calId or eventId attribute missing
-```js
-{
-    error: "Missing attributes"
-}
-```
+**Responses:** `200`, or `404` if not found.
 
-> 404 Not Found | No event or calendar was found with specified ids
-```js
-{
-    error: "Not found"
-}
-```
+### `GET /calendars?userId={userId}`
 
-### /events?calId=id
-#### GET
-- Used to: Get all events from a specific calendar
-- Expected request-body: none, but request-param "calId" expected
-- Possible response statuses: 200, 404
-- Request-body: array of event-objects or error-object
-- Example response:
-> 200 OK | Events found
-```json
-[{
-    "id": "65e10aa11c001",
-    "date": "2026-03-01",
-    "time": "18:00",
-    "type": "lecture",
-    "name": "Sprint Review",
-    "description": "Genomg\u00e5ng av sprintens leverabler och resultat i enlighet med fastst\u00e4lld agenda.",
-    "location": "Zoom",
-    "needsConfirmation": false,
-    "participationLimits": null,
-    "tags": "review",
-    "calId": "65e10aa11b001"
-}]
-```
+Returns calendars associated with a user through `users_calendars`.
 
-> 404 Not Found | No events were found in the specified calendar
-```js
-{
-    error: "No event(s) found"
-}
-```
+| Parameter | Required | Description |
+|---|---:|---|
+| `userId` | Yes | User ID |
 
-### /events?eventId=id
-- Used to: get a specific event from its ID.
-- Expected request-body: none, but request-param "eventId" expected
-- Possible response statuses: 200, 404
-- Request-body: event-object or error-object
-- Example request:
-> 200 OK | Event found
-```json
-{
-    "id": "65e10aa11c001",
-    "date": "2026-03-01",
-    "time": "18:00",
-    "type": "lecture",
-    "name": "Sprint Review",
-    "description": "Genomg\u00e5ng av sprintens leverabler och resultat i enlighet med fastst\u00e4lld agenda.",
-    "location": "Zoom",
-    "needsConfirmation": false,
-    "participationLimits": null,
-    "tags": "review",
-    "calId": "65e10aa11b001"
-}
-```
+**Response:** `200` with an array (which may be empty).
 
-> 404 Not Found | No event was found for specified id
-```js
-{
-    error: "No events(s) found"
-}
-```
+### `POST /calendars`
 
-### /event_admins
-#### GET
-- Used to: Get all event_admins connections
-- Expected request-body: none
-- Possible response statuses: 200
-- Response-body: array of event_admins connection-objects
-- Example request:
-> 200 OK
-```json
-[{
-    "id": "65e10aa143201",
-    "eventId": "65e10aa11c001",
-    "userId": "65e10aa11a001",
-    "canDelete": true,
-    "canEdit": true,
-    "isCreator": true
-}]
-```
+Creates a calendar and automatically creates a creator membership for `creatorId`.
 
-#### POST
-- Used to: Create a new event_admins connection
-- Expected request-body: 
-```js
-{
-    userId: string,
-    eventId: string,
-    canDelete: bool,
-    canEdir: bool,
-    isCreator: bool
-}
-```
-- Possible response statuses: 201, 400, 404
-- Response-body: Created connection-object or error-object
-- Example response:
-> 201 Created | Connection created
+**JSON body:**
+
+| Field | Required | Type | Description |
+|---|---:|---|---|
+| `name` | Yes | string | Calendar name |
+| `description` | Yes | string | Calendar description |
+| `isPublic` | Yes | integer `0` or `1` | Whether the calendar is public |
+| `creatorId` | Yes | string | ID of the user creating the calendar |
+
+Example:
+
 ```json
 {
-    "id": "65e10aa143201",
-    "eventId": "65e10aa11c001",
-    "userId": "65e10aa11a001",
-    "canDelete": true,
-    "canEdit": true,
-    "isCreator": true
+  "name": "Study group",
+  "description": "Shared study calendar",
+  "isPublic": 0,
+  "creatorId": "65e10aa11a001"
 }
 ```
 
-> 400 Bad Request | Any required attributes are missing
-```js
-{
-    error: "Missing attributes"
-}
-```
+The created calendar has `isDeleted: 0`. Its creator membership is created with `isCreator: 1` and `canAll: 1`.
 
-> 404 Not Found | No event or user was found with specified ids
-```js
-{
-    error: "Not found"
-}
-```
+**Responses:** `201` created, `400` invalid `isPublic`, `404` if creator/calendar relationship creation fails or the creator does not exist.
 
-#### PATCH
-- Used to: edit existing event_admins connection
-- Expected request-body:
-```js
-{
-    userId: string,
-    eventId: string,
-    canDelete: "bool?",
-    canEdit: "bool?",
-    isCreator: "bool?"
-}
-```
-- Possible response statuses: 200, 400, 404
-- Response-body: edited event_admins connection-object or error-object
-- Example response:
-> 200 OK | event_admins-object edited
+### `PATCH /calendars`
+
+Updates calendar details. The supplied `userId` must be a member with `canAll: 1`.
+
+**JSON body:**
+
+| Field | Required | Type | Description |
+|---|---:|---|---|
+| `calId` | Yes | string | Calendar ID |
+| `userId` | Yes | string | User requesting the update |
+| `name` | No | string | New name |
+| `description` | No | string | New description |
+| `isPublic` | No | integer `0` or `1` | Public visibility |
+| `isDeleted` | No | integer `0` or `1` | Deleted flag |
+
+At least one editable field must be supplied.
+
+**Responses:** `200` updated, `400` missing membership or no editable fields/invalid values, `401` insufficient permission, `404` calendar or user not found.
+
+### `DELETE /calendars`
+
+Deletes a calendar record. The supplied user must be a member and must have `canAll: 1` or `canDelete: 1`.
+
+**JSON body:**
+
 ```json
 {
-    "id": "65e10aa143201",
-    "eventId": "65e10aa11c001",
-    "userId": "65e10aa11a001",
-    "canDelete": true,
-    "canEdit": true,
-    "isCreator": true
+  "calId": "673a1f8b2c4d1",
+  "userId": "65e10aa11a001"
 }
 ```
 
-> 400 Bad Request | evenId or userId attribute missing
-```js
-{
-    error: "Missing attributes"
-}
-```
+**Responses:** `200` deleted, `400` missing membership, `401` insufficient permission, `404` calendar or user not found.
 
-> 404 Not Found | No event or user was found with specified ids
-```js
-{
-    error: "Not found"
-}
-```
+---
 
-#### DELETE
-- Used to: Delete event_admins connection(s)
-- Expected request-body:
-```js
-{
-    userId: string,
-    eventId: string
-}
-```
-- Possible response statuses: 200, 400, 404
-- Response-body: success-object or error-object
-- Example response:
-> 200 OK | Connection was deleted
-```js
-{
-    success: "Connection successfully deleted"
-}
-```
+## Calendar memberships — `/users_calendars`
 
-> 400 Bad Request | Required attributes missing
-```js
-{
-    error: "Missing attributes"
-}
-```
+This resource represents the relationship between users and calendars, including calendar permissions.
 
-> 404 Not Found | No user or event was found by provided ids
-```js
-{
-    error: "Not found"
-}
-```
-### /friendships?userId=string
-#### GET
-- Used to: Get all users friendship from database
-- Expected request-body: none
-- Possible response statuses: 200
-- Example response:
-> 200 OK
-```json
-{
-    "id": "string",
-    "userId1": "string",
-    "userId2": "string"
-}
-```
-#### POST
-- Used to: Create a new friendship
-- Expected request-body:
-```json
-{
-    "userId1": "string",
-    "userId2": "string"
-}
-```
-- Possible response statuses: 200, 404, 409
-- Response-body: created friendship-object or error-object
-- Example response:
-> 201 Created | Event was created
-```json
-{
-    "id": "string",
-    "userId1": "string",
-    "userId2": "string"
-}
-```
-> 400 Bad Request | Any required attributes are missing
-```json
-{
-    error: "Missing attributes"
-}
-```
-> 404 Not Found | User could not be found
-```json
-{
-    error: "User not found"
-}
-```
-> 409 Not Found | Users are already friends
-```json
-{
-    error: "Friend invitation already sent"
-}
-```
-#### DELETE
-- Used to: Delete a friendship
-- Expected request-body:
-```json
-{
-    "userId1": "string",
-    "userId2": "string"
-}
-- Possible response statuses: 200, 400, 404
-- Response-body: message-object
-- Example response:
-> 200 Deleted | Friendship was deleted
-```json
-{
-    message: "Deleted successfully!"
-}
-```
-> 400 Missing attributes | Friendship was not deleted
-```json
-{
-    message: "Missing attributes"
-}
-```
-> 404 Not deleted | Friendship was not deleted
-```json
-{
-    message: "User not found"
-}
-```
-### /friendships?userId1=string&userId2=string
-#### GET
-- Used to: Get all users friendship from database
-- Expected request-body: none
-- Possible response statuses: 200, 400, 404
-- Example response:
-> 200 OK
-```json
-{
-    "id": "string",
-    "userId1": "string",
-    "userId2": "string"
-}
-```
-> 400 Missing parameters | userId1 or userId2 is missing
-```json
-{
-    "message": "Missing parameters"
-}
-```
-> 404 Not found | No friendship exist
-```json
-{
-    "message": "Friendship not found"
-}
-```
-#### POST
-- Used to: Create a new friendship
-- Expected request-body:
-```json
-{
-    "userId1": "string",
-    "userId2": "string"
-}
-```
-- Possible response statuses: 200, 404, 409
-- Response-body: created friendship-object or error-object
-- Example response:
-> 201 Created | Event was created
-```json
-{
-    "id": "string",
-    "userId1": "string",
-    "userId2": "string"
-}
-```
-> 400 Bad Request | Any required attributes are missing
-```json
-{
-    error: "Missing attributes"
-}
-```
-> 404 Not Found | User could not be found
-```json
-{
-    error: "User not found"
-}
-```
-> 409 Not Found | Users are already friends
-```json
-{
-    error: "Friend invitation already sent"
-}
-```
-#### DELETE
-- Used to: Delete a friendship
-- Expected request-body:
-```json
-{
-    "userId1": "string",
-    "userId2": "string"
-}
-- Possible response statuses: 200, 400, 404
-- Response-body: message-object
-- Example response:
-> 200 Deleted | Friendship was deleted
-```json
-{
-    message: "Deleted successfully!"
-}
-```
-> 400 Missing attributes | Friendship was not deleted
-```json
-{
-    message: "Missing attributes"
-}
-```
-> 404 Not deleted | Friendship was not deleted
-```json
-{
-    message: "User not found"
-}
-```
+### `GET /users_calendars`
 
-### /private_msg
-#### POST
-- Used to: Send a private message to another user
-- Expected request-body:
-```json
-{
-    userId: "string",
-    receiverId: "string",
-    content: "string"
-}
-```
-- Possible response statuses: 200, 400, 404
-- Response-body: success-object or error-object
-- Example response:
-> 200 OK | Message was sent
-```json
-{
-    message: "Message is send to receiver"
-}
-```
-> 400 Bad Request | Attributes missing in request-body
-```json
-{
-    error: "Bad request"
-}
-```
-> 404 Not Found | Receiver does not exist
-```json
-{
-    error: "The receiver doesn't exist"
-}
-```
-#### PATCH
-- Used to: Edit an existing private message
-- Expected request-body:
-```json
-{
-    privMsgId: "string",
-    content: "string"
-}
-```
-- Possible response statuses: 200, 400, 404
-- Response-body: success-object or error-object
-- Example response:
-> 200 OK | Message was successfully updated
-```json
-{
-    message: "Successfully update message"
-}
-```
-> 400 Bad Request | Required attributes missing
-```json
-{
-    error: "Bad request"
-}
-```
-> 404 Not Found | No message with provided id was found
-```json
-{
-    error: "The message couldn't be found"
-}
-```
-#### DELETE
-- Used to: Delete a private message from database
-- Expected request-body:
-```json
-{
-    privMsgId: "string"
-}
-```
-- Possible response statuses: 200, 400, 404
-- Response-body: success-object or error-object
-- Example response:
-> 200 OK | Message was successfully deleted
-```json
-{
-    message: "The message successfully deleted"
-}
-```
-> 400 Bad Request | If privMsgId attribute is missing
-```json
-{
-    error: "Bad request"
-}
-```
-> 404 Not Found | No message with provided id was found
-```json
-{
-    error: "The message couldn't be found"
-}
-```
-#### private_msg?senderId=string&receiverId=string
-### GET
-- Used to: Get conversation between two users
-- Expected request-body: none
-- Possible response statuses: 200, 404
-> 200 OK
-```json
-[{
-    "id": "string",
-    "senderId": "string",
-    "receiverId": "string",
-    "date": "YYYY-MM-DD",
-    "time": "HH:MM:SS",
-    "content": "string",
-    "hasChanged": true
-}]
-```
-> 404 Not Found
-```json
-{
-    error: "No messages found"
-}
-```
+Returns all membership records. The service reports `404` if there are no records.
 
-### /calendar_msg
-#### GET
-- Used to: Get all messages for a specific calendar
-- Expected request-body: none, but request-params "senderId" and "calId" expected
-- Possible response statuses: 200, 400, 404
-- Response-body: array of calendar_msg-objects or error-object
-- Example response:
-> 200 OK | Messages were found and returned
-```json
-[{
-    "id": "string",
-    "senderId": "string",
-    "calId": "string",
-    "date": "YYYY-MM-DD",
-    "time": "HH:MM:SS",
-    "content": "string",
-    "hasChanged": true
-}]
-```
-> 400 Bad Request | Missing required query parameters
-```json
-{
-    error: "Missing attributes"
-}
-```
-> 404 Not Found | No messages found for specified calendar
-```json
-{
-    error: "Messages not found"
-}
-```
-#### POST
-- Used to: Create a new calendar message
-- Expected request-body:
-```json
-{
-    senderId: "string",
-    calId: "string",
-    content: "string"
-}
-```
-- Possible response statuses: 201, 400, 404
-- Response-body: created calendar_msg-object or error-object
-- Example response:
-> 201 Created | Message was created
-```json
-{
-    "id": "string",
-    "senderId": "string",
-    "calId": "string",
-    "date": "YYYY-MM-DD",
-    "time": "HH:MM:SS",
-    "content": "string",
-    "hasChanged": false
-}
-```
-> 400 Bad Request | Missing required attributes
-```json
-{
-    error: "Missing attributes"
-}
-```
-> 404 Not Found | Calendar does not exist
-```json
-{
-    error: "Invalid calendar"
-}
-```
-#### PATCH
-- Used to: Edit an existing calendar message
-- Expected request-body:
-```json
-{
-    id: "string",
-    content: "string"
-}
-```
-- Possible response statuses: 200, 400, 404
-- Response-body: updated calendar_msg-object or error-object
-- Example response:
-> 200 OK | Message was updated
-```json
-{
-    "id": "string",
-    "senderId": "string",
-    "calId": "string",
-    "date": "YYYY-MM-DD",
-    "time": "HH:MM:SS",
-    "content": "string",
-    "hasChanged": true
-}
-```
-> 400 Bad Request | Missing required attributes
-```json
-{
-    error: "Missing attributes"
-}
-```
-> 404 Not Found | Message not found
-```json
-{
-    error: "Message not found"
-}
-```
+### `GET /users_calendars?id={id}`
 
-#### DELETE
-- Used to: Delete a calendar message
-- Expected request-body:
-```json
-{
-    id: string
-}
-```
-- Possible response statuses: 200, 400, 404
-- Response-body: deleted calendar_msg-object or error-object
-- Example response:
-> 200 OK | Message was deleted
-```json
-{
-    "id": "string",
-    "senderId": "string",
-    "calId": "string",
-    "date": "YYYY-MM-DD",
-    "time": "HH:MM:SS",
-    "content": "string",
-    "hasChanged": true
-}
-```
+Returns one membership by relationship ID.
 
-> 400 Bad Request | Missing required attributes
-```json
-{
-    error: "Missing attributes"
-}
-```
-> 404 Not Found | Message not found
-```json
-{
-    error: "Message not found"
-}
-```
-### /calendar_msg?calId=string&senderId=string
-#### GET
-- Used to: Get messages for a calendar (optionally filtered by sender)
-- Expected request-body: none
-- Possible response statuses: 200, 400, 404
-> 200 OK
-```json
-[{
-    "id": "string",
-    "senderId": "string",
-    "calId": "string",
-    "date": "YYYY-MM-DD",
-    "time": "HH:MM:SS",
-    "content": "string",
-    "hasChanged": true
-}]
-```
-> 400 Bad Request
-```json
-{
-    error: "Missing attributes"
-}
-```
-> 404 Not Found
-```json
-{
-    error: "Messages not found"
-}
-```
+### `GET /users_calendars?userId={userId}`
 
-### /events_rsvp
-#### GET
-- Used to: Get a specific TSSVP based on eventId and userId
-- Expected request-body: none, but query params required
-```json
-{
-    eventId: "string",
-    userId: "string"
-}
-```
-- Possible response statuses: 200, 400, 404
-- Response-body: RSVP-object or error-object
-- Example response:
-> 200 OK | RSVP found
-```json
-{
-    "id": "string",
-    "eventId": "string",
-    "userId": "string",
-    "date": "YYYY-MM-DD",
-    "isGoing": "string",
-    "reminder": true
-}
-```
-> 400 Bad Request | Missing required query params
-```json
-{
-    error: "Missing attributes"
-}
-```
->  404 Not Found | RSVP not found
-```json
+Returns all calendar memberships for a user.
 
-{
-    error: "RSVP not found"
-}
-```
-#### POST
-- Used to: Create a new RSVP
-- Expected request-body:
-```json
-{
-    eventId: "string",
-    userId: "string",
-    isGoing: "string",
-    reminder: "bool"
-}
-```
-- Possible response statuses: 201, 400, 409
-- Response-body: created RSVP-object or error-object
-- Example response:
-> 201 Created | RSVP created
-```json
-{
-    "id": "string",
-    "eventId": "string",
-    "userId": "string",
-    "date": "YYYY-MM-DD",
-    "isGoing": "string",
-    "reminder": true
-}
-```
-> 400 Bad Request | Missing required attributes
-```json
-{
-    error: "Missing attributes"
-}
-```
-> 409 Conflict | RSVP already exists
-```json
-{
-    error: "RSVP already exists"
-}
-```
-#### PATCH
-- Used to: Update an existing RSVP
-- Expected request-body:
-```json
-{
-    eventId: "string",
-    userId: "string",
-    isGoing: "string",
-    reminder: "bool"
-}
-```
-- Possible response statuses: 200, 400, 404
-- Response-body: updated RSVP-object or error-object
-- Example response:
-> 200 OK | RSVP updated
-```json
-{
-    "id": "string",
-    "eventId": "string",
-    "userId": "string",
-    "date": "YYYY-MM-DD",
-    "isGoing": "string",
-    "reminder": "bool"
-}
-```
-> 400 Bad Request | Missing required attributes
-```json
-{
-    error: "Missing attributes"
-}
-```
-> 404 Not Found | RSVP not found
-```json
-{
-    error: "RSVP not found"
-}
-```
-#### DELETE
-- Used to: Delete an RSVP
-- Expected request-body:
-```json
-{
-    eventId: "string",
-    userId: "string"
-}
-```
-- Possible response statuses: 200, 400, 404
-- Response-body: deleted RSVP-object or error-object
-- Example response:
-> 200 OK | RSVP deleted
-```json
-{
-    "id": "string",
-    "eventId": "string",
-    "userId": "string",
-    "date": "YYYY-MM-DD",
-    "isGoing": "string",
-    "reminder": "bool"
-}
-```
-> 400 Bad Request | Missing required attributes
-```json
-{
-    error: "Missing attributes"
-}
-```
-> 404 Not Found | RSVP not found
-```json
-{
-    error: "RSVP not found"
-}
-```
+### `GET /users_calendars?calId={calId}`
 
-### /users_availabilities
-#### POST
-- Used to: Create a new availability entry
-- Expected request-body:
-```json
-{
-    userId: "string",
-    date: "string",
-    isAvailable: "bool",
-    calId: "string"
-}
-```
-- Possible response statuses: 201, 400, 404, 409
-- Response-body: created availability-object or error-object
-- Example response:
-
-> 201 Created | Availability created
-```json
-{
-    "id": "string",
-    "userId": "string",
-    "date": "YYYY-MM-DD",
-    "isAvailable": "bool",
-    "calId": "string"
-}
-```
-> 400 Bad Request | Missing attributes
-```json
-{
-    error: "Missing attributes"
-}
-```
-> 404 Not Found | User or calendar not found
+Returns all memberships for a calendar.
+
+For filtered requests, the referenced user/calendar must exist. Successful responses use `200`; missing referenced resources or relationship IDs use `404`.
+
+### `POST /users_calendars`
+
+Adds a user to a calendar.
+
+**JSON body:**
+
+| Field | Required | Type | Default |
+|---|---:|---|---:|
+| `userId` | Yes | string | — |
+| `calId` | Yes | string | — |
+| `isCreator` | Yes | integer `0` or `1` | — |
+| `canAll` | Yes | integer `0` or `1` | — |
+| `canDelete` | No | integer `0` or `1` | `0` |
+| `canAddEvent` | No | integer `0` or `1` | `0` |
+| `canRemoveEvent` | No | integer `0` or `1` | `0` |
+| `canPostMsg` | No | integer `0` or `1` | `0` |
+| `canAddUser` | No | integer `0` or `1` | `0` |
+| `canRemoveUser` | No | integer `0` or `1` | `0` |
+| `hasPinned` | No | integer `0` or `1` | `0` |
+
+**Responses:** `201` created, `400` missing/invalid fields, `404` user or calendar not found, `409` membership already exists.
+
+### `PATCH /users_calendars`
+
+Changes permissions for an existing membership. Identify the membership by the pair `userId` and `calId`.
+
+**JSON body:**
+
+| Field | Required | Type | Description |
+|---|---:|---|---|
+| `userId` | Yes | string | Member user ID |
+| `calId` | Yes | string | Calendar ID |
+| `canAll` | No | integer `0` or `1` | All permissions |
+| `canDelete` | No | integer `0` or `1` | Delete calendar |
+| `canAddEvent` | No | integer `0` or `1` | Add events |
+| `canRemoveEvent` | No | integer `0` or `1` | Remove events |
+| `canPostMsg` | No | integer `0` or `1` | Post calendar messages |
+| `canAddUser` | No | integer `0` or `1` | Add calendar members |
+| `canRemoveUser` | No | integer `0` or `1` | Remove calendar members |
+| `hasPinned` | No | integer `0` or `1` | Pinned flag |
+
+At least one permission field is required. The implementation silently ignores permission values that are not integer `0` or `1`.
+
+**Responses:** `200` updated, `400` missing/no patchable fields, `404` user, calendar, or membership not found.
+
+### `DELETE /users_calendars`
+
+Removes a membership.
+
+**JSON body:**
+
 ```json
 {
-    error: "User or calendar not found"
+  "userId": "65e10aa11a001",
+  "calId": "673a1f8b2c4d1"
 }
 ```
-> 409 Conflict | Availability already exists
+
+**Responses:** `200` deleted, `400` missing fields, `404` user/calendar/membership not found.
+
+**Implementation note:** The service contains a commented-out authorization check. The current deletion operation does not enforce a caller permission check.
+
+---
+
+## Events — `/events`
+
+### `GET /events`
+
+Returns all events.
+
+**Response:** `200`
+
+### `GET /events?eventId={eventId}`
+
+Returns one event.
+
+**Responses:** `200`, `404` if not found.
+
+### `GET /events?calId={calId}`
+
+Returns events belonging to a calendar.
+
+**Responses:** `200`, `404` if the calendar does not exist.
+
+Do not supply both `eventId` and `calId`; that combination returns `400`.
+
+### `POST /events`
+
+Creates an event in a calendar. The user must be a member with `canAddEvent: 1` or `canAll: 1`.
+
+**JSON body:**
+
+| Field | Required | Description |
+|---|---:|---|
+| `date` | Yes | Event date |
+| `name` | Yes | Event name |
+| `description` | Yes | Event description |
+| `time` | Yes | Event time |
+| `location` | Yes | Event location |
+| `calId` | Yes | Calendar ID |
+| `userId` | Yes | User creating the event |
+| `tags` | No | Tags; defaults to an empty string |
+
+Example:
+
 ```json
 {
-    error: "Availability already exists"
+  "date": "2026-12-20",
+  "name": "Project meeting",
+  "description": "Discuss project progress",
+  "time": "14:00",
+  "location": "Room 2",
+  "tags": "school,project",
+  "calId": "673a1f8b2c4d1",
+  "userId": "65e10aa11a001"
 }
 ```
-#### PATCH
-- Used to: Update an existing availability entry
-- Expected request-body:
+
+**Responses:** `201` created, `400` missing attributes or user not in calendar, `401` insufficient permission, `404` calendar or user not found.
+
+### `PATCH /events`
+
+Updates an event. The user must be a member of the specified calendar and have `canAddEvent: 1` or `canAll: 1`.
+
+**JSON body:**
+
+| Field | Required | Description |
+|---|---:|---|
+| `eventId` | Yes | Event ID |
+| `calId` | Yes | Calendar ID |
+| `userId` | Yes | User requesting the change |
+| `name` | No | New event name |
+| `date` | No | New date |
+| `time` | No | New time |
+| `description` | No | New description |
+| `location` | No | New location |
+| `tags` | No | New tags |
+
+At least one editable field is required.
+
+**Responses:** `200` updated, `400` missing/no patchable attributes or user not in calendar, `401` insufficient permission, `404` event/calendar/user not found.
+
+### `DELETE /events`
+
+Deletes an event. The user must be a member of the specified calendar and have `canRemoveEvent: 1` or `canAll: 1`.
+
+**JSON body:**
+
 ```json
 {
-    userId: "string",
-    date: "string",
-    isAvailable: "bool",
-    calId: "string"
+  "eventId": "event-id",
+  "calId": "calendar-id",
+  "userId": "user-id"
 }
 ```
-- Possible response statuses: 200, 400, 404, 409
-- Response-body: updated availability-object or error-object
-- Example response:
-> 200 OK | Availability updated
+
+**Responses:** `200` deleted, `400` missing attributes or user not in calendar, `401` insufficient permission, `404` event/calendar/user not found.
+
+---
+
+## Event memberships / attendance — `/users_events`
+
+This resource connects users to events and stores attendance/interest flags.
+
+### `GET /users_events`
+
+Returns all user-event relationships.
+
+### `GET /users_events?id={id}`
+
+Returns one relationship by ID.
+
+### `GET /users_events?userId={userId}`
+
+Returns relationships for a user.
+
+### `GET /users_events?eventId={eventId}`
+
+Returns relationships for an event.
+
+### `GET /users_events?userId={userId}&eventId={eventId}`
+
+Returns the matching relationship for the user/event pair.
+
+Successful requests return `200`. A missing pair/ID is reported as an error (the service's exception does not specify a status code, so the controller defaults to `400`).
+
+### `POST /users_events`
+
+Adds a user to an event.
+
+**JSON body:**
+
+| Field | Required | Description |
+|---|---:|---|
+| `userId` | Yes | User ID |
+| `eventId` | Yes | Event ID |
+| `isCreator` | Yes | Integer flag indicating whether the user created the event |
+
+The service initializes `isInterested`, `isComing`, and `isNotComing` to `0`. If `isCreator` is truthy, `isComing` is initialized to `1`. For events in private calendars, the user must be a member of that calendar.
+
+**Responses:** `201` created, `400` missing/invalid attributes, `401` user is not in the private calendar, `404` event not found, `409` relationship already exists.
+
+### `PATCH /users_events`
+
+Updates attendance or interest.
+
+**JSON body:**
+
+| Field | Required | Type | Description |
+|---|---:|---|---|
+| `userId` | Yes | string | User ID |
+| `eventId` | Yes | string | Event ID |
+| `isInterested` | No | integer `0` or `1` | Interest flag |
+| `isComing` | No | integer `0` or `1` | Attendance confirmation |
+| `isNotComing` | No | integer `0` or `1` | Declined attendance |
+
+At least one flag is required. Setting `isComing` to `1` also sets `isNotComing` to `0`; setting `isNotComing` to `1` also sets `isComing` to `0`.
+
+**Responses:** `200` updated, `400` invalid values/no patchable attributes, `404` event or relationship not found.
+
+### `DELETE /users_events`
+
+Deletes a relationship. Supply either `id`, or the `userId` and `eventId` pair.
+
+**JSON body examples:**
+
 ```json
 {
-    "id": "string",
-    "userId": "string",
-    "date": "YYYY-MM-DD",
-    "isAvailable": "bool",
-    "calId": "string"
+  "id": "relationship-id"
 }
 ```
-> 400 Bad Request | Missing attributes
+
+or
+
 ```json
 {
-    error: "Missing attributes"
+  "userId": "user-id",
+  "eventId": "event-id"
 }
 ```
-> 404 Not Found | Availability not found
+
+**Response:** `200` on success; errors are generally returned as `400` or `404` depending on the failure.
+
+---
+
+## User-to-user relationships — `/users_users`
+
+Stores friend and block relationship data between two users.
+
+### `GET /users_users`
+
+Returns all relationships.
+
+### `GET /users_users?userId={userId}`
+
+Returns all relationships involving the specified user.
+
+### `GET /users_users?userId1={id1}&userId2={id2}`
+
+Returns the relationship between the two users. The service checks both possible user orderings.
+
+**Responses:** `200` on success; controller returns `404` for service exceptions, including invalid IDs or no relation. Supplying only one of `userId1` and `userId2` returns `400`.
+
+### `POST /users_users`
+
+Creates a relationship or updates an existing relationship for the actor/target pair.
+
+**JSON body:**
+
+| Field | Required | Description |
+|---|---:|---|
+| `actor` | Yes | User performing the action |
+| `userId` | Yes | Other user |
+| `blocks` | One of `blocks` or `friends` | Optional block flag |
+| `friends` | One of `blocks` or `friends` | Optional friend flag |
+
+The controller converts truthy/falsy input values to integer `1`/`0`. Self-relations are rejected. When a new relationship is created, the actor's block state is stored in `1blocks2`; `2blocks1` starts at `0`. If a relationship already exists, the request updates the existing relationship.
+
+**Responses:** `200` (the controller uses `200`, including for creation), `400` missing attributes, self-relation, or invalid users.
+
+### `PATCH /users_users`
+
+Updates block and/or friend state for an existing relationship.
+
+**JSON body:**
+
 ```json
 {
-    error: "Availability not found"
+  "actor": "user-id-1",
+  "userId": "user-id-2",
+  "blocks": 1,
+  "friends": 0
 }
 ```
-> 409 Conflict | No changes made
+
+At least one of `blocks` or `friends` is required. `blocks` updates the direction corresponding to the actor's position in the stored relationship; `friends` updates the shared friend flag.
+
+**Responses:** `200` updated, `400` missing attributes, self-relation, invalid users, or missing relationship.
+
+### `DELETE /users_users`
+
+Deletes a relationship using either its relationship ID or both user IDs.
+
+**JSON body:**
+
 ```json
-{
-    message: "No changes made"
-}
+{ "id": "relationship-id" }
 ```
-#### DELETE
-- Used to: Delete an availability entry
-- Expected request-body:
+
+or
+
 ```json
 {
-    userId: "string",
-    date: "string",
-    calId: "string"
+  "user1Id": "user-id-1",
+  "user2Id": "user-id-2"
 }
 ```
-- Possible response statuses: 200, 400, 404
-- Response-body: deleted availability-object or error-object
-- Example response:
-> 200 OK | Availability deleted
+
+**Responses:** `200` deleted; failures are returned as `400`.
+
+---
+
+## Calendar messages — `/cal_msgs`
+
+### `GET /cal_msgs`
+
+Returns all calendar messages.
+
+### `GET /cal_msgs?calId={calId}`
+
+Returns messages for a calendar.
+
+### `GET /cal_msgs?calId={calId}&actor={senderId}`
+
+Returns messages in the calendar from the specified sender.
+
+The filtered `actor` value is compared to each message's `senderId`.
+
+**Responses:** `200`; `404` when the `calId` + `actor` filter finds no messages. A calendar-only filter can return an empty array.
+
+### `POST /cal_msgs`
+
+Creates a calendar message. The sender must be a member of the calendar and have `canPostMsg: 1` or `canAll: 1`.
+
+**JSON body:**
+
+| Field | Required | Description |
+|---|---:|---|
+| `senderId` | Yes | Sender user ID |
+| `calId` | Yes | Calendar ID |
+| `content` | Yes | Message content |
+
+The server sets `date`, `time`, and `hasChanged: 0`.
+
+**Responses:** `201` created, `400` missing attributes, `404` invalid calendar/user or user not a member, `409` forbidden to post.
+
+### `PATCH /cal_msgs`
+
+Edits a calendar message. Only the original sender may edit it.
+
+**JSON body:**
+
 ```json
 {
-    "id": "string",
-    "userId": "string",
-    "date": "YYYY-MM-DD",
-    "isAvailable": "bool",
-    "calId": "string"
+  "id": "message-id",
+  "userId": "sender-user-id",
+  "content": "Updated message"
 }
 ```
-> 400 Bad Request | Missing attributes
+
+The service sets `hasChanged: 1`.
+
+**Responses:** `200` updated, `400` missing attributes, `404` message not found, `409` user is not the sender.
+
+### `DELETE /cal_msgs`
+
+Deletes a calendar message. Only the original sender may delete it.
+
+**JSON body:**
+
 ```json
 {
-    error: "Missing attributes"
+  "id": "message-id",
+  "userId": "sender-user-id"
 }
 ```
-> 404 Not Found | Availability not found
+
+**Responses:** `200` deleted, `400` missing attributes, `404` message not found, `409` user is not the sender.
+
+---
+
+## Private messages — `/priv_msgs`
+
+### `GET /priv_msgs`
+
+Returns all private messages.
+
+### `GET /priv_msgs?userId={userId}`
+
+Returns messages where the user is either sender or receiver.
+
+**Responses:** `200`; `404` if the filtered result is empty.
+
+### `POST /priv_msgs`
+
+Creates a private message.
+
+**JSON body:**
+
+| Field | Required | Description |
+|---|---:|---|
+| `userId` | Yes | Sender user ID |
+| `receiverId` | Yes | Recipient user ID |
+| `content` | Yes | Message content |
+
+The server sets `date`, `time`, and `hasChange: false`.
+
+**Responses:** `200` created (as implemented), `400` missing fields, `404` recipient does not exist.
+
+### `PATCH /priv_msgs`
+
+Edits a private message.
+
+**JSON body:**
+
 ```json
 {
-    error: "Availability not found"
+  "privMsgId": "message-id",
+  "content": "Updated message"
 }
 ```
-### /users_availabilities?userId=string&date=string
-#### GET
-- Used to: Get a user's availability for a specific date
-- Expected request-body: none
-- Possible response statuses: 200, 400, 404
-- Response-body: array of availability-objects or error-object
-- Example response:
-> 200 OK | Availability found 
-```json
-[{
-    "id": "string",
-    "userId": "string",
-    "date": "YYYY-MM-DD",
-    "isAvailable": "bool",
-    "calId": "string"
-}]
-```
-> 400 Bad Request | Missing attributes
+
+The service sets `hasChange: true`.
+
+**Responses:** `200` updated, `400` missing fields, `404` message not found.
+
+**Note:** The implementation does not check that the caller is the sender before editing.
+
+### `DELETE /priv_msgs`
+
+Deletes a private message.
+
+**JSON body:**
+
 ```json
 {
-    error: "Missing attributes"
+  "privMsgId": "message-id"
 }
 ```
-> 404 Not Found | Availability not found
+
+**Responses:** `200` deleted, `400` missing ID, `404` message not found.
+
+**Note:** The implementation does not check that the caller is the sender before deleting.
+
+---
+
+## Database reset / backup — `/backup`
+
+> This endpoint restores JSON data from the repository's `db-backup` directory. It is destructive to current data.
+
+### `GET /backup?entity={entity}`
+
+Restores one entity's JSON data from its backup.
+
+Supported entity names:
+
+- `users`
+- `calendars`
+- `events`
+- `users_calendars`
+- `users_events`
+- `users_users`
+- `cal_msgs`
+- `priv_msgs`
+
+### `GET /backup?entity=all`
+
+Restores all supported entities.
+
+**Response:** `200`
+
 ```json
 {
-    error: "Availability not found"
+  "success": "done"
 }
 ```
+
+**Errors:** `400` missing `entity` or invalid entity; `405` method other than `GET`.
+
+---
+
+# Data model overview
+
+The JSON files in `api/repository/db/` indicate the following resource collections:
+
+| Collection | Purpose |
+|---|---|
+| `users` | User accounts (`id`, `name`, `email`, `pwd`) |
+| `calendars` | Calendars (`id`, `name`, `description`, `isPublic`, `isDeleted`) |
+| `events` | Events belonging to calendars |
+| `users_calendars` | User membership and permission flags for calendars |
+| `users_events` | User participation and interest in events |
+| `users_users` | Friend/block relationship between two users |
+| `cal_msgs` | Messages posted in calendars |
+| `priv_msgs` | Direct messages between users |
+
+## Permission fields on `users_calendars`
+
+| Field | Intended capability indicated by its name |
+|---|---|
+| `isCreator` | Marks the calendar creator |
+| `canAll` | Grants the broad permission bypass used by several services |
+| `canDelete` | Delete calendar |
+| `canAddEvent` | Create and, in the current event PATCH implementation, edit events |
+| `canRemoveEvent` | Delete events |
+| `canPostMsg` | Post calendar messages |
+| `canAddUser` | Permission flag is stored; no enforcement was found in the inspected membership-add service |
+| `canRemoveUser` | Permission flag is stored; no enforcement was found in the inspected membership-remove service |
+| `hasPinned` | Stored flag; exact behavior is not established by the inspected API code |
+
+---
+
+# Running the API locally
+
+The test README in the archive describes this setup:
+
+1. Start a PHP development server from the `api` directory on port `8000`.
+2. Start a second PHP development server from `api/test` on a different port.
+3. Open the test server in a browser. The test script runs automatically.
+4. The tests restore the relevant JSON database backup after each endpoint's test group.
+
+The test page sends requests to `http://localhost:8000`.
+
+---
+
+# Implementation notes and limitations
+
+These are observations from the supplied source code and are important when integrating with the API:
+
+1. **Storage:** `DBAccess` reads and writes JSON files under `api/repository/db/`. The supplied archive does not show a PostgreSQL-backed implementation.
+2. **Authentication:** There is no general authentication/session or token middleware in the inspected router. Many endpoints accept a `userId` in the request and use it for permission checks; this should not be treated as secure identity verification.
+3. **Password handling:** User passwords are stored and compared directly as `pwd` values in the service. They are not hashed in the inspected implementation. User GET endpoints can return stored user records, so avoid exposing this API publicly as-is.
+4. **Private messages:** Editing and deleting private messages do not verify that the requesting user owns the message.
+5. **Calendar membership deletion:** The authorization check in `removeUserFromCal` is commented out.
+6. **Calendar membership permission updates:** `changePermissions` does not verify that the requester has administrative permission. It identifies the target membership by `userId` + `calId`.
+7. **Status codes differ:** For example, private-message creation returns `200`, while most resource creation endpoints return `201`. User-to-user relationship creation also returns `200`.
+8. **Input validation differs:** Some services validate integer flags strictly; others coerce truthy/falsy values or silently ignore invalid permission values.
+9. **Event permission naming:** Event creation and editing both check `canAddEvent`; event deletion checks `canRemoveEvent`.
+10. **Backup endpoint:** `/backup` is exposed as a GET route and overwrites live JSON data. It should not be available to untrusted clients.
+11. **No formal schema contract:** Date/time formats and some field types are not consistently validated by the implementation. Follow the examples, but confirm formats against the client that consumes the API.
+

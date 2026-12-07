@@ -12,8 +12,6 @@ export class ButtonWithText extends HTMLElement{
         this.shadowRoot.innerHTML = `
             <link rel="stylesheet" href="assets/style.css">
         `;
-
-        this.render();
     }
 
     create(resource, payload){
@@ -37,6 +35,8 @@ export class ButtonWithText extends HTMLElement{
     }
 
     connectedCallback() {
+        this.render();
+
 
         this.shadowRoot.addEventListener("click", () => {
             console.log("CLICK")

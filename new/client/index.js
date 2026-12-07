@@ -19,8 +19,9 @@ import { TopBar } from "./components/TopBar/TopBar.js";
 import { FilterBar } from "/components/FilterBar/FilterBar.js";
 
 //POPUP components
-import { EventEdit } from "./views/app/Event-edit/EventEdit.js"
-import { EventCard } from "./views/app/Event-card/EventCard.js"
+import { PopUp } from "./views/PopUP/PopUp.js"
+import { EventEdit } from "./components/popups/Event-edit/EventEdit.js"
+import { EventCard } from "./components/popups/Event-card/EventCard.js"
 
 
 //VIEW components

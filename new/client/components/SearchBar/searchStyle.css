@@ -1,18 +1,35 @@
 @import '../assets/vars.css';
 
 :host{
-    display: flex;
+    display: block;
     padding: 8px 0;
 }
-.search-bar {
+
+.search-wrapper {
+    display: flex;
     border-radius: 8px;
+}
+.search-bar {
+    border-radius: 8px 0 0 8px;
     border: none;
     color: black;
     background-color: var(--accent-background-color); 
     padding: 8px;
     font: var(--font-size-system) var(--font-family);
-    flex-grow: 1;
-
-    
+    flex-grow:1;
 }
-
+.search-button {
+    border-radius: 0 8px 8px 0;
+    background-color: var(--accent-background-color);
+    border: none;
+    width: 30px;
+    height: inherit;
+}
+.search-button .search-icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+    background-color: var(--active-color);
+    mask: url("../../assets/Search/undefined/Glyph_ undefined.svg") center / contain no-repeat;
+    -webkit-mask: url("../../assets/Search/undefined/Glyph_ undefined.svg") center / contain no-repeat;
+}

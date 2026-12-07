@@ -1,7 +1,7 @@
 @import './vars.css';
 
 
-.btn-with-text {
+.btn {
     appearance: none;
     border: none;
     font: var(--font-size-button) var(--font-family); 
@@ -14,7 +14,27 @@
     box-shadow: 0 2px 4px var(--shadow-color);
 }
 
-.btn-with-text:hover { filter: brightness(1.08); }
-.btn-with-text:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-with-icon{
+    appearance: none;
+    border: none;
+    padding: 2px;
+    cursor: pointer;
+    border-radius: 25px;
+    
+    background-color: transparent;
+    .btn-icon {
+        display: block;
+        width: 16px;
+        height: 16px;
+        background-color: rgba(0, 0, 0, 0.435);
+    }
+}
+
+.btn-with-icon:hover {
+    filter: brightness(1.08);
+}
+
+.btn:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 :host { display: inline-block; }

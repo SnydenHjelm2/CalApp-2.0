@@ -78,6 +78,9 @@ export class FilterBar extends HTMLElement {
     onClick = (event) => {
         const button = event.target.closest("button[data-event]");
         if (!button) return;
+        //för tillfälligt testa hur popup funkar
+        //kommentera bort det när behövs fungerande filterbar
+        // PubSub.publish(EVENTS.POPUP.OPEN.EVENT, {calId: "calId", eventId: "eventId"}); // ett för eventVy
 
         PubSub.publish(button.dataset.event, null, true); // filter::x::x // filter::home::upcoming
 

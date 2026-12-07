@@ -19,17 +19,21 @@ import { TopBar } from "./components/TopBar/TopBar.js";
 import { FilterBar } from "/components/FilterBar/FilterBar.js";
 
 //POPUP components
-import { EventEdit } from "./views/app/Event-edit/EventEdit.js"
-import { EventCard } from "./views/app/Event-card/EventCard.js"
+import { PopUp } from "./views/PopUP/PopUp.js"
+import { EventEdit } from "./components/popups/Event-edit/EventEdit.js"
+import { EventCard } from "./components/popups/Event-card/EventCard.js"
 
 
 //VIEW components
 import { homeView } from "./views/Home/homeView.js";
+import { SearchView } from "./views/Search/SearchView.js";
 
 
 //COMPONENTS 
 import { EventList } from "./components/eventList/eventList.js";
-import { Card } from "./components/cardEC/cardCE.js";
+import { ButtonWithText } from "./components/buttons/button-with-text.js";
+import { ButtonWithIcon } from "./components/buttons/button-with-icon.js";
+
 //SEARCH
 import { SearchBar } from "./components/SearchBar/SearchBar.js";
 

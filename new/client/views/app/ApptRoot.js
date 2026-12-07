@@ -31,6 +31,7 @@ export class AppRoot extends HTMLElement {
                 <top-bar></top-bar>
                 <main id="content"></main>
                 <bottom-nav></bottom-nav>
+                <pop-up></pop-up>
         `;
 
         this.content = this.shadowRoot.querySelector("#content");

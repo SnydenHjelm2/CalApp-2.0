@@ -109,5 +109,16 @@ export const EVENTS = {
             USERS: "search::result::users"
         }
 
+    },
+
+    BUTTON: {
+        USER: {
+            ADD: "button::user::add",
+            REMOVE: "button::user::remove"
+        },
+        CALENDAR: {
+            LEAVE: "button::calendar::leave",
+            JOIN: "button::calendar::join",
+        }
     }
 }

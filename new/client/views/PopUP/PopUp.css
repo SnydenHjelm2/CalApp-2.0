@@ -1,0 +1,7 @@
+:host{
+    display: none;
+
+    height: 100vh;
+    background-color: var(--shadow-color);
+
+}

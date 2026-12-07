@@ -50,9 +50,20 @@ export class SearchBar extends HTMLElement {
         button.appendChild(icon);
         searchWrapper.append(this.input, button);
         this.shadowRoot.appendChild(searchWrapper)
+        
+        let searchTimer;
+
+        this.input.addEventListener("input", () => {
+            clearTimeout(searchTimer);
+            if (this.input.value.length > 2) {
+                searchTimer = setTimeout(() => {
+                    console.log("search (timer)")
+                    this.search(this.input.value)}, 2000);
+            }
+        })
 
         button.addEventListener("click", () => {
-            console.log("click");
+            clearTimeout(searchTimer);
             this.search(this.input.value);
         })
     }
@@ -77,7 +88,6 @@ export class SearchBar extends HTMLElement {
     connectedCallback() {
         this.context = this.getAttribute("context");
         this.resource = this.dataset.resource;
-        console.log(this.resource);
         this.render();
         this.sub();
     }
@@ -85,25 +95,8 @@ export class SearchBar extends HTMLElement {
 
     async search(input){
         const q = input.trim().toLowerCase();
-        console.log(q)
         const searchAction = `Search action in: ${this.context}`;
         const req = await apiRequest(searchAction, `${this.resources[0]}`, "GET");
-        /*PubSub.subscribe(EVENTS.API.RESPONSE.RECEIVED, (data) => {
-            if (searchAction == data.action) {
-                console.log("In if")
-                const results = data.body.filter(x => x.name.includes(q));
-                console.log(results);
-                if (results) {
-                    if (this.context != "SEARCH") {
-                        PubSub.publish(EVENTS.SEARCH.RESULT[this.context.toUpperCase()], results);
-                    } else {
-                        PubSub.publish
-                    }
-                } else {
-                    PubSub.publish(EVENTS.SEARCH.RESULT[this.context.toUpperCase()], {results: "Not found"});
-                }
-            }
-        })*/
         if (req.statusText = "OK") {
             const results = req.body.filter(x => x.name.toLowerCase().includes(q));
             if (results) {

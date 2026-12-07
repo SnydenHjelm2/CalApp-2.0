@@ -17,7 +17,6 @@ export class ButtonWithIcon extends HTMLElement{
             <link rel="stylesheet" href="assets/style.css">
         `;
 
-        this.render();
     }
 
 
@@ -43,6 +42,7 @@ export class ButtonWithIcon extends HTMLElement{
     }
 
     connectedCallback() {
+        this.render();
 
         this.shadowRoot.addEventListener("click", () => {
             console.log("CLICK")

@@ -18,7 +18,7 @@ const MONTHS = ["Jan","Feb","Mar","Apr","Maj","Jun","Jul","Aug","Sep","Okt","Nov
 
 const REQUIRED = {
     event: ["eventId", "calId", "date", "title", "time", "group"],
-    cal:   ["calId", "title", "creator", "members"]
+    cal:   ["calId", "title", "creator"]
 };
 
 const KEY = { event: "events", cal: "calendars" };
@@ -41,29 +41,43 @@ export class Card extends HTMLElement {
 
     connectedCallback(){
         this.render();
-        this.unsubscribe = store.subscribe(KEY[this.getAttribute("type")], (list) => {
-            this.onStoreUpdate(list);
-        });
+        const type = this.getAttribute("type");
+
+        this.unsubs = [
+            // Key är egen arr, type kommer från const tar fram värdet av nyckel type i arr key
+            store.subscribe(KEY[type], (list) => this.onStoreUpdate(list))
+        ];
+        if (type === "cal") {
+            this.unsubs.push(
+                store.subscribe("users_calendars", (rows) => this.onMembersUpdate(rows))
+            );
+        }
     }
 
     disconnectedCallback() {
-        if (this.unsubscribe) this.unsubscribe();
+        this.unsubs?.forEach(func => func()); // kraschar då store inte returnera någon func just nu
     }
 
     onStoreUpdate(list){
+
+        //om ett kort ej byggs pga saknar attr så blir shown null
+        if (!this.shown) {
+            return;
+        }
+
         const type = this.getAttr("type");
-        const record = list.find(item => item.id === this.getAttribute(ID_ATTR[type]));
+        const record = list.find(item => item.id.toString() === this.getAttribute(ID_ATTR[type])); // obs FIND funkar inte utan data ^^
 
         if (!record || record.isDeleted) {
             this.remove();
-        return;
+            return;
         }
 
 
         const next = this.toDisplay(record);
         const changed = Object.keys(next).some(key => next[key] !== this.shown[key]);
         if (!changed) return;
-        this.shown = next;
+        this.shown = { ...this.shown, ...next };
         this.applyValues();
     }
 
@@ -72,6 +86,55 @@ export class Card extends HTMLElement {
             return { title: record.name, date: record.date, time: record.time };
         }
         return { title: record.name };
+    }
+
+    countMembers(rows){
+        const calId =  this.getAttr("calId");
+        return rows.filter(row => row.calId.toString() === calId).length;
+    }
+
+    onMembersUpdate(rows){
+        if(!this.shown){
+            return;
+        }
+
+        const members = this.countMembers(rows);
+        if (members === this.shown.members){ 
+            return;
+        }
+
+        this.shown.members = members;
+        this.applyValues();
+    }
+
+    checkAllAttributes(){
+        const type = this.getAttribute("type");
+        const required = REQUIRED[type];
+        if (!required) {
+            console.log("card-ce: okänd type:", type);
+            return false;
+        }
+
+        const missing = required.filter(attr => !this.hasAttribute(attr));
+        if (missing.length > 0) {
+            console.log(`card-ce (${type}) saknar attribut:`, missing);
+            return false;
+        }
+
+        return true;
+    }
+
+    applyValues() {
+        if (this.getAttribute("type") === "event") {
+            const [y, m, d] = this.shown.date.split("-");
+            const { textCLD, h3Middle, textMiddle } = this.refs;
+            textCLD.replaceChildren(String(Number(d)), document.createElement("br"), MONTHS[Number(m) - 1]);
+            h3Middle.textContent = this.shown.title;
+            textMiddle.replaceChildren(this.shown.time, document.createElement("br"), this.getAttribute("group"));
+        } else {
+            this.refs.h3Cal.textContent = this.shown.title;
+            this.refs.textCal.textContent = `${this.getAttribute("creator")} · ${this.shown.members} medlemmar`;
+        }
     }
 
     render(){
@@ -103,45 +166,11 @@ export class Card extends HTMLElement {
         });
     }
 
-    checkAllAttributes(){
-        const type = this.getAttribute("type");
-        const required = REQUIRED[type];
-        if (!required) {
-            console.log("card-ce: okänd type:", type);
-            return false;
-        }
-
-        const missing = required.filter(attr => !this.hasAttribute(attr));
-        if (missing.length > 0) {
-            console.log(`card-ce (${type}) saknar attribut:`, missing);
-            return false;
-        }
-
-        return true;
-    }
-
-    applyValues() {
-        if (this.getAttribute("type") === "event") {
-            const [, m, d] = this.shown.date.split("-");
-            const { textCLD, h3Middle, textMiddle } = this.refs;
-            textCLD.replaceChildren(String(Number(d)), document.createElement("br"), MONTHS[Number(m) - 1]);
-            h3Middle.textContent = this.shown.title;
-            textMiddle.replaceChildren(this.shown.time, document.createElement("br"), this.getAttribute("group"));
-        } else {
-            this.refs.h3Cal.textContent = this.shown.title;
-            this.refs.textCal.textContent = `${this.getAttribute("creator")} · ${this.getAttribute("members")} medlemmar`;
-        }
-    }
-
     getAttr(attrString) {
         return this.getAttribute(attrString);
     }
 
-    buildEvent(){
-
-        const date = this.getAttribute("date");
-        const [y, m, d] = date.split("-");
-        
+    buildEvent(){        
         const cardBackg = document.createElement('div');
         cardBackg.classList.add('card', 'cardEvent');
         cardBackg.setAttribute("type", "event");
@@ -194,9 +223,13 @@ export class Card extends HTMLElement {
         cardBackg.append(cardMiddleDiv, cardRightDiv);
 
         this.refs = { h3Cal, textCal };
-        this.shown = { title: this.getAttribute("title") };
+        this.shown = { title: this.getAttribute("title"), members: this.countMembers(store.getKey("users_calendars")) }; // getKey finns inte i store
         this.applyValues();
         return cardBackg;
+    }
+
+    getKey(keyName) {
+        return structuredClone(this._state[keyName]);
     }
 
     publishEvent(){

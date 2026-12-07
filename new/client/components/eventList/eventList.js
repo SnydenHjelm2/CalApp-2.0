@@ -1,5 +1,6 @@
 import "../cardEC/cardCE.js";
 import "../text-button/textButton.js";
+import "../noResultsFound/noResultsFound.js";
 import { PubSub } from "../../core/store/pubsub.js";
 import { store } from "../../core/store/store.js";
 import { EVENTS } from "../../core/store/events.js";
@@ -151,9 +152,10 @@ export class EventList extends HTMLElement {
         this.shadowRoot.innerHTML = "";
 
         if (filteredEvents.length === 0) {
-            const message = document.createElement("p");
-            message.textContent = "No events found.";
-            this.shadowRoot.appendChild(message);
+            let noResultsFound = document.createElement("no-results-found");
+            noResultsFound.setAttribute("view", "HOME");
+            noResultsFound.setAttribute("active-filter", activeFilter);
+            this.shadowRoot.appendChild(noResultsFound);
             return;
         }
 

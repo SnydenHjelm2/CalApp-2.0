@@ -41,10 +41,10 @@ export class SearchList extends HTMLElement {
 
             })
         })
+        
         PubSub.subscribe(EVENTS.FILTER.SEARCH.EVENT, () => {
             this.context = "events";
             PubSub.subscribe(EVENTS.SEARCH.RESULT.EVENTS, (data) => {
-                console.log("SEARCHED EVENTS");
                 if (data.results == "Not found"){
                     console.log("NOT FOUND")
                     this.main.textContent = data.results;

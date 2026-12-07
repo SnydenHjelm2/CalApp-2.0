@@ -105,7 +105,7 @@ export class SearchBar extends HTMLElement {
             }
         })*/
         if (req.statusText = "OK") {
-            const results = req.body.filter(x => x.name.includes(q));
+            const results = req.body.filter(x => x.name.toLowerCase().includes(q));
             if (results) {
                 PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], results, true);
             } else {

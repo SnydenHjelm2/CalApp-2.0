@@ -8,7 +8,8 @@
             "time": "09:45",
             "location": "Northside Community Space",
             "calId": "673a1f8b2c4d2",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000069",
@@ -18,7 +19,8 @@
             "time": "14:00",
             "location": "Co-working Space - Room A",
             "calId": "673a1f8b2c4d8",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000036",
@@ -28,7 +30,8 @@
             "time": "15:15",
             "location": "Innovation Hub",
             "calId": "673a1f8b2c4d4",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000d8",
@@ -38,7 +41,8 @@
             "time": "19:45",
             "location": "Northside Community Space",
             "calId": "673a1f8b2c4df",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000051",
@@ -48,7 +52,8 @@
             "time": "10:00",
             "location": "University Seminar Room",
             "calId": "673a1f8b2c4d6",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000005e",
@@ -58,7 +63,8 @@
             "time": "14:00",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4d7",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000055",
@@ -68,7 +74,8 @@
             "time": "15:30",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4d6",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000084",
@@ -78,7 +85,8 @@
             "time": "10:45",
             "location": "Riverside Conference Room",
             "calId": "673a1f8b2c4d9",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000052",
@@ -88,7 +96,8 @@
             "time": "13:30",
             "location": "Makerspace - Main Hall",
             "calId": "673a1f8b2c4d6",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000008c",
@@ -98,7 +107,8 @@
             "time": "09:00",
             "location": "Creative Studio",
             "calId": "673a1f8b2c4da",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000086",
@@ -108,7 +118,8 @@
             "time": "18:15",
             "location": "Northside Community Space",
             "calId": "673a1f8b2c4d9",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000a9",
@@ -118,7 +129,8 @@
             "time": "20:00",
             "location": "University Seminar Room",
             "calId": "673a1f8b2c4dc",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000067",
@@ -128,7 +140,8 @@
             "time": "13:15",
             "location": "Northside Community Space",
             "calId": "673a1f8b2c4d7",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000048",
@@ -138,7 +151,8 @@
             "time": "08:30",
             "location": "Town Hall - Assembly Room",
             "calId": "673a1f8b2c4d5",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000064",
@@ -148,7 +162,8 @@
             "time": "11:30",
             "location": "Arts Workshop Studio",
             "calId": "673a1f8b2c4d7",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000008a",
@@ -158,7 +173,8 @@
             "time": "11:00",
             "location": "Co-working Space - Room A",
             "calId": "673a1f8b2c4da",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000089",
@@ -168,7 +184,8 @@
             "time": "10:15",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4da",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000c5",
@@ -178,7 +195,8 @@
             "time": "18:00",
             "location": "Co-working Space - Room A",
             "calId": "673a1f8b2c4de",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000001d",
@@ -188,7 +206,8 @@
             "time": "10:45",
             "location": "Central Library - Meeting Room 2",
             "calId": "673a1f8b2c4d2",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000065",
@@ -198,7 +217,8 @@
             "time": "15:00",
             "location": "Community Hall",
             "calId": "673a1f8b2c4d7",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000006d",
@@ -208,7 +228,8 @@
             "time": "08:15",
             "location": "Town Hall - Assembly Room",
             "calId": "673a1f8b2c4d8",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000000a",
@@ -218,7 +239,8 @@
             "time": "08:30",
             "location": "Harbor Meeting House",
             "calId": "673a1f8b2c4d1",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000003f",
@@ -228,7 +250,8 @@
             "time": "13:00",
             "location": "Riverside Conference Room",
             "calId": "673a1f8b2c4d5",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000082",
@@ -238,7 +261,8 @@
             "time": "14:00",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4d9",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000034",
@@ -248,7 +272,8 @@
             "time": "15:00",
             "location": "Innovation Hub",
             "calId": "673a1f8b2c4d4",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000ba",
@@ -258,7 +283,8 @@
             "time": "20:00",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4dd",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000047",
@@ -268,7 +294,8 @@
             "time": "19:00",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4d5",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000015",
@@ -278,7 +305,8 @@
             "time": "14:00",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4d2",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000006a",
@@ -288,7 +316,8 @@
             "time": "16:30",
             "location": "University Seminar Room",
             "calId": "673a1f8b2c4d8",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000009a",
@@ -298,7 +327,8 @@
             "time": "18:45",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4db",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000bd",
@@ -308,7 +338,8 @@
             "time": "20:00",
             "location": "Creative Studio",
             "calId": "673a1f8b2c4dd",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000006",
@@ -318,7 +349,8 @@
             "time": "16:00",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4d1",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000cf",
@@ -328,7 +360,8 @@
             "time": "19:30",
             "location": "Arts Workshop Studio",
             "calId": "673a1f8b2c4de",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000009b",
@@ -338,7 +371,8 @@
             "time": "12:30",
             "location": "Makerspace - Main Hall",
             "calId": "673a1f8b2c4db",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000003b",
@@ -348,7 +382,8 @@
             "time": "15:00",
             "location": "Innovation Hub",
             "calId": "673a1f8b2c4d4",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000018",
@@ -358,7 +393,8 @@
             "time": "09:45",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4d2",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000008b",
@@ -368,7 +404,8 @@
             "time": "09:00",
             "location": "Online",
             "calId": "673a1f8b2c4da",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000004f",
@@ -378,7 +415,8 @@
             "time": "19:00",
             "location": "Harbor Meeting House",
             "calId": "673a1f8b2c4d6",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000008",
@@ -388,7 +426,8 @@
             "time": "17:15",
             "location": "Town Hall - Assembly Room",
             "calId": "673a1f8b2c4d1",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000db",
@@ -398,7 +437,8 @@
             "time": "12:00",
             "location": "Central Library - Meeting Room 2",
             "calId": "673a1f8b2c4df",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000059",
@@ -408,7 +448,8 @@
             "time": "13:15",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4d6",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000002",
@@ -418,7 +459,8 @@
             "time": "20:00",
             "location": "University Seminar Room",
             "calId": "673a1f8b2c4d1",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000007",
@@ -428,7 +470,8 @@
             "time": "13:45",
             "location": "Community Hall",
             "calId": "673a1f8b2c4d1",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000008e",
@@ -438,7 +481,8 @@
             "time": "11:00",
             "location": "Harbor Meeting House",
             "calId": "673a1f8b2c4da",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000016",
@@ -448,7 +492,8 @@
             "time": "11:30",
             "location": "Harbor Meeting House",
             "calId": "673a1f8b2c4d2",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000090",
@@ -458,7 +503,8 @@
             "time": "20:00",
             "location": "Northside Community Space",
             "calId": "673a1f8b2c4da",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000007a",
@@ -468,7 +514,8 @@
             "time": "17:00",
             "location": "Central Library - Meeting Room 2",
             "calId": "673a1f8b2c4d9",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000001b",
@@ -478,7 +525,8 @@
             "time": "14:00",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4d2",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000019",
@@ -488,7 +536,8 @@
             "time": "08:00",
             "location": "Arts Workshop Studio",
             "calId": "673a1f8b2c4d2",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000057",
@@ -498,7 +547,8 @@
             "time": "10:30",
             "location": "Harbor Meeting House",
             "calId": "673a1f8b2c4d6",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000017",
@@ -508,7 +558,8 @@
             "time": "16:00",
             "location": "Harbor Meeting House",
             "calId": "673a1f8b2c4d2",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000d6",
@@ -518,7 +569,8 @@
             "time": "16:00",
             "location": "Makerspace - Main Hall",
             "calId": "673a1f8b2c4df",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000008d",
@@ -528,7 +580,8 @@
             "time": "13:00",
             "location": "Creative Studio",
             "calId": "673a1f8b2c4da",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000005c",
@@ -538,7 +591,8 @@
             "time": "14:15",
             "location": "Central Library - Meeting Room 2",
             "calId": "673a1f8b2c4d7",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000009",
@@ -548,7 +602,8 @@
             "time": "14:30",
             "location": "Riverside Conference Room",
             "calId": "673a1f8b2c4d1",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000c4",
@@ -558,7 +613,8 @@
             "time": "17:15",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4de",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000004",
@@ -568,7 +624,8 @@
             "time": "11:30",
             "location": "University Seminar Room",
             "calId": "673a1f8b2c4d1",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000000",
@@ -578,7 +635,8 @@
             "time": "20:45",
             "location": "Online",
             "calId": "673a1f8b2c4d1",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000077",
@@ -588,7 +646,8 @@
             "time": "19:45",
             "location": "Town Hall - Assembly Room",
             "calId": "673a1f8b2c4d8",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000a2",
@@ -598,7 +657,8 @@
             "time": "08:00",
             "location": "Northside Community Space",
             "calId": "673a1f8b2c4db",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000005f",
@@ -608,7 +668,8 @@
             "time": "11:15",
             "location": "Online",
             "calId": "673a1f8b2c4d7",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000b4",
@@ -618,7 +679,8 @@
             "time": "19:45",
             "location": "Creative Studio",
             "calId": "673a1f8b2c4dd",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000dd",
@@ -628,7 +690,8 @@
             "time": "20:00",
             "location": "Town Hall - Assembly Room",
             "calId": "673a1f8b2c4df",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000001c",
@@ -638,7 +701,8 @@
             "time": "11:45",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4d2",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000ad",
@@ -648,7 +712,8 @@
             "time": "10:45",
             "location": "Town Hall - Assembly Room",
             "calId": "673a1f8b2c4dc",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000041",
@@ -658,7 +723,8 @@
             "time": "13:30",
             "location": "University Seminar Room",
             "calId": "673a1f8b2c4d5",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000046",
@@ -668,7 +734,8 @@
             "time": "14:15",
             "location": "Co-working Space - Room A",
             "calId": "673a1f8b2c4d5",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000033",
@@ -678,7 +745,8 @@
             "time": "14:45",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4d4",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000008f",
@@ -688,7 +756,8 @@
             "time": "09:00",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4da",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000003e",
@@ -698,7 +767,8 @@
             "time": "09:45",
             "location": "Innovation Hub",
             "calId": "673a1f8b2c4d5",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000ab",
@@ -708,7 +778,8 @@
             "time": "10:15",
             "location": "Co-working Space - Room A",
             "calId": "673a1f8b2c4dc",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000011",
@@ -718,7 +789,8 @@
             "time": "17:30",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4d2",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000054",
@@ -728,7 +800,8 @@
             "time": "18:00",
             "location": "Online",
             "calId": "673a1f8b2c4d6",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000097",
@@ -738,7 +811,8 @@
             "time": "14:30",
             "location": "Community Hall",
             "calId": "673a1f8b2c4db",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000a0",
@@ -748,7 +822,8 @@
             "time": "09:00",
             "location": "Creative Studio",
             "calId": "673a1f8b2c4db",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000ca",
@@ -758,7 +833,8 @@
             "time": "16:00",
             "location": "Northside Community Space",
             "calId": "673a1f8b2c4de",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000004a",
@@ -768,7 +844,8 @@
             "time": "08:00",
             "location": "Central Library - Meeting Room 2",
             "calId": "673a1f8b2c4d5",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000049",
@@ -778,7 +855,8 @@
             "time": "09:15",
             "location": "Harbor Meeting House",
             "calId": "673a1f8b2c4d5",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000066",
@@ -788,7 +866,8 @@
             "time": "12:00",
             "location": "Online",
             "calId": "673a1f8b2c4d7",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000023",
@@ -798,7 +877,8 @@
             "time": "15:15",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4d3",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000068",
@@ -808,7 +888,8 @@
             "time": "16:00",
             "location": "Town Hall - Assembly Room",
             "calId": "673a1f8b2c4d7",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000006b",
@@ -818,7 +899,8 @@
             "time": "15:45",
             "location": "Northside Community Space",
             "calId": "673a1f8b2c4d8",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000085",
@@ -828,7 +910,8 @@
             "time": "16:00",
             "location": "Northside Community Space",
             "calId": "673a1f8b2c4d9",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000d2",
@@ -838,7 +921,8 @@
             "time": "12:00",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4df",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000014",
@@ -848,7 +932,8 @@
             "time": "18:00",
             "location": "Northside Community Space",
             "calId": "673a1f8b2c4d2",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000000f",
@@ -858,7 +943,8 @@
             "time": "11:00",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4d2",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000ae",
@@ -868,7 +954,8 @@
             "time": "11:00",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4dc",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000058",
@@ -878,7 +965,8 @@
             "time": "20:30",
             "location": "Community Hall",
             "calId": "673a1f8b2c4d6",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000094",
@@ -888,7 +976,8 @@
             "time": "09:15",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4da",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000b0",
@@ -898,7 +987,8 @@
             "time": "14:00",
             "location": "Northside Community Space",
             "calId": "673a1f8b2c4dc",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000009e",
@@ -908,7 +998,8 @@
             "time": "16:45",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4db",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000001f",
@@ -918,7 +1009,8 @@
             "time": "13:45",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4d3",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000096",
@@ -928,7 +1020,8 @@
             "time": "12:00",
             "location": "Riverside Conference Room",
             "calId": "673a1f8b2c4db",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000a7",
@@ -938,7 +1031,8 @@
             "time": "19:00",
             "location": "Online",
             "calId": "673a1f8b2c4dc",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000004c",
@@ -948,7 +1042,8 @@
             "time": "08:30",
             "location": "Creative Studio",
             "calId": "673a1f8b2c4d6",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000d1",
@@ -958,7 +1053,8 @@
             "time": "19:00",
             "location": "Harbor Meeting House",
             "calId": "673a1f8b2c4de",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000025",
@@ -968,7 +1064,8 @@
             "time": "10:00",
             "location": "Makerspace - Main Hall",
             "calId": "673a1f8b2c4d3",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000c2",
@@ -978,7 +1075,8 @@
             "time": "12:45",
             "location": "Arts Workshop Studio",
             "calId": "673a1f8b2c4dd",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000003c",
@@ -988,7 +1086,8 @@
             "time": "18:15",
             "location": "Arts Workshop Studio",
             "calId": "673a1f8b2c4d5",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000087",
@@ -998,7 +1097,8 @@
             "time": "10:00",
             "location": "Arts Workshop Studio",
             "calId": "673a1f8b2c4da",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000a6",
@@ -1008,7 +1108,8 @@
             "time": "13:00",
             "location": "Riverside Conference Room",
             "calId": "673a1f8b2c4dc",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000b2",
@@ -1018,7 +1119,8 @@
             "time": "17:00",
             "location": "Arts Workshop Studio",
             "calId": "673a1f8b2c4dc",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000001e",
@@ -1028,7 +1130,8 @@
             "time": "14:30",
             "location": "Makerspace - Main Hall",
             "calId": "673a1f8b2c4d3",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000002f",
@@ -1038,7 +1141,8 @@
             "time": "18:15",
             "location": "Riverside Conference Room",
             "calId": "673a1f8b2c4d4",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000df",
@@ -1048,7 +1152,8 @@
             "time": "15:15",
             "location": "Makerspace - Main Hall",
             "calId": "673a1f8b2c4df",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000c7",
@@ -1058,7 +1163,8 @@
             "time": "15:00",
             "location": "Harbor Meeting House",
             "calId": "673a1f8b2c4de",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000003",
@@ -1068,7 +1174,8 @@
             "time": "10:30",
             "location": "Northside Community Space",
             "calId": "673a1f8b2c4d1",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000070",
@@ -1078,7 +1185,8 @@
             "time": "13:45",
             "location": "Creative Studio",
             "calId": "673a1f8b2c4d8",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000071",
@@ -1088,7 +1196,8 @@
             "time": "14:45",
             "location": "University Seminar Room",
             "calId": "673a1f8b2c4d8",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000024",
@@ -1098,7 +1207,8 @@
             "time": "18:15",
             "location": "Northside Community Space",
             "calId": "673a1f8b2c4d3",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000029",
@@ -1108,7 +1218,8 @@
             "time": "11:30",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4d3",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000001",
@@ -1118,7 +1229,8 @@
             "time": "19:00",
             "location": "Makerspace - Main Hall",
             "calId": "673a1f8b2c4d1",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000073",
@@ -1128,7 +1240,8 @@
             "time": "11:00",
             "location": "Northside Community Space",
             "calId": "673a1f8b2c4d8",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000061",
@@ -1138,7 +1251,8 @@
             "time": "13:00",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4d7",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000009c",
@@ -1148,7 +1262,8 @@
             "time": "12:30",
             "location": "Central Library - Meeting Room 2",
             "calId": "673a1f8b2c4db",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000b5",
@@ -1158,7 +1273,8 @@
             "time": "12:45",
             "location": "Community Hall",
             "calId": "673a1f8b2c4dd",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000bc",
@@ -1168,7 +1284,8 @@
             "time": "08:00",
             "location": "Northside Community Space",
             "calId": "673a1f8b2c4dd",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000053",
@@ -1178,7 +1295,8 @@
             "time": "10:15",
             "location": "Community Hall",
             "calId": "673a1f8b2c4d6",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000b9",
@@ -1188,7 +1306,8 @@
             "time": "10:15",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4dd",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000da",
@@ -1198,7 +1317,8 @@
             "time": "15:30",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4df",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000000c",
@@ -1208,7 +1328,8 @@
             "time": "09:00",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4d1",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000c3",
@@ -1218,7 +1339,8 @@
             "time": "13:30",
             "location": "Town Hall - Assembly Room",
             "calId": "673a1f8b2c4de",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000005",
@@ -1228,7 +1350,8 @@
             "time": "08:45",
             "location": "Riverside Conference Room",
             "calId": "673a1f8b2c4d1",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000d7",
@@ -1238,7 +1361,8 @@
             "time": "11:00",
             "location": "Arts Workshop Studio",
             "calId": "673a1f8b2c4df",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000c6",
@@ -1248,7 +1372,8 @@
             "time": "14:00",
             "location": "Riverside Conference Room",
             "calId": "673a1f8b2c4de",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000032",
@@ -1258,7 +1383,8 @@
             "time": "09:00",
             "location": "Co-working Space - Room A",
             "calId": "673a1f8b2c4d4",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000095",
@@ -1268,7 +1394,8 @@
             "time": "09:15",
             "location": "Town Hall - Assembly Room",
             "calId": "673a1f8b2c4da",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000074",
@@ -1278,7 +1405,8 @@
             "time": "11:45",
             "location": "Northside Community Space",
             "calId": "673a1f8b2c4d8",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000088",
@@ -1288,7 +1416,8 @@
             "time": "15:00",
             "location": "Makerspace - Main Hall",
             "calId": "673a1f8b2c4da",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000062",
@@ -1298,7 +1427,8 @@
             "time": "16:00",
             "location": "Arts Workshop Studio",
             "calId": "673a1f8b2c4d7",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000072",
@@ -1308,7 +1438,8 @@
             "time": "17:00",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4d8",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000cd",
@@ -1318,7 +1449,8 @@
             "time": "17:45",
             "location": "Central Library - Meeting Room 2",
             "calId": "673a1f8b2c4de",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000009f",
@@ -1328,7 +1460,8 @@
             "time": "16:45",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4db",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000012",
@@ -1338,7 +1471,8 @@
             "time": "18:00",
             "location": "University Seminar Room",
             "calId": "673a1f8b2c4d2",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000026",
@@ -1348,7 +1482,8 @@
             "time": "12:45",
             "location": "Co-working Space - Room A",
             "calId": "673a1f8b2c4d3",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000050",
@@ -1358,7 +1493,8 @@
             "time": "12:45",
             "location": "Online",
             "calId": "673a1f8b2c4d6",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000a8",
@@ -1368,7 +1504,8 @@
             "time": "12:45",
             "location": "Arts Workshop Studio",
             "calId": "673a1f8b2c4dc",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000003d",
@@ -1378,7 +1515,8 @@
             "time": "11:00",
             "location": "Innovation Hub",
             "calId": "673a1f8b2c4d5",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000002d",
@@ -1388,7 +1526,8 @@
             "time": "13:15",
             "location": "Innovation Hub",
             "calId": "673a1f8b2c4d4",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000ce",
@@ -1398,7 +1537,8 @@
             "time": "09:00",
             "location": "Makerspace - Main Hall",
             "calId": "673a1f8b2c4de",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000045",
@@ -1408,7 +1548,8 @@
             "time": "13:30",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4d5",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000003a",
@@ -1418,7 +1559,8 @@
             "time": "19:45",
             "location": "Northside Community Space",
             "calId": "673a1f8b2c4d4",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000063",
@@ -1428,7 +1570,8 @@
             "time": "18:30",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4d7",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000c0",
@@ -1438,7 +1581,8 @@
             "time": "14:00",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4dd",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000044",
@@ -1448,7 +1592,8 @@
             "time": "11:00",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4d5",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000be",
@@ -1458,7 +1603,8 @@
             "time": "10:00",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4dd",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000d3",
@@ -1468,7 +1614,8 @@
             "time": "11:00",
             "location": "Riverside Conference Room",
             "calId": "673a1f8b2c4df",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000091",
@@ -1478,7 +1625,8 @@
             "time": "11:30",
             "location": "Town Hall - Assembly Room",
             "calId": "673a1f8b2c4da",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000009d",
@@ -1488,7 +1636,8 @@
             "time": "17:00",
             "location": "Arts Workshop Studio",
             "calId": "673a1f8b2c4db",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000005b",
@@ -1498,7 +1647,8 @@
             "time": "18:15",
             "location": "University Seminar Room",
             "calId": "673a1f8b2c4d7",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000cc",
@@ -1508,7 +1658,8 @@
             "time": "13:45",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4de",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000030",
@@ -1518,7 +1669,8 @@
             "time": "20:00",
             "location": "Central Library - Meeting Room 2",
             "calId": "673a1f8b2c4d4",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000035",
@@ -1528,7 +1680,8 @@
             "time": "10:00",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4d4",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000c1",
@@ -1538,7 +1691,8 @@
             "time": "14:30",
             "location": "Central Library - Meeting Room 2",
             "calId": "673a1f8b2c4dd",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000006e",
@@ -1548,7 +1702,8 @@
             "time": "15:30",
             "location": "Makerspace - Main Hall",
             "calId": "673a1f8b2c4d8",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000079",
@@ -1558,7 +1713,8 @@
             "time": "14:45",
             "location": "Creative Studio",
             "calId": "673a1f8b2c4d9",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000020",
@@ -1568,7 +1724,8 @@
             "time": "15:00",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4d3",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000de",
@@ -1578,7 +1735,8 @@
             "time": "16:00",
             "location": "Harbor Meeting House",
             "calId": "673a1f8b2c4df",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000ac",
@@ -1588,7 +1746,8 @@
             "time": "19:45",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4dc",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000078",
@@ -1598,7 +1757,8 @@
             "time": "13:00",
             "location": "Online",
             "calId": "673a1f8b2c4d9",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000093",
@@ -1608,7 +1768,8 @@
             "time": "11:00",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4da",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000028",
@@ -1618,7 +1779,8 @@
             "time": "08:00",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4d3",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000b1",
@@ -1628,7 +1790,8 @@
             "time": "10:30",
             "location": "Co-working Space - Room A",
             "calId": "673a1f8b2c4dc",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000b3",
@@ -1638,7 +1801,8 @@
             "time": "13:15",
             "location": "Central Library - Meeting Room 2",
             "calId": "673a1f8b2c4dc",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000000e",
@@ -1648,7 +1812,8 @@
             "time": "14:15",
             "location": "Online",
             "calId": "673a1f8b2c4d1",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000006f",
@@ -1658,7 +1823,8 @@
             "time": "13:00",
             "location": "Makerspace - Main Hall",
             "calId": "673a1f8b2c4d8",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000004d",
@@ -1668,7 +1834,8 @@
             "time": "11:15",
             "location": "University Seminar Room",
             "calId": "673a1f8b2c4d6",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000007d",
@@ -1678,7 +1845,8 @@
             "time": "20:00",
             "location": "Makerspace - Main Hall",
             "calId": "673a1f8b2c4d9",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000004b",
@@ -1688,7 +1856,8 @@
             "time": "18:00",
             "location": "Northside Community Space",
             "calId": "673a1f8b2c4d6",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000007c",
@@ -1698,7 +1867,8 @@
             "time": "11:00",
             "location": "Arts Workshop Studio",
             "calId": "673a1f8b2c4d9",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000083",
@@ -1708,7 +1878,8 @@
             "time": "11:30",
             "location": "Central Library - Meeting Room 2",
             "calId": "673a1f8b2c4d9",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000a1",
@@ -1718,7 +1889,8 @@
             "time": "14:15",
             "location": "Northside Community Space",
             "calId": "673a1f8b2c4db",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000005a",
@@ -1728,7 +1900,8 @@
             "time": "13:00",
             "location": "Creative Studio",
             "calId": "673a1f8b2c4d7",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000042",
@@ -1738,7 +1911,8 @@
             "time": "17:00",
             "location": "Online",
             "calId": "673a1f8b2c4d5",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000000b",
@@ -1748,7 +1922,8 @@
             "time": "18:15",
             "location": "Innovation Hub",
             "calId": "673a1f8b2c4d1",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000b8",
@@ -1758,7 +1933,8 @@
             "time": "20:30",
             "location": "Harbor Meeting House",
             "calId": "673a1f8b2c4dd",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000d0",
@@ -1768,7 +1944,8 @@
             "time": "11:00",
             "location": "Central Library - Meeting Room 2",
             "calId": "673a1f8b2c4de",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000005d",
@@ -1778,7 +1955,8 @@
             "time": "10:30",
             "location": "Makerspace - Main Hall",
             "calId": "673a1f8b2c4d7",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000dc",
@@ -1788,7 +1966,8 @@
             "time": "12:00",
             "location": "Creative Studio",
             "calId": "673a1f8b2c4df",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000002e",
@@ -1798,7 +1977,8 @@
             "time": "18:45",
             "location": "Community Hall",
             "calId": "673a1f8b2c4d4",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000c9",
@@ -1808,7 +1988,8 @@
             "time": "09:30",
             "location": "Co-working Space - Room A",
             "calId": "673a1f8b2c4de",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000060",
@@ -1818,7 +1999,8 @@
             "time": "15:00",
             "location": "Innovation Hub",
             "calId": "673a1f8b2c4d7",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000b7",
@@ -1828,7 +2010,8 @@
             "time": "11:00",
             "location": "Central Library - Meeting Room 2",
             "calId": "673a1f8b2c4dd",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000e0",
@@ -1838,7 +2021,8 @@
             "time": "13:00",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4df",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000af",
@@ -1848,7 +2032,8 @@
             "time": "13:30",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4dc",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000038",
@@ -1858,7 +2043,8 @@
             "time": "18:30",
             "location": "Co-working Space - Room A",
             "calId": "673a1f8b2c4d4",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000000d",
@@ -1868,7 +2054,8 @@
             "time": "16:00",
             "location": "Arts Workshop Studio",
             "calId": "673a1f8b2c4d1",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000076",
@@ -1878,7 +2065,8 @@
             "time": "08:15",
             "location": "Arts Workshop Studio",
             "calId": "673a1f8b2c4d8",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000002c",
@@ -1888,7 +2076,8 @@
             "time": "13:45",
             "location": "Riverside Conference Room",
             "calId": "673a1f8b2c4d3",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000043",
@@ -1898,7 +2087,8 @@
             "time": "18:30",
             "location": "Innovation Hub",
             "calId": "673a1f8b2c4d5",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000007e",
@@ -1908,7 +2098,8 @@
             "time": "13:00",
             "location": "Makerspace - Main Hall",
             "calId": "673a1f8b2c4d9",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000a5",
@@ -1918,7 +2109,8 @@
             "time": "20:15",
             "location": "Creative Studio",
             "calId": "673a1f8b2c4dc",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000c8",
@@ -1928,7 +2120,8 @@
             "time": "17:00",
             "location": "Riverside Conference Room",
             "calId": "673a1f8b2c4de",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000040",
@@ -1938,7 +2131,8 @@
             "time": "17:15",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4d5",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000022",
@@ -1948,7 +2142,8 @@
             "time": "08:00",
             "location": "Creative Studio",
             "calId": "673a1f8b2c4d3",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000d4",
@@ -1958,7 +2153,8 @@
             "time": "11:30",
             "location": "Riverside Conference Room",
             "calId": "673a1f8b2c4df",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000d5",
@@ -1968,7 +2164,8 @@
             "time": "18:30",
             "location": "Town Hall - Assembly Room",
             "calId": "673a1f8b2c4df",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000007f",
@@ -1978,7 +2175,8 @@
             "time": "16:15",
             "location": "Arts Workshop Studio",
             "calId": "673a1f8b2c4d9",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000013",
@@ -1988,7 +2186,8 @@
             "time": "19:00",
             "location": "Town Hall - Assembly Room",
             "calId": "673a1f8b2c4d2",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000092",
@@ -1998,7 +2197,8 @@
             "time": "20:45",
             "location": "Makerspace - Main Hall",
             "calId": "673a1f8b2c4da",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000007b",
@@ -2008,7 +2208,8 @@
             "time": "19:15",
             "location": "Makerspace - Main Hall",
             "calId": "673a1f8b2c4d9",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000099",
@@ -2018,7 +2219,8 @@
             "time": "09:30",
             "location": "Town Hall - Assembly Room",
             "calId": "673a1f8b2c4db",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000a3",
@@ -2028,7 +2230,8 @@
             "time": "19:15",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4db",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000cb",
@@ -2038,7 +2241,8 @@
             "time": "17:00",
             "location": "Innovation Hub",
             "calId": "673a1f8b2c4de",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000056",
@@ -2048,7 +2252,8 @@
             "time": "18:30",
             "location": "University Seminar Room",
             "calId": "673a1f8b2c4d6",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000098",
@@ -2058,7 +2263,8 @@
             "time": "14:00",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4db",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000031",
@@ -2068,7 +2274,8 @@
             "time": "14:45",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4d4",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000039",
@@ -2078,7 +2285,8 @@
             "time": "18:00",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4d4",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000027",
@@ -2088,7 +2296,8 @@
             "time": "19:00",
             "location": "Co-working Space - Room A",
             "calId": "673a1f8b2c4d3",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000081",
@@ -2098,7 +2307,8 @@
             "time": "20:45",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4d9",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000bb",
@@ -2108,7 +2318,8 @@
             "time": "09:15",
             "location": "Riverside Conference Room",
             "calId": "673a1f8b2c4dd",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000002a",
@@ -2118,7 +2329,8 @@
             "time": "14:30",
             "location": "Arts Workshop Studio",
             "calId": "673a1f8b2c4d3",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000075",
@@ -2128,7 +2340,8 @@
             "time": "08:15",
             "location": "Public Garden Pavilion",
             "calId": "673a1f8b2c4d8",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000006c",
@@ -2138,7 +2351,8 @@
             "time": "13:00",
             "location": "Co-working Space - Room A",
             "calId": "673a1f8b2c4d8",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000aa",
@@ -2148,7 +2362,8 @@
             "time": "14:45",
             "location": "Riverside Conference Room",
             "calId": "673a1f8b2c4dc",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000bf",
@@ -2158,7 +2373,8 @@
             "time": "16:15",
             "location": "University Seminar Room",
             "calId": "673a1f8b2c4dd",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000001a",
@@ -2168,7 +2384,8 @@
             "time": "12:30",
             "location": "Arts Workshop Studio",
             "calId": "673a1f8b2c4d2",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000a4",
@@ -2178,7 +2395,8 @@
             "time": "14:15",
             "location": "Co-working Space - Room A",
             "calId": "673a1f8b2c4db",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000037",
@@ -2188,7 +2406,8 @@
             "time": "15:00",
             "location": "Community Hall",
             "calId": "673a1f8b2c4d4",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000021",
@@ -2198,7 +2417,8 @@
             "time": "09:30",
             "location": "Innovation Hub",
             "calId": "673a1f8b2c4d3",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000d9",
@@ -2208,7 +2428,8 @@
             "time": "11:00",
             "location": "City Cultural Centre",
             "calId": "673a1f8b2c4df",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000004e",
@@ -2218,7 +2439,8 @@
             "time": "12:00",
             "location": "Innovation Hub",
             "calId": "673a1f8b2c4d6",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "690000000002b",
@@ -2228,7 +2450,8 @@
             "time": "13:15",
             "location": "Makerspace - Main Hall",
             "calId": "673a1f8b2c4d3",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "6900000000080",
@@ -2238,7 +2461,8 @@
             "time": "14:00",
             "location": "Arts Workshop Studio",
             "calId": "673a1f8b2c4d9",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         },
         {
             "id": "69000000000b6",
@@ -2248,7 +2472,8 @@
             "time": "14:00",
             "location": "Northside Community Space",
             "calId": "673a1f8b2c4dd",
-            "tags": ""
+            "tags": "",
+            "isDeleted": 0
         }
     ]
 }

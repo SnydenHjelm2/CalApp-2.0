@@ -103,10 +103,12 @@ export const EVENTS = {
         CALENDARS: "search::calendars",
         EVENTS: "search::events",
         USERS: "search::users",
+        CHATALL: "search::chatall",
         RESULT: {
             CALENDARS: "search::result::calendars",
             EVENTS: "search::result::events",
-            USERS: "search::result::users"
+            USERS: "search::result::users",
+            CHATALL: "search::result::chatall"
         }
 
     },
@@ -118,7 +120,7 @@ export const EVENTS = {
         },
         CALENDAR: {
             LEAVE: "button::calendar::leave",
-            JOIN: "button::calendar::join",
+            JOIN: "button::calendar::join"
         }
     }
 }

@@ -21,8 +21,6 @@ export class SearchView extends HTMLElement {
 
         // CSS
         this.shadowRoot.innerHTML = `
-            <link rel="stylesheet" href="./assets/vars.css">
-            <link rel="stylesheet" href="./assets/style.css">
             <link rel="stylesheet" href="./views/Search/style.css">
         `;
 
@@ -43,9 +41,9 @@ export class SearchView extends HTMLElement {
             <search-bar context="SEARCH" data-resource="${this.db}"></search-bar>
             <button-with-text text="Add", data-action="add-user", data-event="button::user::add" data-user-id=" [insert user id] "></button-with-text>
             <button-with-text text="Create", data-action="create", data-event="${EVENTS.API.REQUEST.SENT}" url="calendar", payload="sumthin"></button-with-text>
-            <button-with-icon iconType="add" data-action="add" data-event="${EVENTS.BUTTON.USER.ADD}"></button-with-icon>
-            <button-with-icon iconType="close" data-action="close" data-event="${EVENTS.POPUP.CLOSE.CAL}"></button-with-icon>
-            <button-with-icon iconType="chat" data-action="open-chat" data-event="${EVENTS.VIEW.CHAT}"></button-with-icon>
+            <button-with-icon icon-type="add" data-action="add" data-event="${EVENTS.BUTTON.USER.ADD}"></button-with-icon>
+            <button-with-icon icon-type="close" data-action="close" data-event="${EVENTS.POPUP.CLOSE.CAL}"></button-with-icon>
+            <button-with-icon icon-type="chat" data-action="open-chat" data-event="${EVENTS.VIEW.CHAT}"></button-with-icon>
             <search-list></search-list>
         `;
         
@@ -57,11 +55,10 @@ export class SearchView extends HTMLElement {
         let subscription3 = PubSub.subscribe(EVENTS.FILTER.SEARCH.USER, () => this.getResource("search users", "users"));
 
         this.unsubscribe.push(subscription1, subscription2, subscription3);
-        console.log(this.unsubscribe);
     }
 
     async getResource(action, resource){
-        console.log("getting resource");
+        console.log(action);
         await apiRequest(action, resource, "GET");
         PubSub.subscribe(EVENTS.API.RESPONSE.RECEIVED.SUCCESS, (data) => {
             if (data.action == action) {

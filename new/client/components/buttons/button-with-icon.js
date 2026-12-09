@@ -11,7 +11,7 @@ export class ButtonWithIcon extends HTMLElement{
         this.sub();
         this.btn = document.createElement("button");
         this.icon = document.createElement("span");
-        this.iconType = this.getAttribute("iconType");
+        console.log(this.iconType);
         //Use a separate CSS file, link it in the shadowRoots innerHTML
         this.shadowRoot.innerHTML = `
             <link rel="stylesheet" href="assets/style.css">
@@ -23,7 +23,6 @@ export class ButtonWithIcon extends HTMLElement{
     render() {
         //Render HTML (via createElement)
         //let btn = document.createElement("button");
-        console.log(this.iconType);
         this.btn.classList.add("btn-with-icon");
 
         this.icon.ariaHidden = true;
@@ -42,6 +41,7 @@ export class ButtonWithIcon extends HTMLElement{
     }
 
     connectedCallback() {
+        this.iconType = this.getAttribute("icon-type");
         this.render();
 
         this.shadowRoot.addEventListener("click", () => {
@@ -82,8 +82,8 @@ export class ButtonWithIcon extends HTMLElement{
 customElements.define("button-with-icon", ButtonWithIcon);
 
 //Exempel på användning:
-//<button-with-icon iconType="Close" data-action="close" data-event="popup::close::event"></button-with-text>
+//<button-with-icon iconType="Close" data-action="close" data-event="popup::close::event"></button-with-icon>
 
 //OPEN
-//<button-with-text iconType="open", data-action="add-user", data-event"button::user::add" data-user-id=" [insert user id] "></button-with-text>
+//<button-with-icon icon-type="open", data-action="add-user", data-event"button::user::add" data-user-id=" [insert user id] "></button-with-icon>
 

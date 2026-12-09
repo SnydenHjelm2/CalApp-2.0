@@ -1,7 +1,6 @@
 //Maybe just for dev purposes
 
 import { PubSub } from "../../core/store/pubsub.js";
-import { store } from "../../core/store/store.js";
 import { EVENTS } from "../../core/store/events.js";
 import { apiRequest } from "../../services/api.js";
 

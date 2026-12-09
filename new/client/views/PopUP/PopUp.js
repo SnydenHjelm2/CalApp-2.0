@@ -6,7 +6,7 @@ import { PubSub } from "../../../core/store/pubsub.js";
 import { store } from "../../../core/store/store.js";
 import { EVENTS } from "../../../core/store/events.js";
 
-const POPUP_COMPONENT_TAGS = {               /* eventName "view::cals"  componentTag: "cals-view"    */
+const POPUP_COMPONENT_TAGS = {
     [EVENTS.POPUP.OPEN.EVENT]: "event-card",
     [EVENTS.POPUP.OPEN.EDIT_EVENT]: "event-edit",
     [EVENTS.POPUP.OPEN.CANCEL_EVENT]: "",
@@ -14,46 +14,45 @@ const POPUP_COMPONENT_TAGS = {               /* eventName "view::cals"  componen
     [EVENTS.POPUP.OPEN.NEW_EVENT]: "",
     [EVENTS.POPUP.OPEN.CAL]: "."
 }
-export class PopUp extends HTMLElement {
-
-    constructor() {
-        super();
-        this.attachShadow({ mode: "open" });
-
-        //Optional if needed
-        this.data = store.getState();
-
-        this.cssPathMain = "../../assets/vars.css";
-        this.cssPathComponent = "../../views/PopUP/PopUp.css";
-
-
-    }
+export const PopUp = {
 
     openPopUp(eventName,data) {
-
-        console.log("pop!",POPUP_COMPONENT_TAGS[eventName], eventName, data);
+        console.log("pop open!",POPUP_COMPONENT_TAGS[eventName], eventName, data);
+        let app = document.querySelector("app-root").shadowRoot
         
+        let popup = app.getElementById("pop-up")
 
-        let popup = this.shadowRoot.getElementById("pop-up")
-        console.log(popup);
-        this.style.display = "block"
-        let content = document.createElement(`${POPUP_COMPONENT_TAGS[eventName]}`)
+        if (!popup) {
+            popup = document.createElement("div");
+            popup.setAttribute("id", "pop-up");
+            app.appendChild(popup);
+        }
+
+
+        let popCard = document.createElement(`${POPUP_COMPONENT_TAGS[eventName]}`)
         if(data){
             Object.entries(data).forEach(([key, value]) => {
-                content.setAttribute(key, value);
+                popCard.setAttribute(key, value);
             });
         }
-        popup.replaceChildren(content)
+        popup.replaceChildren(popCard)
         
-    }
+    },
 
     closePopUp(eventName){
         console.log("pop close!", eventName);
+        let app = document.querySelector("app-root").shadowRoot
+        
+        let popup = app.getElementById("pop-up")
 
-    }
+        if (popup) {
+            popup.remove();
+        }
+
+    },
 
 
-    sub() {
+    subscriptions() {
         //EVENTS
         //  POPUP: {
             //     OPEN: {
@@ -80,7 +79,7 @@ export class PopUp extends HTMLElement {
             
         })
 
-    }
+    },
     pub(event){
         console.log(event.target.dataset.event);
 
@@ -103,32 +102,12 @@ export class PopUp extends HTMLElement {
             
         }
         
-    }
+    },
 
-    connectedCallback() {
-        
-        // this.shadowRoot.addEventlistener("click", (e) => {
-        //     let type = this.getAttribute("type");
-        //     if (type === "create") this.create();
-        // });
-        this.shadowRoot.innerHTML = `
-        <link rel="stylesheet" href="${this.cssPathMain}">
-        <link rel="stylesheet" href="${this.cssPathComponent}">
-
-        
-        <div id="pop-up">
-        </div>
-
-        `;
-
-        this.sub();
-
-    }
-
-    disconnectedCallback() {}
 
 }
-window.customElements.define("pop-up", PopUp)
+PopUp.subscriptions()
+// window.customElements.define("pop-up", PopUp)
 //window.customElements.define("home-view", PopUp)
 // const PopUp = new PopUp()
 

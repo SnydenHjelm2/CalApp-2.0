@@ -1,5 +1,5 @@
 :host{
-    display: none;
+    display: block;
 
     height: 100vh;
     background-color: var(--shadow-color);

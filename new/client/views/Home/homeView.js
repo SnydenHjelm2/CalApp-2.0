@@ -18,8 +18,8 @@ export class homeView extends HTMLElement {
 
         // CSS
         this.shadowRoot.innerHTML = `
-            <link rel="stylesheet" href="../vars.css">
-            <link rel="stylesheet" href="/style.css">
+            <link rel="stylesheet" href="/assets/vars.css">
+            <link rel="stylesheet" href="/views/Home/style.css">
         `;
     }
 

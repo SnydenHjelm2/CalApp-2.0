@@ -1,11 +1,12 @@
 import { PubSub } from "../core/store/pubsub.js";
 import { EVENTS } from "../core/store/events.js";
+import { store } from "../core/store/store.js";
 
 //Args: 
 //action - name of the action the request is for (ex register, login etc). Used to identify response.
 //endpoint - endpoint of API to be reached (without /)
 //method: request HTTP method (set to GET by default)
-//body: request-body if request requires one. Set to null by default
+//body: request-body if request requires one (POST, PATCH, DELETE). Set to null by default
 export const apiRequest = async (action, endpoint, method = "GET", body = null) => {
     let options = {
         headers: {"Content-Type": "application/json"},
@@ -34,6 +35,10 @@ export const apiRequest = async (action, endpoint, method = "GET", body = null) 
 
         if (resp.ok) {
             PubSub.publish(EVENTS.API.RESPONSE.RECEIVED.SUCCESS, obj);
+            //Only updates state if response was good. store.setState() handles the rest
+            let state = {};
+            state[endpoint.split("?")[0]] = obj.body;
+            store.setState(state, obj);
         } else {
             PubSub.publish(EVENTS.API.RESPONSE.RECEIVED.FAILED, obj);
         }

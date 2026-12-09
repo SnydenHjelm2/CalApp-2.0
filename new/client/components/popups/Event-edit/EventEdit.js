@@ -1,32 +1,29 @@
 
-
-//Import PubSub and components needed
-//Pathmays may NOT be accurate to all directories. Check pathways when creating components / views
 import { textButton } from "../../../components/text-button/textButton.js";
-import { personWidget } from "../../../components/person-widget/personWidget.js";
+
 import { PubSub } from "../../../core/store/pubsub.js";
 import { store } from "../../../core/store/store.js";
 import { EVENTS } from "../../../core/store/events.js";
 
 
-export class EventCard extends HTMLElement {
+export class EventEdit extends HTMLElement {
 
     constructor() {
         super();
         this.attachShadow({ mode: "open" });
-        this.sub();
+        
 
         //Optional if needed
         this.data = store.getState();
 
-        this.cssPathMain = "assets/vars.css";
-        this.cssPathComponent = "views/app/Event-Card/EventCard.css";
+        this.cssPathMain = "../../../assets/vars.css";
+        this.cssPathComponent = "../../../components/popups/Event-edit/EventEdit.css";
 
 
     }
 
     async render() {
-        const html = await((await fetch("views/app/Event-Card/draft.html")).text());
+        const html = await((await fetch("../../../components/popups/Event-edit/draft.html")).text());
         
         this.shadowRoot.innerHTML = `
             <link rel="stylesheet" href="${this.cssPathMain}">
@@ -34,7 +31,13 @@ export class EventCard extends HTMLElement {
 
             ${html}
             `;
-        
+            //const app = document.querySelector("app-root");
+            //console.log(app);
+            // const content = app.shadowRoot.getElementById("content");
+            // 
+            // content.appendChild(document.createElement("event-edit"));
+
+         
             this.shadowRoot.addEventListener("click", (e) =>{
                 console.log(e.target);
                 this.pub(e)
@@ -43,33 +46,27 @@ export class EventCard extends HTMLElement {
 }
 
     sub() {
-        // PubSub.subscribe(EVENTS.POPUP.OPEN.EVENT, () =>{
+
+        // PubSub.subscribe(EVENTS.POPUP.OPEN.EDIT_EVENT, () =>{
+        //     console.log("ecs");
         //     this.render();
-        // })
-        console.log("ecs");
-        
-        PubSub.subscribe(EVENTS.VIEW.HOME, () =>{
-            this.render();
-        }, true)
+        // },true)
     }
     pub(event){
         console.log(event.target.dataset.event);
 
         switch(event.target.dataset.event){
-            case "edit-event":
-            PubSub.publish(EVENTS.POPUP.OPEN.EDIT_EVENT, null, true)
-            break
+            case "submit":
+            
+            let formData = new FormData(this.shadowRoot.getElementById("event-edit-form"))
+            console.log(formData.entries);
 
-            case "cancel-event":
-            PubSub.publish(EVENTS.POPUP.OPEN.CANCEL_EVENT, null)
-            break
-
-            case "invite-people":
-            PubSub.publish(EVENTS.POPUP.OPEN.INVITE_PEOPLE, null)
+            store.setState()
+            PubSub.publish(EVENTS.POPUP.CLOSE.EDIT_EVENT, null)
             break
 
             case "close":
-            PubSub.publish(EVENTS.POPUP.CLOSE.EVENT, null)
+            PubSub.publish(EVENTS.POPUP.CLOSE.EDIT_EVENT, null)
             break
             
         }
@@ -81,12 +78,14 @@ export class EventCard extends HTMLElement {
         //     let type = this.getAttribute("type");
         //     if (type === "create") this.create();
         // });
+        this.render()
+
+        this.sub();
+
     }
 
     disconnectedCallback() {}
 
 }
-window.customElements.define("event-card", EventCard)
-//window.customElements.define("home-view", EventCard)
-// const eventCard = new EventCard()
-
+window.customElements.define("event-edit", EventEdit)
+// const eventEdit = new EventEdit()

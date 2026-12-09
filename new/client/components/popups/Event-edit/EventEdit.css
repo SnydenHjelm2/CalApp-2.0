@@ -5,6 +5,7 @@
     height: 100vh;
     color: var(--active-color);
     font-family: var(--font-family);
+    background-color: var(--background-color);
 
 }
 h1, h2{

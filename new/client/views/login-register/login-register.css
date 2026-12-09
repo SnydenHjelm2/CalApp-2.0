@@ -1,12 +1,12 @@
 :host {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
     font-family: var(--font-family);
     background-color: var(--background-color);
     padding: 20px;
     gap: 10px;
+    height: 100vh;
 }
 
 .lr-switch {

@@ -55,8 +55,7 @@ export class LoginRegister extends HTMLElement {
         PubSub.subscribe(EVENTS.AUTH.LOGIN.PENDING, () => {
             this.shadowRoot.querySelector(".lr-status").textContent = "Please wait...";
         });
-        PubSub.subscribe(EVENTS.AUTH.LOGIN.SUCCESS, (data) => {
-            console.log(data);
+        PubSub.subscribe(EVENTS.AUTH.LOGIN.SUCCESS, () => {
             console.log(store.getState());
             this.visibility("none");
         });
@@ -142,54 +141,58 @@ export class LoginRegister extends HTMLElement {
     }
 
     async prepareUser(user) {
-        let state = {
-            user: {...user},
-        }
-        delete state.user.pwd;
-        //users_calendars
-        let users_calendars = await apiRequest("prepare::users_calendars", `users_calendars?userId=${user.id}`);
-        state.users_calendars = users_calendars.body;
-
+        let pwd = user.pwd;
         //calendars
-        let calendars = [];
-        for (let connection of users_calendars.body) {
-            let result = await apiRequest("prepare::calendars", `calendars?id=${connection.calId}`);
-            calendars.push(result.body);
-        }
-        state.calendars = calendars;
+        await apiRequest("prepare::state::calendars", `calendars?userId=${user.id}`);
 
-        //users_events
-        let users_events = await apiRequest("prepare::users_events", `users_events?userId=${user.id}`);
-        state.users_events = users_events.body;
+        //users_calendars
+        for (let cal of store.getState().calendars) {
+            await apiRequest("prepare::state::users_calendars", `users_calendars?calId=${cal.id}`);
+        }
+
+        //users (from calendars)
+        let users_calendars_user_ids = store.getState().users_calendars.map(x => x.userId);
+        let unique_users_calendars_user_ids = [];
+        for (let id of users_calendars_user_ids) {
+            if (!unique_users_calendars_user_ids.includes(id)) unique_users_calendars_user_ids.push(id);
+        }
+        for (let id of unique_users_calendars_user_ids) {
+            if (id === user.id) continue;
+            await apiRequest("prepare::state::users::from::calendars", `users?id=${id}`);
+        }
 
         //events
-        let events = [];
-        for (let connection of users_events.body) {
-            let result = await apiRequest("prepare::events", `events?eventId=${connection.eventId}`);
-            events.push(result.body);
+        for (let cal of store.getState().calendars) {
+            await apiRequest("prepare::state::events", `events?calId=${cal.id}`);
         }
-        state.events = events;
+
+        //users_events
+        for (let event of store.getState().events) {
+            await apiRequest("prepare::state::users_events", `users_events?eventId=${event.id}`);
+        }
 
         //users_users
-        let users_users = await apiRequest("prepare::users_users", `users_users?userId=${user.id}`);
-        console.log(users_users);
-        state.users_users = users_users.body;
+        await apiRequest("prepare::state::users_users", `users_users?userId=${user.id}`);
+
+        let users_users_ids = [];
+        users_users_ids = [...users_users_ids, ...store.getState().users_users.map(x => x.user1Id)];
+        users_users_ids = [...users_users_ids, ...store.getState().users_users.map(x => x.user2Id)];
+        let unique_users_users_ids = [];
+        for (let id of users_users_ids) {
+            if (!unique_users_users_ids.includes(id)) unique_users_users_ids.push(id);
+        }
+        for (let id of unique_users_users_ids) {
+            if (id === user.id) continue;
+            if (store.getState().users.find(x => x.id === id)) continue;
+            await apiRequest("prepare::state::users::from::users_users", `users?id=${id}`);
+        }
 
         //cal_msgs
-        let cal_msgs = [];
-        for (let cal of calendars) {
-            let result = await apiRequest("prepare::cal_msgs", `cal_msgs?calId=${cal.id}`);
-            cal_msgs = [...cal_msgs, ...result.body];
+        for (let cal of store.getState().calendars) {
+            await apiRequest("prepare::state::cal_msgs", `cal_msgs?calId=${cal.id}`);
         }
-        state.cal_msgs = cal_msgs;
 
-        //priv_msgs
-        let priv_msgs = await apiRequest("prepare::priv_msgs", `priv_msgs?userId=${user.id}`);
-        state.priv_msgs = priv_msgs.body;
-
-        store.setState(state);
-
-        localStorage.setItem("user", JSON.stringify({email: user.email, pwd: user.pwd}));
+        localStorage.setItem("user", JSON.stringify({email: user.email, pwd: pwd}));
     }
 }
 

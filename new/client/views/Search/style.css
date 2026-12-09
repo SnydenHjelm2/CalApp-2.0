@@ -1,6 +1,13 @@
 :host {
-    display: block;      /* eller flex; fyller förälderns bredd automatiskt */
+    display: block;/* eller flex; fyller förälderns bredd automatiskt */
     padding: 8px 0;
+    
+}
+
+#searchList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;  
 }
 
 .search-bar {
@@ -14,20 +21,3 @@
     font: var(--font-size-system) var(--font-family);
 }
 
-.search-events {
-    font: var(--font-size-system) var(--font-family);
-    display: flex;
-    .oib {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-
-    }
-    .date {
-        display: flex;
-        flex-direction: column;
-        padding: 24px;
-    }
-
-
-}

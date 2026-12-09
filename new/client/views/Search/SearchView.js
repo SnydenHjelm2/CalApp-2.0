@@ -39,39 +39,15 @@ export class SearchView extends HTMLElement {
         this.shadowRoot.innerHTML += `
             <filter-bar filterGroup="SEARCH"></filter-bar>
             <search-bar context="SEARCH" data-resource="${this.db}"></search-bar>
-            <button-with-text text="Add", data-action="add-user", data-event="button::user::add" data-user-id=" [insert user id] "></button-with-text>
-            <button-with-text text="Create", data-action="create", data-event="${EVENTS.API.REQUEST.SENT}" url="calendar", payload="sumthin"></button-with-text>
-            <button-with-icon icon-type="add" data-action="add" data-event="${EVENTS.BUTTON.USER.ADD}"></button-with-icon>
-            <button-with-icon icon-type="close" data-action="close" data-event="${EVENTS.POPUP.CLOSE.CAL}"></button-with-icon>
-            <button-with-icon icon-type="chat" data-action="open-chat" data-event="${EVENTS.VIEW.CHAT}"></button-with-icon>
             <search-list></search-list>
         `;
         
     }
 
     sub() {
-        let subscription1 = PubSub.subscribe(EVENTS.FILTER.SEARCH.CAL, () => this.getResource("search cals", "calendars"));
-        let subscription2 = PubSub.subscribe(EVENTS.FILTER.SEARCH.EVENT, () => this.getResource("search events", "events"));
-        let subscription3 = PubSub.subscribe(EVENTS.FILTER.SEARCH.USER, () => this.getResource("search users", "users"));
 
-        this.unsubscribe.push(subscription1, subscription2, subscription3);
     }
 
-    async getResource(action, resource){
-        console.log(action);
-        await apiRequest(action, resource, "GET");
-        PubSub.subscribe(EVENTS.API.RESPONSE.RECEIVED.SUCCESS, (data) => {
-            if (data.action == action) {
-                this.db = data.reso;
-                
-            }
-        })
-        PubSub.subscribe(EVENTS.API.RESPONSE.RECEIVED.FAILED, (data) => {
-            if (data.action == action) {
-                this.db = store.getState().filter(x=> x[resource]);
-            }
-        })
-    }
 
 
 

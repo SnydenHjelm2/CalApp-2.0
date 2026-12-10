@@ -10,6 +10,9 @@ export class noResultsFound extends HTMLElement {
     }
 
     connectedCallback() {
+        //TODO ändra get attribute till dataSet
+        //TODO lägga alla if-satser i ett objekt
+        //TODO felsöka homeView, eventList och noResultsFound
 
         const view = this.getAttribute("view");
         const activeFilter = this.getAttribute("active-filter");

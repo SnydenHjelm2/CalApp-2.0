@@ -1,0 +1,11 @@
+:host {
+    display: block;
+}
+
+input {
+    background-color: var(--accent-background-color);
+}
+
+:host(.small) {
+
+}

@@ -8,7 +8,6 @@
 </head>
 <body>
     <login-register></login-register>
-    <text-field></text-field>
     <script type="module" src="/index.js"></script>
 </body>
 </html>

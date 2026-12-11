@@ -4,8 +4,19 @@
 
 input {
     background-color: var(--accent-background-color);
+    border-radius: 8px;
+    border: none;
 }
 
-:host(.small) {
+.small {
+    padding: 5px;
+}
 
+.medium {
+    padding: 10px;
+}
+
+.large {
+    padding: 15px;
+    font-size: 15px;
 }

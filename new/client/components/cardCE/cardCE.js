@@ -51,7 +51,7 @@ export class Card extends HTMLElement {
     }
 
     disconnectedCallback() {
-        // this.unsubs?.forEach(func => func()); // kraschar då store inte returnera någon func just nu
+        this.unsubs?.forEach(func => func()); // kraschar då store inte returnera någon func just nu
     }
 
     onStoreUpdate(list){

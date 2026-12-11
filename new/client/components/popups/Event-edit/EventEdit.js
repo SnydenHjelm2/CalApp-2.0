@@ -4,7 +4,7 @@ import { textButton } from "../../../components/text-button/textButton.js";
 import { PubSub } from "../../../core/store/pubsub.js";
 import { store } from "../../../core/store/store.js";
 import { EVENTS } from "../../../core/store/events.js";
-
+import { apiRequest } from "../../../services/api.js";
 
 export class EventEdit extends HTMLElement {
 
@@ -12,14 +12,10 @@ export class EventEdit extends HTMLElement {
         super();
         this.attachShadow({ mode: "open" });
         
-
-        //Optional if needed
         this.data = store.getState();
 
         this.cssPathMain = "../../../assets/vars.css";
         this.cssPathComponent = "../../../components/popups/Event-edit/EventEdit.css";
-
-
     }
 
     async render() {
@@ -31,11 +27,6 @@ export class EventEdit extends HTMLElement {
 
             ${html}
             `;
-            //const app = document.querySelector("app-root");
-            //console.log(app);
-            // const content = app.shadowRoot.getElementById("content");
-            // 
-            // content.appendChild(document.createElement("event-edit"));
 
          
             this.shadowRoot.addEventListener("click", (e) =>{
@@ -59,9 +50,14 @@ export class EventEdit extends HTMLElement {
             case "submit":
             
             let formData = new FormData(this.shadowRoot.getElementById("event-edit-form"))
-            console.log(formData.entries);
+            console.log(typeof formData);
 
-            store.setState()
+            //action - skapa egen ''for'' f;r att veta vad g'ller mig
+            //endpoint - /
+            //method: PATCH
+            //body: formData?
+
+            //subscriibe to EVENTS.API.REQUEST.SENT osv to show status of response
             PubSub.publish(EVENTS.POPUP.CLOSE.EDIT_EVENT, null)
             break
 

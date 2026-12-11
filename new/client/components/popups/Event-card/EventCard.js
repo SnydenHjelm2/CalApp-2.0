@@ -1,7 +1,4 @@
 
-
-//Import PubSub and components needed
-//Pathmays may NOT be accurate to all directories. Check pathways when creating components / views
 import { textButton } from "../../../components/text-button/textButton.js";
 import { personWidget } from "../../../components/person-widget/personWidget.js";
 import { PubSub } from "../../../core/store/pubsub.js";
@@ -14,14 +11,11 @@ export class EventCard extends HTMLElement {
     constructor() {
         super();
         this.attachShadow({ mode: "open" });
-        //this.sub();
 
-        //Optional if needed
         this.data = store.getState();
+
         this.cssPathMain = "../../../assets/vars.css";
         this.cssPathComponent = "../../../components/popups/Event-card/EventCard.css";
-
-
     }
 
     async render() {

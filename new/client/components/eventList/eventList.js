@@ -22,6 +22,8 @@ export class EventList extends HTMLElement {
         this.unsubs = [];
     }
 
+    //TODO fixa så att visa mer är centrerad och att invited bara visar dem man är invited till
+
     connectedCallback() {
         // Börja lyssna på filterhändelser
         this.sub();
@@ -69,6 +71,8 @@ export class EventList extends HTMLElement {
     getFilteredEvents() {
         const state = store.getState();
         const events = state.events || [];
+        const userEvents = state.user_events //TODO invited ska vara dom man inte har svarat på !!
+
         let result;
 
         //Om användare inte är admin och kalendern är public, visa invited

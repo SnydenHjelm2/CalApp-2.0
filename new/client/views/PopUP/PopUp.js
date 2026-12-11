@@ -31,6 +31,8 @@ export const PopUp = {
 
         let popCard = document.createElement(`${POPUP_COMPONENT_TAGS[eventName]}`)
         if(data){
+            console.log(data);
+            
             Object.entries(data).forEach(([key, value]) => {
                 popCard.setAttribute(key, value);
             });

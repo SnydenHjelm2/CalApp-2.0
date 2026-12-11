@@ -43,14 +43,13 @@ export class EventEdit extends HTMLElement {
         //     this.render();
         // },true)
     }
-    pub(event){
+    async pub(event){
         console.log(event.target.dataset.event);
 
         switch(event.target.dataset.event){
             case "submit":
-            
-            let formData = new FormData(this.shadowRoot.getElementById("event-edit-form"))
-            console.log(typeof formData);
+            PubSub.subscribe(EVENTS.API.REQUEST.SENT, (data) => {console.log(data);
+            })
 
             //action - skapa egen ''for'' f;r att veta vad g'ller mig
             //endpoint - /
@@ -58,6 +57,15 @@ export class EventEdit extends HTMLElement {
             //body: formData?
 
             //subscriibe to EVENTS.API.REQUEST.SENT osv to show status of response
+
+            
+            let formData = new FormData(this.shadowRoot.getElementById("event-edit-form"))
+            let body = Object.fromEntries(formData)
+
+            let sendEventUpdate = await apiRequest("EventUpdate", "events", "PATCH", body)
+
+
+
             PubSub.publish(EVENTS.POPUP.CLOSE.EDIT_EVENT, null)
             break
 

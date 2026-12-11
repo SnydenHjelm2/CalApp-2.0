@@ -219,7 +219,7 @@ export class Card extends HTMLElement {
         cardBackg.append(cardMiddleDiv, cardRightDiv);
 
         this.refs = { h3Cal, textCal };
-        // this.shown = { title: this.getAttribute("title"), members: this.countMembers(store.getKey("users_calendars")) }; // getKey finns inte i store
+        this.shown = { title: this.getAttribute("title"), members: this.countMembers(store.getState().users_calendars)};
         this.applyValues();
         return cardBackg;
     }

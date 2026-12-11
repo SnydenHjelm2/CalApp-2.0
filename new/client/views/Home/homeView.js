@@ -22,14 +22,8 @@ export class homeView extends HTMLElement {
     }
 
     render() {
-        //Letar efter main, om inte finns, skapar en ny
-        let main = this.shadowRoot.querySelector("main");
-        if (!main) {
-            main = document.createElement("main");
-            this.shadowRoot.appendChild(main);
-        }
-
-        main.innerHTML = `
+        let content = this.shadowRoot.querySelector("content");
+        content.innerHTML = `
             <filter-bar filterGroup="HOME"></filter-bar>
             <search-bar context="HOME"></search-bar>
             <event-list></event-list>

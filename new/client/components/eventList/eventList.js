@@ -15,6 +15,8 @@ export class EventList extends HTMLElement {
         this.searchResults = null;
         //Sätter showAll till false eftersom att endast 5 events ska visas i listan till en början
         this.showAll = false;
+
+        this.unsubs = [];
     }
 
     connectedCallback() {
@@ -33,23 +35,27 @@ export class EventList extends HTMLElement {
         ];
 
         filterEvents.forEach((filterEvent) => {
-            PubSub.subscribe(filterEvent, () => {
+            const unsubFilter = PubSub.subscribe(filterEvent, () => {
                 this.activeFilter = filterEvent;
                 this.render();
             });
+            this.unsubs.push(unsubFilter);
         });
 
         // Rendera om när storen ändras
-        store.subscribe("events", () => this.render());
+        const unsubEvents = subscribe("events", () => this.render());
+        this.unsubs.push(unsubEvents);
 
         // Cals påverkar INVITED filtret
-        store.subscribe("calendars", () => this.render());
+        const unsubCals = store.subscribe("calendars", () => this.render());
+        this.unsubs.push(unsubCals);
 
         // Sökresultat från searchbar
-        PubSub.subscribe(EVENTS.SEARCH.RESULT.EVENTS, (results) => {
+        const unsubSearch = PubSub.subscribe(EVENTS.SEARCH.RESULT.EVENTS, (results) => {
             this.searchResults = Array.isArray(results) ? results : null;
             this.render();
         });
+        this.unsubs.push(unsubSearch);
     }
 
     getEventDate(ev) {
@@ -103,9 +109,20 @@ export class EventList extends HTMLElement {
         return result.sort((a, b) => this.getEventDate(a) - this.getEventDate(b));
     }
 
-    isCalPublic(calId) {
+    getCalName(calId) {
         let cals = store.getState().calendars || [];
 
+        for (let cal of cals) {
+            if (cal.id === calId) {
+                return cal.name;
+            }
+        }
+
+        return false;
+    }
+
+    isCalPublic(calId) {
+        let cals = store.getState().calendars || [];
         for (let cal of cals) {
             if (cal.id === calId) {
                 return cal.isPublic === 1;
@@ -120,47 +137,22 @@ export class EventList extends HTMLElement {
         return months[Number(monthNumber) - 1];
     }
 
-    /* Orginal render
-    render() {
-        const filteredEvents = this.getFilteredEvents();
-        this.shadowRoot.innerHTML = "";
-
-        if (filteredEvents.length === 0) {
-            const message = document.createElement("p");
-            message.textContent = "No events found.";
-            this.shadowRoot.appendChild(message);
-            return;
-        }
-
-        for (let event of filteredEvents) {
-            let eventCard = document.createElement("card-ce");
-            eventCard.setAttribute("type", "event");
-            eventCard.setAttribute("id", "e" + event.id);
-            eventCard.setAttribute("day", event.date.split("-")[2]);
-            eventCard.setAttribute("month", this.getMonth(event.date.split("-")[1]));
-            eventCard.setAttribute("title", event.name);
-            eventCard.setAttribute("time", event.time);
-            eventCard.setAttribute("group", event.calId);
-
-            this.shadowRoot.appendChild(eventCard);
-        }
-    } */
-
-    //Affes försök på att hantera visa mer och visa mindre
     render() {
         const filteredEvents = this.getFilteredEvents();
         this.shadowRoot.innerHTML = "";
 
         if (filteredEvents.length === 0) {
             let noResultsFound = document.createElement("no-results-found");
-            noResultsFound.dataset.view = "HOME";
-            noResultsFound.dataset.activeFilter = activeFilter;
+            noResultsFound.setAttribute("view", "HOME");
+            noResultsFound.setAttribute("activeFilter", this.activeFilter);
             this.shadowRoot.appendChild(noResultsFound);
             return;
         }
 
         //Maxantalet events som ska visas i listan by default
         const limit = 5;
+        //Maxantalet på hur många fler events som ska visas när man trycker show more
+        const onShowMore = 5;
         //Samlar alla eventIds i en array för att senare kontrollera att det inte skapas dubletter
         const addedIds = [];
         //Ifall det finns fler events än vad som visas
@@ -171,53 +163,43 @@ export class EventList extends HTMLElement {
             if (addedIds.includes(event.id)) {
                 continue;
             }
-            //Om showAll är false (som det är av default) och det finns fler events än limit, ändras hasMoreEvents till true och loopen avbryts
-            if (!this.showAll && addedIds.length >= limit) {
-                hasMoreEvents = true;
-                break;
-            }
+
+            if (addedIds.length >= this.limit) break; //avbryter när limit är nått
 
             let eventCard = document.createElement("card-ce");
-            eventCard.dataset.type = "event";
-            eventCard.dataset.id = "e" + event.id;
-            eventCard.dataset.day = event.date.split("-")[2];
-            eventCard.dataset.month = this.getMonth(event.date.split("-")[1]);
-            eventCard.dataset.title = event.name;
-            eventCard.dataset.time = event.time;
-            eventCard.dataset.group = event.calId;
+
+            eventCard.setAttribute("type", "event");
+            eventCard.setAttribute("id", event.id);
+            eventCard.setAttribute("date", event.date);
+            eventCard.setAttribute("title", event.name);
+            eventCard.setAttribute("time", event.time);
+            eventCard.setAttribute("calId", event.calId);
+            eventCard.setAttribute("group", this.getCalName(event.calId));
 
             this.shadowRoot.appendChild(eventCard);
             //Lägger till eventId i addedIds
             addedIds.push(event.id);
+
         }
 
-        //Skapar en visa mer knapp om det finns fler events som inte visas
+        //Visa show more om det finns fler events
         if (hasMoreEvents) {
             const showMoreBtn = document.createElement("text-button");
-            if (!this.showAll) {
-                showMoreBtn.textContent = "Show more";
-            }
-            else {
-                showMoreBtn.textContent = "Show less";
-            }
+
+            showMoreBtn.textContent = "Show more";
 
             showMoreBtn.addEventListener("click", () => {
-                if (!this.showAll) {
-                    this.showAll = true;
-                    this.render();
-                }
-                else {
-                    this.showAll = false;
-                    this.render();
-                }
-
+                this.limit = this.limit + this.onShowMore;
+                this.render();
             });
+
             this.shadowRoot.appendChild(showMoreBtn);
         }
     }
 
     disconnectedCallback() {
-
+        this.unsubs.forEach(unsub => unsub());
+        this.unsubs = [];
     }
 }
 

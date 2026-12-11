@@ -1,5 +1,11 @@
 <?php
 
+require_once __DIR__ . "/../repository/DBAccess.php";
+
+function cleanDb() {
+    
+}
+
 function cleanup() {
     date_default_timezone_set("Europe/Stockholm");
     $date = date("Y-m-d");
@@ -11,7 +17,7 @@ function cleanup() {
     $lastCleaned = json_decode(file_get_contents(__DIR__ . "/../repository/db/cleanup.json"), true);
     if ($lastCleaned["date"] === $date) return;
 
-    //clean db
+    cleanDb();
 
     $lastCleaned["day"] = $day;
     $lastCleaned["date"] = $date;

@@ -72,7 +72,8 @@ class EventsService {
             "time" => $time,
             "location" => $location,
             "tags" => $tags,
-            "calId" => $calId
+            "calId" => $calId,
+            "isDeleted" => 0
         ];
 
         $eventsDb = new DBAccess("events");
@@ -89,6 +90,7 @@ class EventsService {
         $desc = $input["description"] ?? null;
         $location = $input["location"] ?? null;
         $tags = $input["tags"] ?? null;
+        $isDeleted = $input["isDeleted"] ?? null;
         $userId = $input["userId"]; //För check om behörighet
 
         $events = new DBAccess("events");
@@ -115,7 +117,8 @@ class EventsService {
             "description" => $desc,
             "time" => $time,
             "location" => $location,
-            "tags" => $tags
+            "tags" => $tags,
+            "isDeleted" => $isDeleted
         ];
         $patchBody = [];
 

@@ -11,7 +11,6 @@ export class ButtonWithIcon extends HTMLElement{
         this.sub();
         this.btn = document.createElement("button");
         this.icon = document.createElement("span");
-        console.log(this.iconType);
         //Use a separate CSS file, link it in the shadowRoots innerHTML
         this.shadowRoot.innerHTML = `
             <link rel="stylesheet" href="assets/style.css">

@@ -17,25 +17,21 @@ export class SearchList extends HTMLElement {
         this.unsubs = [];
 
         this.context = "events";
-        this.main = document.createElement("div");
-        this.main.id = "searchList";
+        this.id = "searchList";
 
         this.render();
     }
 
     render() {
         //Render HTML (via createElement)
-        this.shadowRoot.appendChild(this.main);
     }
 
     sub() {
         //PubSub subscriptions go here, should be called in constructor
         this.unsubs.push(PubSub.subscribe(EVENTS.FILTER.SEARCH.CAL, () => {
             this.context = "calendars";
+            this.shadowRoot.replaceChildren();
             this.unsubs.push(PubSub.subscribe(EVENTS.SEARCH.RESULT.CALENDARS, (data) => {
-                
-                console.log("RenderCards");
-                console.log(data);
                 //Create elements from the data
                 this.renderCards(data);
 
@@ -44,10 +40,11 @@ export class SearchList extends HTMLElement {
         
         this.unsubs.push(PubSub.subscribe(EVENTS.FILTER.SEARCH.EVENT, () => {
             this.context = "events";
+            this.shadowRoot.replaceChildren();
             this.unsubs.push(PubSub.subscribe(EVENTS.SEARCH.RESULT.EVENTS, (data) => {
                 if (data.results == "Not found"){
                     console.log("NOT FOUND")
-                    this.main.textContent = data.results;
+                    this.shadowRoot.textContent = data.results;
                 } else {
                     //Create elements from the data
                     this.renderCards(data);
@@ -56,9 +53,10 @@ export class SearchList extends HTMLElement {
         }))
         this.unsubs.push(PubSub.subscribe(EVENTS.FILTER.SEARCH.USER, () => {
             this.context = "users";
+            this.replaceChildren();
             this.unsubs.push(PubSub.subscribe(EVENTS.SEARCH.RESULT.USERS, (data) => {
                 if (data.results == "Not found"){
-                    this.main.textContent = data.results;
+                    this.shadowRoot.textContent = data.results;
                 } else {
                     //Create elements from the data
                     this.renderCards(data);
@@ -69,30 +67,33 @@ export class SearchList extends HTMLElement {
     }
 
     renderCards(data) {
-        console.log("renderCards");
-        for (let d of data) {
-            console.log("in loop");
-            let card = document.createElement("card-ce");
-            
+        if (this.context == "calendars") {
 
-            if (this.context == "calendars") {
+            for (let d of data) {
+                let card = document.createElement("card-ce");
                 card.setAttribute("type", "cal");
                 card.setAttribute("calId", d.id);
-                card.setAttribute("title", d.name)
+                card.setAttribute("title", d.name);
+                this.shadowRoot.appendChild(card);
             }
+        }
 
-            if (this.context == "events") {
+        if (this.context == "events") {
+            for (let d of data) {
+                let card = document.createElement("card-ce");
                 card.setAttribute("type", "event");
                 card.setAttribute("eventId", d.id);
                 card.setAttribute("title", d.name)
                 card.setAttribute("date", d.date);
                 card.setAttribute("time", d.time);
-
+                this.shadowRoot.appendChild(card);
             }
-
-
-            this.main.appendChild(card);
         }
+
+        if (this.context =="user") {
+            //Skapa användarkort.
+        }
+
     }
 
     connectedCallback() {

@@ -5,7 +5,7 @@ export class noResultsFound extends HTMLElement {
         this.attachShadow({ mode: "open" });
 
         this.cssPathMain = "assets/vars.css";
-        this.cssPathComponent = "/noResultsFound.css";
+        this.cssPathComponent = "/components/noResultsFound/noResultsFound.css";
 
     }
 

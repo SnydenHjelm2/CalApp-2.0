@@ -1,0 +1,7 @@
+:host {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+}

@@ -27,12 +27,15 @@ import { EventCard } from "./components/popups/Event-card/EventCard.js"
 //VIEW components
 import { homeView } from "./views/Home/homeView.js";
 import { SearchView } from "./views/Search/SearchView.js";
+import { MessagesView } from "./views/MessagesView/MessagesView.js";
 
 
 //COMPONENTS 
 import { EventList } from "./components/eventList/eventList.js";
 import { ButtonWithText } from "./components/buttons/button-with-text.js";
 import { ButtonWithIcon } from "./components/buttons/button-with-icon.js";
+import { ConvoList } from "./components/ConvoList/ConvoList.js";
+import { ConvoCard } from "./components/convoCard/ConvoCard.js";
 
 //SEARCH
 import { SearchBar } from "./components/SearchBar/SearchBar.js";

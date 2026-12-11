@@ -147,6 +147,10 @@ class Store {
         };
 
         Store.allListeners[keyName].push(listener);
+
+        return () => {
+            Store.allListeners[keyName] = Store.allListeners[keyName].filter(l => l !== listener);
+        }
     }
 
     notify(keyName, data, consoleLogIt = false) {
@@ -157,7 +161,7 @@ class Store {
         
         if (!Store.allListeners[keyName]) {
 
-            return "No listeners for event"
+            return "No listeners for key"
 
         } else {
 

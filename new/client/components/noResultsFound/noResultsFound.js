@@ -11,7 +11,7 @@ export class noResultsFound extends HTMLElement {
         this.cssPathMain = "assets/vars.css";
         this.cssPathComponent = "/components/noResultsFound/noResultsFound.css";
 
-        this.unsub = []; 
+        this.unsubs = []; 
     }
 
     //TODO fixa bilder

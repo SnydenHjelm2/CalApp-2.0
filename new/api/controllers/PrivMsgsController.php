@@ -43,8 +43,11 @@
                         return Response::send(PrivMsgService::changePrivMsg($input), 200);
                     }
                 } catch (Exception $exc) {
+                    $status;
+                    if ($exc->getMessage() === "Unauthorized") $status = 401;
+                    else $status = 404;
                     // Kontrollera
-                    return Response::send(["error" => $exc->getMessage()], 404);
+                    return Response::send(["error" => $exc->getMessage()], $status);
                 }
 
             }

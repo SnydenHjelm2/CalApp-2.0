@@ -408,6 +408,7 @@ Updates an event. The user must be a member of the specified calendar and have `
 | `description` | No | New description |
 | `location` | No | New location |
 | `tags` | No | New tags |
+| `isDeleted` | No | New deleted status for event |
 
 At least one editable field is required.
 

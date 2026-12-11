@@ -84,12 +84,6 @@ export const EVENTS = {
             REQUEST: "filter::people::request"
         }
     },
-    
-    EVENT_LIST: {
-        HOME: {
-            FILTER: "event-list::home::filter"
-        }
-    },
 
     COMPONENT: {
         LOGIN_REGISTER: {

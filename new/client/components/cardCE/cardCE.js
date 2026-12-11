@@ -51,7 +51,7 @@ export class Card extends HTMLElement {
     }
 
     disconnectedCallback() {
-        // this.unsubs?.forEach(func => func()); // kraschar då store inte returnera någon func just nu
+        this.unsubs?.forEach(func => func()); // kraschar då store inte returnera någon func just nu
     }
 
     onStoreUpdate(list){
@@ -219,7 +219,7 @@ export class Card extends HTMLElement {
         cardBackg.append(cardMiddleDiv, cardRightDiv);
 
         this.refs = { h3Cal, textCal };
-        // this.shown = { title: this.getAttribute("title"), members: this.countMembers(store.getKey("users_calendars")) }; // getKey finns inte i store
+        this.shown = { title: this.getAttribute("title"), members: this.countMembers(store.getState().users_calendars)};
         this.applyValues();
         return cardBackg;
     }

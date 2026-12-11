@@ -84,12 +84,6 @@ export const EVENTS = {
             REQUEST: "filter::people::request"
         }
     },
-    
-    EVENT_LIST: {
-        HOME: {
-            FILTER: "event-list::home::filter"
-        }
-    },
 
     COMPONENT: {
         LOGIN_REGISTER: {
@@ -97,6 +91,9 @@ export const EVENTS = {
                 LOGIN: "component::login-register::navigate::login",
                 REGISTER: "component::login-register::navigate::register",
             }
+        },
+        CONVO_CARD: {
+            CREATED: "component::convo-card::created"
         }
     },
     SEARCH: {

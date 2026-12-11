@@ -6,7 +6,7 @@
     background-color: var(--background-color);
     padding: 20px;
     gap: 10px;
-    /* height: 100vh; */
+    height: 100vh;
 }
 
 .lr-switch {

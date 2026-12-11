@@ -42,15 +42,16 @@
         }
         public static function changePrivMsg($input) {
             $db = new DBAccess("priv_msgs");
+            $usersDb = new DBAccess("users");
             $result = $db->findById($input["privMsgId"]);
             if($result === null) {
                 throw new Exception("The message couldn't be found");
             } else {
                 $id = $input["privMsgId"];
+                $userId = $input["userId"];
+                if ($userId === $result["userId"]) throw new Exception("Unauthorized");
                 $data = [
-                    "content" => $input["content"],
-                    "hasChange" => true
-
+                    "content" => $input["content"]
                 ];
                 $result = $db->patchData($id, $data);
                 return $result;

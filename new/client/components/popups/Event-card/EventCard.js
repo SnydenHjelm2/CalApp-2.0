@@ -12,14 +12,51 @@ export class EventCard extends HTMLElement {
         super();
         this.attachShadow({ mode: "open" });
 
-        this.data = store.getState();
+        this.stateData = store.getState();
 
         this.cssPathMain = "../../../assets/vars.css";
         this.cssPathComponent = "../../../components/popups/Event-card/EventCard.css";
     }
 
+    async checkUser() {
+
+        console.log("st", this.stateData);
+        let eventId = this.getAttribute("eventid")
+        console.log("attr", eventId);
+
+        let htmlForUser
+        let eventForRender
+
+
+
+        for (let event of this.stateData.users_events) {
+
+            if (event.eventId == this.getAttribute("eventId")) {
+                if (event.userId == this.stateData.user.id) {
+                    console.log(event);
+                    eventForRender = event
+                    
+                };
+
+            }
+        }
+        if (eventForRender.isCreator) {
+                        console.log(1);
+                        htmlForUser = await ((await fetch("../../../components/popups/Event-card/event-host.html")).text());
+
+                    } else {
+                        console.log(0);
+                        htmlForUser = await ((await fetch("../../../components/popups/Event-card/event-guest.html")).text());
+
+                    }
+
+
+        return htmlForUser
+
+    }
+
     async render() {
-        const html = await((await fetch("../../../components/popups/Event-card/draft.html")).text());
+        let userHTML = await this.checkUser()
         let calId = this.getAttribute("calId");
 
         this.shadowRoot.innerHTML = `
@@ -27,15 +64,15 @@ export class EventCard extends HTMLElement {
             <link rel="stylesheet" href="${this.cssPathComponent}">
             <h1 data-event="close">${calId}</h1>
 
-            ${html}
+            ${userHTML}
             `;
-        
-            this.shadowRoot.addEventListener("click", (e) =>{
-                console.log(e.target);
-                this.pub(e)
-            })
 
-}
+        this.shadowRoot.addEventListener("click", (e) => {
+            console.log(e.target);
+            this.pub(e)
+        })
+
+    }
 
     sub() {
         // PubSub.subscribe(EVENTS.POPUP.OPEN.EVENT, () =>{
@@ -43,28 +80,28 @@ export class EventCard extends HTMLElement {
         // })
 
     }
-    pub(event){
+    pub(event) {
         console.log(event.target.dataset.event);
 
-        switch(event.target.dataset.event){
+        switch (event.target.dataset.event) {
             case "edit-event":
-            PubSub.publish(EVENTS.POPUP.OPEN.EDIT_EVENT, null, true)
-            break
+                PubSub.publish(EVENTS.POPUP.OPEN.EDIT_EVENT, ({eventId: this.getAttribute("eventid"), calId: this.getAttribute("calId")}), true)
+                break
 
             case "cancel-event":
-            PubSub.publish(EVENTS.POPUP.OPEN.CANCEL_EVENT, null)
-            break
+                PubSub.publish(EVENTS.POPUP.OPEN.CANCEL_EVENT, null)
+                break
 
             case "invite-people":
-            PubSub.publish(EVENTS.POPUP.OPEN.INVITE_PEOPLE, null)
-            break
+                PubSub.publish(EVENTS.POPUP.OPEN.INVITE_PEOPLE, null)
+                break
 
             case "close":
-            PubSub.publish(EVENTS.POPUP.CLOSE.EVENT, null)
-            break
-            
+                PubSub.publish(EVENTS.POPUP.CLOSE.EVENT, null)
+                break
+
         }
-        
+
     }
 
     connectedCallback() {
@@ -76,7 +113,7 @@ export class EventCard extends HTMLElement {
 
     }
 
-    disconnectedCallback() {}
+    disconnectedCallback() { }
 
 }
 window.customElements.define("event-card", EventCard)

@@ -192,6 +192,9 @@ export class LoginRegister extends HTMLElement {
             await apiRequest("prepare::state::cal_msgs", `cal_msgs?calId=${cal.id}`);
         }
 
+        //priv_msgs
+        await apiRequest("pepare::state::priv_msgs", `priv_msgs?userId=${user.id}`);
+
         localStorage.setItem("user", JSON.stringify({email: user.email, pwd: pwd}));
     }
 }

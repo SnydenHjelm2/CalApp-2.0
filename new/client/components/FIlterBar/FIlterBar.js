@@ -46,7 +46,6 @@ export class FilterBar extends HTMLElement {
 
     connectedCallback() {
         const activeView = this.getAttribute("filterGroup"); //  filterGroup="SEARCH" --> för att veta
-        console.log("active view for filter: " + activeView);
 
         this.filters = EVENTS.FILTER[activeView]; // ex: filters = HOME
         /* FILTER: { 
@@ -62,7 +61,7 @@ export class FilterBar extends HTMLElement {
 
         const firstEvent = Object.values(this.filters)[0]; // ex: UPCOMING "filter::home::upcoming"
         if (firstEvent) {
-            PubSub.publish(firstEvent); // Pubbar event när filter-bar laddar in
+            PubSub.publish(firstEvent, null, true); // Pubbar event när filter-bar laddar in
         }
     }
     disconnectedCallback() {
@@ -80,7 +79,8 @@ export class FilterBar extends HTMLElement {
         if (!button) return;
         //för tillfälligt testa hur popup funkar
         //kommentera bort det när behövs fungerande filterbar
-        // PubSub.publish(EVENTS.POPUP.OPEN.EVENT, {calId: "calId", eventId: "eventId"}); // ett för eventVy
+        //PubSub.publish(EVENTS.POPUP.OPEN.EVENT, {calId: "calId", eventId: "690000000008c"}); // ett för eventVy
+        //PubSub.publish(EVENTS.POPUP.OPEN.EVENT, {calId: "calId", eventId: "690000000000a"}); // ett för eventVy
 
         PubSub.publish(button.dataset.event, null, true); // filter::x::x // filter::home::upcoming
 

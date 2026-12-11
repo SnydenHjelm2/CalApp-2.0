@@ -5,5 +5,10 @@
     align-items: center;
     gap: 10px;
     width: 100%;
-    height: fit-content;
+    min-height: 70vh;
+
+    h2,
+    p {
+        margin: 0;
+    }
 }

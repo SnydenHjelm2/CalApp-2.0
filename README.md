@@ -1,3 +1,20 @@
+# Start servers
+The project requires two PHP developmental servers to work correctly in its current state.
+
+Start one in the /api directory. This server must be started on port 8000 as it is reserved for the backend.
+
+Start the other in the /client directory. This server may be started on any port of your choosing.
+
+/api
+```bash
+php -S localhost:8000 index.php
+```
+
+/client
+```bash
+php -S localhost:8001
+```
+
 # API Documentation
 
 > Generated from the PHP source code in the supplied `api.zip` archive.

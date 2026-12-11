@@ -1,4 +1,8 @@
 
+import { EVENTS } from "../../core/store/events.js";
+import { PubSub } from "../../core/store/pubsub.js";
+
+
 export class noResultsFound extends HTMLElement {
     constructor() {
         super();
@@ -7,139 +11,17 @@ export class noResultsFound extends HTMLElement {
         this.cssPathMain = "assets/vars.css";
         this.cssPathComponent = "/components/noResultsFound/noResultsFound.css";
 
+        this.unsubs = []; 
     }
 
+    //TODO fixa bilder
+
     connectedCallback() {
-        //TODO lägga alla if-satser i ett objekt
-        //TODO felsöka homeView, eventList och noResultsFound
 
         const view = this.getAttribute("view");
-        const activeFilter = this.getAttribute("activeFilter");
-        const filters = EVENTS.FILTER[view];
-
-        /*
-        let message = {
-            image: "",
-            title: "No results found",
-            description: "",
-            button: "",
-        };
-
-        if (view === "HOME") {
-            if (activeFilter === "UPCOMING") {
-                message.image = "";
-                message.title = "No upcoming events yet";
-                message.description = "You can browse public events below";
-                message.button = "";
-            }
-
-            else if (activeFilter === "INVITED") {
-                message.image = "";
-                message.title = "No invites to respond to";
-                message.description = "You can view accepted events below";
-                message.button = "";
-            }
-
-            else if (activeFilter === "HOSTING") {
-                message.image = "";
-                message.title = "";
-                message.description = "";
-                message.button = "";
-            }
-        }
-
-        else if (view === "CALS") {
-            if (activeFilter === "ALL") {
-                message.image = "";
-                message.title = "";
-                message.description = "";
-                message.button = "";
-            }
-
-            else if (activeFilter === "PRIVATE") {
-                message.image = "";
-                message.title = "";
-                message.description = "";
-                message.button = "";
-            }
-
-            else if (activeFilter === "PUBLIC") {
-                message.image = "";
-                message.title = "";
-                message.description = "";
-                message.button = "";
-            }
-        }
-
-        else if (view === "SEARCH") {
-            if (activeFilter === "EVENT") {
-                message.image = "";
-                message.title = "";
-                message.description = "";
-                message.button = "";
-            }
-
-            else if (activeFilter === "CAL") {
-                message.image = "";
-                message.title = "";
-                message.description = "";
-                message.button = "";
-            }
-
-            else if (activeFilter === "USER") {
-                message.image = "";
-                message.title = "";
-                message.description = "";
-                message.button = "";
-            }
-        }
-
-        else if (view === "CHAT") {
-            if (activeFilter === "ALL") {
-                message.image = "";
-                message.title = "";
-                message.description = "";
-                message.button = "";
-            }
-
-            else if (activeFilter === "DM") {
-                message.image = "";
-                message.title = "";
-                message.description = "";
-                message.button = "";
-            }
-
-            else if (activeFilter === "CAL") {
-                message.image = "";
-                message.title = "";
-                message.description = "";
-                message.button = "";
-            }
-        }
-
-        else if (view === "PEOPLE") {
-            if (activeFilter === "FRIENDS") {
-                message.image = "";
-                message.title = "";
-                message.description = "";
-                message.button = "";
-            }
-
-            else if (activeFilter === "BLOCKED") {
-                message.image = "";
-                message.title = "";
-                message.description = "";
-                message.button = "";
-            }
-
-            else if (activeFilter === "REQUEST") {
-                message.image = "";
-                message.title = "";
-                message.description = "";
-                message.button = "";
-            }
-        }
-        */
+        const activeFilter = this.getAttribute("activeFilter").split("::")[2].toUpperCase();
+        console.log("view: " + view);
+        console.log("filter:" + activeFilter);
 
         let AVAILABLE_MESSAGES = {
             HOME: {
@@ -272,16 +154,24 @@ export class noResultsFound extends HTMLElement {
 
         }
 
+
         const matchedMessage = AVAILABLE_MESSAGES[view]?.[activeFilter];
 
-        this.shadowRoot.innerHTML = `
-            <link rel="stylesheet" href=${this.cssPathMain}>
-            <link rel="stylesheet" href=${this.cssPathComponent}>
-
-            <img src="${matchedMessage.image}">
-            <h2>${matchedMessage.title}</h2>
-            <p>${matchedMessage.description}</p>
+        if (!matchedMessage) {
+            this.shadowRoot.innerHTML = `
+            <link rel="stylesheet" href="${this.cssPathMain}">
+            <link rel="stylesheet" href="${this.cssPathComponent}">
+            <h2>No results found</h2>
         `;
+            return;
+        }
+
+        this.shadowRoot.innerHTML = `
+        <link rel="stylesheet" href="${this.cssPathMain}">
+        <link rel="stylesheet" href="${this.cssPathComponent}">
+        <h2>${matchedMessage.title}</h2>
+        <p>${matchedMessage.description}</p>
+    `;
 
         if (matchedMessage.button?.text) {
             const btn = document.createElement("text-button");
@@ -289,7 +179,8 @@ export class noResultsFound extends HTMLElement {
 
             if (matchedMessage.button.event) {
                 btn.addEventListener("click", () => {
-                    PubSub.publish(matchedMessage.button.event);
+                    const unsub = PubSub.publish(matchedMessage.button.event);
+                    this.unsubs.push(unsub);
                 });
             }
 
@@ -298,8 +189,8 @@ export class noResultsFound extends HTMLElement {
     }
 
     disconnectedCallback() {
-
-
+        this.unsubs.forEach(unsub => unsub());
+        this.unsubs = [];
     }
 }
 window.customElements.define("no-results-found", noResultsFound);

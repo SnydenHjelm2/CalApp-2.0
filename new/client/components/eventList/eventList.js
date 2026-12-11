@@ -13,8 +13,6 @@ export class EventList extends HTMLElement {
         // Sätter startvärde på filter menyn
         this.activeFilter = EVENTS.FILTER.HOME.UPCOMING;
         this.searchResults = null;
-        //Sätter showAll till false eftersom att endast 5 events ska visas i listan till en början
-        this.showAll = false;
 
         //Maxantalet events som ska visas i listan by default
         this.limit = 5;
@@ -23,6 +21,8 @@ export class EventList extends HTMLElement {
 
         this.unsubs = [];
     }
+
+    //TODO fixa så att visa mer är centrerad och att invited bara visar dem man är invited till
 
     connectedCallback() {
         // Börja lyssna på filterhändelser
@@ -42,6 +42,7 @@ export class EventList extends HTMLElement {
         filterEvents.forEach((filterEvent) => {
             const unsubFilter = PubSub.subscribe(filterEvent, () => {
                 this.activeFilter = filterEvent;
+                this.limit = 5;
                 this.render();
             });
             this.unsubs.push(unsubFilter);
@@ -70,6 +71,8 @@ export class EventList extends HTMLElement {
     getFilteredEvents() {
         const state = store.getState();
         const events = state.events || [];
+        const userEvents = state.user_events //TODO invited ska vara dom man inte har svarat på !!
+
         let result;
 
         //Om användare inte är admin och kalendern är public, visa invited
@@ -160,7 +163,7 @@ export class EventList extends HTMLElement {
         //Samlar alla eventIds i en array för att senare kontrollera att det inte skapas dubletter
         const addedIds = [];
         //Ifall det finns fler events än vad som visas
-        let hasMoreEvents = false;
+        let hasMoreEvents = filteredEvents.length > this.limit;
 
         for (let event of filteredEvents) {
             //Kontrollerar så att inga dubletter skapas

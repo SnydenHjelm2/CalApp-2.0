@@ -4,11 +4,6 @@ import { personWidget } from "../person-widget/personWidget.js";
 import { ButtonWithText } from "../buttons/button-with-text.js";
 import { ButtonWithIcon } from "../buttons/button-with-icon.js" ;
 
-/** ATT GÖRA
- * Kryss- och add-knappen har ingen klickhanterare.
-
-**/
-
  class MiniUserCard extends HTMLElement {
     constructor(){
         super();
@@ -77,15 +72,16 @@ import { ButtonWithIcon } from "../buttons/button-with-icon.js" ;
             select.appendChild(option);
         }
 
+        this.select.value = "view";
         
         // remove X icon
         const removeButton = document.createElement("button-with-icon");
+        removeButton.setAttribute("iconType", "close");
         removeButton.dataset.action = "remove-user";
         removeButton.dataset.event = EVENTS.BUTTON.USER.REMOVE;
         removeButton.dataset.userId = this.getAttribute("user-id");
         removeButton.classList.add("remove-user");
         
-
         nameEmailContainer.append(nameH3, nameEmail);
         backG.append(personWidgetEl, nameEmailContainer, select, removeButton); 
 

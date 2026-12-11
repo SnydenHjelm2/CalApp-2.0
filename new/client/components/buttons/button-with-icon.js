@@ -22,6 +22,8 @@ export class ButtonWithIcon extends HTMLElement{
     render() {
         //Render HTML (via createElement)
         //let btn = document.createElement("button");
+        this.iconType = this.getAttribute("iconType");
+        console.log(this.iconType);
         this.btn.classList.add("btn-with-icon");
 
         this.icon.ariaHidden = true;
@@ -56,7 +58,7 @@ export class ButtonWithIcon extends HTMLElement{
             if(action == "remove-user" || action == "add") {
                 let event = this.dataset.event;
                 let userId = this.dataset.userId;
-                PubSub.publish(event, (userId), true);
+                PubSub.publish(event, {userId}, true);
 
             }
 

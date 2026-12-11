@@ -1,8 +1,4 @@
 //Import PubSub and components needed
-import "../../components/filterBar/filterBar.js";
-import "../../components/searchBar/searchBar.js";
-import "../../components/eventList/eventList.js";
-
 export class homeView extends HTMLElement {
     constructor() {
         super();
@@ -22,8 +18,7 @@ export class homeView extends HTMLElement {
     }
 
     render() {
-        let content = this.shadowRoot.querySelector("content");
-        content.innerHTML = `
+        this.shadowRoot.innerHTML = `
             <filter-bar filterGroup="HOME"></filter-bar>
             <search-bar context="HOME"></search-bar>
             <event-list></event-list>

@@ -1,6 +1,3 @@
-import "../cardCE/cardCE.js";
-import "../text-button/textButton.js";
-import "../noResultsFound/noResultsFound.js";
 import { PubSub } from "../../core/store/pubsub.js";
 import { store } from "../../core/store/store.js";
 import { EVENTS } from "../../core/store/events.js";
@@ -10,11 +7,19 @@ export class EventList extends HTMLElement {
         super();
         this.attachShadow({ mode: "open" });
 
+        this.cssPathMain = "assets/vars.css";
+        this.cssPathComponent = "/components/eventList/eventList.css";
+
         // Sätter startvärde på filter menyn
         this.activeFilter = EVENTS.FILTER.HOME.UPCOMING;
         this.searchResults = null;
         //Sätter showAll till false eftersom att endast 5 events ska visas i listan till en början
         this.showAll = false;
+
+        //Maxantalet events som ska visas i listan by default
+        this.limit = 5;
+        //Maxantalet på hur många fler events som ska visas när man trycker show more
+        this.onShowMore = 5;
 
         this.unsubs = [];
     }
@@ -43,7 +48,7 @@ export class EventList extends HTMLElement {
         });
 
         // Rendera om när storen ändras
-        const unsubEvents = subscribe("events", () => this.render());
+        const unsubEvents = store.subscribe("events", () => this.render());
         this.unsubs.push(unsubEvents);
 
         // Cals påverkar INVITED filtret
@@ -139,7 +144,10 @@ export class EventList extends HTMLElement {
 
     render() {
         const filteredEvents = this.getFilteredEvents();
-        this.shadowRoot.innerHTML = "";
+        this.shadowRoot.innerHTML = `
+            <link rel = "stylesheet" href = ${this.cssPathMain}>
+            <link rel="stylesheet" href=${this.cssPathComponent}></link>
+        `;
 
         if (filteredEvents.length === 0) {
             let noResultsFound = document.createElement("no-results-found");
@@ -149,10 +157,6 @@ export class EventList extends HTMLElement {
             return;
         }
 
-        //Maxantalet events som ska visas i listan by default
-        const limit = 5;
-        //Maxantalet på hur många fler events som ska visas när man trycker show more
-        const onShowMore = 5;
         //Samlar alla eventIds i en array för att senare kontrollera att det inte skapas dubletter
         const addedIds = [];
         //Ifall det finns fler events än vad som visas
@@ -169,7 +173,7 @@ export class EventList extends HTMLElement {
             let eventCard = document.createElement("card-ce");
 
             eventCard.setAttribute("type", "event");
-            eventCard.setAttribute("id", event.id);
+            eventCard.setAttribute("eventId", event.id);
             eventCard.setAttribute("date", event.date);
             eventCard.setAttribute("title", event.name);
             eventCard.setAttribute("time", event.time);

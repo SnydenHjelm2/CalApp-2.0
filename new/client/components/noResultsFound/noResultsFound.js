@@ -1,4 +1,8 @@
 
+import { EVENTS } from "../../core/store/events.js";
+import { PubSub } from "../../core/store/pubsub.js";
+
+
 export class noResultsFound extends HTMLElement {
     constructor() {
         super();
@@ -14,8 +18,10 @@ export class noResultsFound extends HTMLElement {
         //TODO felsöka homeView, eventList och noResultsFound
 
         const view = this.getAttribute("view");
-        const activeFilter = this.getAttribute("activeFilter");
-        const filters = EVENTS.FILTER[view];
+        const activeFilter = this.getAttribute("activeFilter").split("::")[2].toUpperCase();
+        console.log("view: " + view);
+        console.log("filter:" + activeFilter);
+
 
         /*
         let message = {
@@ -272,16 +278,24 @@ export class noResultsFound extends HTMLElement {
 
         }
 
+
         const matchedMessage = AVAILABLE_MESSAGES[view]?.[activeFilter];
 
-        this.shadowRoot.innerHTML = `
-            <link rel="stylesheet" href=${this.cssPathMain}>
-            <link rel="stylesheet" href=${this.cssPathComponent}>
-
-            <img src="${matchedMessage.image}">
-            <h2>${matchedMessage.title}</h2>
-            <p>${matchedMessage.description}</p>
+        if (!matchedMessage) {
+            this.shadowRoot.innerHTML = `
+            <link rel="stylesheet" href="${this.cssPathMain}">
+            <link rel="stylesheet" href="${this.cssPathComponent}">
+            <h2>No results found</h2>
         `;
+            return;
+        }
+
+        this.shadowRoot.innerHTML = `
+        <link rel="stylesheet" href="${this.cssPathMain}">
+        <link rel="stylesheet" href="${this.cssPathComponent}">
+        <h2>${matchedMessage.title}</h2>
+        <p>${matchedMessage.description}</p>
+    `;
 
         if (matchedMessage.button?.text) {
             const btn = document.createElement("text-button");

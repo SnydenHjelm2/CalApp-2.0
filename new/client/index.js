@@ -35,6 +35,7 @@ import { ButtonWithText } from "./components/buttons/button-with-text.js";
 import { ButtonWithIcon } from "./components/buttons/button-with-icon.js";
 import { Card } from "./components/cardCE/cardCE.js";
 import { TextField } from "./components/text-field/TextField.js";
+import { noResultsFound } from "./components/noResultsFound/noResultsFound.js";
 
 //SEARCH
 import { SearchBar } from "./components/SearchBar/SearchBar.js";

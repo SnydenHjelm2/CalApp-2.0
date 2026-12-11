@@ -33,6 +33,7 @@ import { SearchView } from "./views/Search/SearchView.js";
 import { EventList } from "./components/eventList/eventList.js";
 import { ButtonWithText } from "./components/buttons/button-with-text.js";
 import { ButtonWithIcon } from "./components/buttons/button-with-icon.js";
+import { Card } from "./components/cardCE/cardCE.js";
 
 //SEARCH
 import { SearchBar } from "./components/SearchBar/SearchBar.js";

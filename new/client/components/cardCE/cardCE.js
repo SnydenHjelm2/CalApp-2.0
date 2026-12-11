@@ -1,14 +1,12 @@
 /* 
-
-
-    hämta hela state 
-    members är är inte en siffra utan en lista, users_calenders i state som har relation mellan user o cal
-
     * Nytt
     vad händer om event / cal försvinner men inte är synlig? Borde inte det ändras eller visas med css
+        - ändra css för alla this om events.isDeleted = 0 eller 1, 
+        - addera eventlistener om css är true om click => bekräftar att jag har sett att den är borta
+        - ta bort från Users_event där this event.id för this.userid som är inloggad
+
     Listan måste hålla kolla på ändringar av kort för att hålla de sorted
     Listan måste kontrollera om nytt event kommer med i state o sedan skapa det
-
 */
 import { EVENTS } from "../../core/store/events.js";
 import { PubSub } from "../../core/store/pubsub.js";
@@ -34,9 +32,7 @@ export class Card extends HTMLElement {
         this.shown = null;
         this.unsubs = [];
 
-        this.shadowRoot.innerHTML = `
-            <link rel="stylesheet" href="/compontents/cardCE/cardCE.css">
-        `;
+        this.shadowRoot.innerHTML = ` <link rel="stylesheet" href="/components/cardCE/cardCE.css">`;
     }
 
     connectedCallback(){
@@ -55,7 +51,7 @@ export class Card extends HTMLElement {
     }
 
     disconnectedCallback() {
-        this.unsubs?.forEach(func => func()); // kraschar då store inte returnera någon func just nu
+        // this.unsubs?.forEach(func => func()); // kraschar då store inte returnera någon func just nu
     }
 
     onStoreUpdate(list){
@@ -223,7 +219,7 @@ export class Card extends HTMLElement {
         cardBackg.append(cardMiddleDiv, cardRightDiv);
 
         this.refs = { h3Cal, textCal };
-        this.shown = { title: this.getAttribute("title"), members: this.countMembers(store.getKey("users_calendars")) }; // getKey finns inte i store
+        // this.shown = { title: this.getAttribute("title"), members: this.countMembers(store.getKey("users_calendars")) }; // getKey finns inte i store
         this.applyValues();
         return cardBackg;
     }

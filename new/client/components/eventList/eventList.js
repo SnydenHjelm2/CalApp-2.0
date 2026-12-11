@@ -1,4 +1,4 @@
-import "../cardEC/cardCE.js";
+import "../cardCE/cardCE.js";
 import "../text-button/textButton.js";
 import "../noResultsFound/noResultsFound.js";
 import { PubSub } from "../../core/store/pubsub.js";

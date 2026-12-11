@@ -10,12 +10,11 @@ export class noResultsFound extends HTMLElement {
     }
 
     connectedCallback() {
-        //TODO ändra get attribute till dataSet
         //TODO lägga alla if-satser i ett objekt
         //TODO felsöka homeView, eventList och noResultsFound
 
-        const view = this.getAttribute("view");
-        const activeFilter = this.getAttribute("active-filter");
+        const view = this.dataset.view;
+        const activeFilter = this.dataset.activeFilter;
         const filters = EVENTS.FILTER[view];
         let message = {
             image: "",
@@ -137,6 +136,39 @@ export class noResultsFound extends HTMLElement {
                 message.description = "";
                 message.button = "";
             }
+        }
+
+        let object = {
+            HOME: {
+                UPCOMING: {
+                    message.image = "";
+                    message.title = "";
+                    message.description = "";
+                    message.button = "";
+                },
+                INVITED: {},
+                HOSTING: {},
+            },
+            CALS: {
+                ALL: {},
+                PRIVATE: {},
+                PUBLIC: {},
+            },
+            SEARCH: {
+                EVENT: {},
+                CAL: {},
+                USER: {},
+            },
+            CHAT: {
+                ALL: {},
+                DM: {},
+                CAL: {},
+            },
+            PEOPLE: {
+                FRIENDS: {},
+                BLOCKED: {},
+                REQUEST: {},
+            },
         }
 
         this.shadowRoot.innerHTML = `<p>${message}</p>`;

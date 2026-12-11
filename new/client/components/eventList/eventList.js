@@ -153,8 +153,8 @@ export class EventList extends HTMLElement {
 
         if (filteredEvents.length === 0) {
             let noResultsFound = document.createElement("no-results-found");
-            noResultsFound.setAttribute("view", "HOME");
-            noResultsFound.setAttribute("active-filter", activeFilter);
+            noResultsFound.dataset.view = "HOME";
+            noResultsFound.dataset.activeFilter = activeFilter;
             this.shadowRoot.appendChild(noResultsFound);
             return;
         }
@@ -178,13 +178,13 @@ export class EventList extends HTMLElement {
             }
 
             let eventCard = document.createElement("card-ce");
-            eventCard.setAttribute("type", "event");
-            eventCard.setAttribute("id", "e" + event.id);
-            eventCard.setAttribute("day", event.date.split("-")[2]);
-            eventCard.setAttribute("month", this.getMonth(event.date.split("-")[1]));
-            eventCard.setAttribute("title", event.name);
-            eventCard.setAttribute("time", event.time);
-            eventCard.setAttribute("group", event.calId);
+            eventCard.dataset.type = "event";
+            eventCard.dataset.id = "e" + event.id;
+            eventCard.dataset.day = event.date.split("-")[2];
+            eventCard.dataset.month = this.getMonth(event.date.split("-")[1]);
+            eventCard.dataset.title = event.name;
+            eventCard.dataset.time = event.time;
+            eventCard.dataset.group = event.calId;
 
             this.shadowRoot.appendChild(eventCard);
             //Lägger till eventId i addedIds

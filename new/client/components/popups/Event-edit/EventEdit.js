@@ -11,16 +11,16 @@ export class EventEdit extends HTMLElement {
     constructor() {
         super();
         this.attachShadow({ mode: "open" });
-        
-        this.data = store.getState();
+
+        this.stateData = store.getState();
 
         this.cssPathMain = "../../../assets/vars.css";
         this.cssPathComponent = "../../../components/popups/Event-edit/EventEdit.css";
     }
 
     async render() {
-        const html = await((await fetch("../../../components/popups/Event-edit/draft.html")).text());
-        
+        const html = await ((await fetch("../../../components/popups/Event-edit/draft.html")).text());
+
         this.shadowRoot.innerHTML = `
             <link rel="stylesheet" href="${this.cssPathMain}">
             <link rel="stylesheet" href="${this.cssPathComponent}">
@@ -28,13 +28,13 @@ export class EventEdit extends HTMLElement {
             ${html}
             `;
 
-         
-            this.shadowRoot.addEventListener("click", (e) =>{
-                console.log(e.target);
-                this.pub(e)
-            })
 
-}
+        this.shadowRoot.addEventListener("click", (e) => {
+            console.log(e.target);
+            this.pub(e)
+        })
+
+    }
 
     sub() {
 
@@ -43,38 +43,49 @@ export class EventEdit extends HTMLElement {
         //     this.render();
         // },true)
     }
-    async pub(event){
+    async pub(event) {
         console.log(event.target.dataset.event);
 
-        switch(event.target.dataset.event){
+        switch (event.target.dataset.event) {
             case "submit":
-            PubSub.subscribe(EVENTS.API.REQUEST.SENT, (data) => {console.log(data);
-            })
+                PubSub.subscribe(EVENTS.API.REQUEST.SENT, (data) => {
+                    console.log(data);
+                })
 
-            //action - skapa egen ''for'' f;r att veta vad g'ller mig
-            //endpoint - /
-            //method: PATCH
-            //body: formData?
+                //action - skapa egen ''for'' f;r att veta vad g'ller mig
+                //endpoint - /
+                //method: PATCH
+                //body: formData?
 
-            //subscriibe to EVENTS.API.REQUEST.SENT osv to show status of response
-
-            
-            let formData = new FormData(this.shadowRoot.getElementById("event-edit-form"))
-            let body = Object.fromEntries(formData)
-
-            let sendEventUpdate = await apiRequest("EventUpdate", "events", "PATCH", body)
+                //subscriibe to EVENTS.API.REQUEST.SENT osv to show status of response
+                // let eventId = this.getAttribute("eventid")
+                // let calId = this.getAttribute("calId")
+                // let userId = this.stateData.user.id
 
 
+                let formData = new FormData(this.shadowRoot.getElementById("event-edit-form"))
+                formData.append("eventId", this.getAttribute("eventid"));
+                formData.append("calId", this.getAttribute("calId"));
+                formData.append("userId", this.stateData.user.id);
 
-            PubSub.publish(EVENTS.POPUP.CLOSE.EDIT_EVENT, null)
-            break
+                let body = Object.fromEntries(formData)
+
+                console.log(body);
+
+
+                let sendEventUpdate = await apiRequest("EventUpdate", "events", "PATCH", body)
+
+
+
+                // PubSub.publish(EVENTS.POPUP.CLOSE.EDIT_EVENT, null)
+                break
 
             case "close":
-            PubSub.publish(EVENTS.POPUP.CLOSE.EDIT_EVENT, null)
-            break
-            
+                PubSub.publish(EVENTS.POPUP.CLOSE.EDIT_EVENT, null)
+                break
+
         }
-        
+
     }
 
     connectedCallback() {
@@ -88,7 +99,7 @@ export class EventEdit extends HTMLElement {
 
     }
 
-    disconnectedCallback() {}
+    disconnectedCallback() { }
 
 }
 window.customElements.define("event-edit", EventEdit)

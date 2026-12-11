@@ -25,7 +25,7 @@ export class EventCard extends HTMLElement {
         console.log("attr", eventId);
 
         let htmlForUser
-        let eventr
+        let eventForRender
 
 
 
@@ -34,13 +34,13 @@ export class EventCard extends HTMLElement {
             if (event.eventId == this.getAttribute("eventId")) {
                 if (event.userId == this.stateData.user.id) {
                     console.log(event);
-                    eventr = event
+                    eventForRender = event
                     
                 };
 
             }
         }
-        if (eventr.isCreator) {
+        if (eventForRender.isCreator) {
                         console.log(1);
                         htmlForUser = await ((await fetch("../../../components/popups/Event-card/event-host.html")).text());
 
@@ -85,7 +85,7 @@ export class EventCard extends HTMLElement {
 
         switch (event.target.dataset.event) {
             case "edit-event":
-                PubSub.publish(EVENTS.POPUP.OPEN.EDIT_EVENT, null, true)
+                PubSub.publish(EVENTS.POPUP.OPEN.EDIT_EVENT, ({eventId: this.getAttribute("eventid"), calId: this.getAttribute("calId")}), true)
                 break
 
             case "cancel-event":

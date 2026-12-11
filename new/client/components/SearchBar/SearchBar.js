@@ -24,6 +24,7 @@ export class SearchBar extends HTMLElement {
         this.searchResult;
         this.input = document.createElement("input");
         this.unsubs = [];
+        
 
         //Use a separate CSS file, link it in the shadowRoots innerHTML
         this.shadowRoot.innerHTML = `
@@ -65,6 +66,16 @@ export class SearchBar extends HTMLElement {
             clearTimeout(searchTimer);
             this.search(this.input.value);
         })
+
+        this.input.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                clearTimeout(searchTimer);   // avbryt väntande debounce-timer
+                PubSub.publish(button.dataset.event, this.input.value);
+                this.search(this.input.value);
+            }
+        });
+
+
     }
 
     sub() {
@@ -81,6 +92,11 @@ export class SearchBar extends HTMLElement {
                 )
         }
         this.setResources(map.default);
+
+        this.unsubs.push(
+            PubSub.subscribe(EVENTS.API.RESPONSE.RECEIVED.SUCCESS,(ob) => this.handleApiSearch(ob)),
+            
+        )
         
     }
 
@@ -92,29 +108,18 @@ export class SearchBar extends HTMLElement {
                 
     connectedCallback() {
         this.context = this.getAttribute("context");
+        this.searchAction = `Search action in: ${this.context}`;
         this.sub();
         this.render();
     }
 
 
     async search(input){
-        const q = input.trim().toLowerCase();
-        const searchAction = `Search action in: ${this.context}`;
+        this.input.blur();
+        this.q = input.trim().toLowerCase();
+        
         if (this.context == "SEARCH"){
-            const req = await apiRequest(searchAction, `${this.resources[0]}`, "GET");
-            if (req.statusText == "OK") {
-
-                ///KOLLA isPublic
-
-                const results = req.body.filter(x => x.name.toLowerCase().includes(q));
-                if (results) {
-                    PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], results, true);
-                } else {
-                PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], {results: "Not found"}, true);
-                }
-            } else {
-                console.log(req);
-            }
+            await apiRequest(this.searchAction, `${this.resources[0]}`, "GET");
         } else {
             const userId = store.getState().user.id;
             const resource = store.getState()[this.resources[0]];
@@ -138,16 +143,16 @@ export class SearchBar extends HTMLElement {
 
                 switch (this.filter) {
                     case "invited":
-                        let filteredInvited = resource.filter(x => invited.find(y => y.eventId == x.id)).filter(ev => ev.name.toLowerCase().includes(q) || ev.description.toLowerCase().includes(q));
+                        let filteredInvited = resource.filter(x => invited.find(y => y.eventId == x.id)).filter(ev => ev.name.toLowerCase().includes(this.q) || ev.description.toLowerCase().includes(this.q));
                         PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], filteredInvited, true);
                         break;
                     case "hosting": 
-                        let filteredHosting = resource.filter(x=> host.find(y => y.eventId == x.id)).filter(ev.name.toLowerCase().includes(q) || ev.description.toLowerCase().includes(q));
+                        let filteredHosting = resource.filter(x=> host.find(y => y.eventId == x.id)).filter(ev.name.toLowerCase().includes(this.q) || ev.description.toLowerCase().includes(this.q));
                         PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], filteredHosting, true);
                         break;
                     
                     default:
-                        let filteredUpcoming = resource.filter(x => upcoming.find(y => y.eventId == x.id)).filter(ev => ev.name.toLowerCase().includes(q) || ev.description.toLowerCase().includes(q));
+                        let filteredUpcoming = resource.filter(x => upcoming.find(y => y.eventId == x.id)).filter(ev => ev.name.toLowerCase().includes(this.q) || ev.description.toLowerCase().includes(this.q));
                         PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], filteredUpcoming,  true);
                         break;
                     
@@ -162,15 +167,15 @@ export class SearchBar extends HTMLElement {
 
                 switch (this.filter) {
                     case "public": 
-                        let filteredPublic = publicCals.filter(x => x.toLowerCase().includes(q));
+                        let filteredPublic = publicCals.filter(x => x.toLowerCase().includes(this.q));
                         PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], filteredPublic,  true);
                         break;
                     case "private": 
-                        let filteredPrivate = privateCals.filter(x => x.toLowerCase().includes(q));
+                        let filteredPrivate = privateCals.filter(x => x.toLowerCase().includes(this.q));
                         PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], filteredPrivate,  true);
                         break;
                     default: 
-                        let filteredAll = resource.filter(x => x.toLowerCase().includes(q));
+                        let filteredAll = resource.filter(x => x.toLowerCase().includes(this.q));
                         PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], filteredAll, true);
                         break;
 
@@ -178,8 +183,8 @@ export class SearchBar extends HTMLElement {
             } else if (this.context == "CHAT") {
                 const calendars = store.getState().calendars;
                 const users = store.getState().users;
-                let filteredCals = calendars.filter(x => x.name.toLowerCase().includes(q));
-                let filteredUsers = users.filter(x => x.name.toLowerCase().includes(q));
+                let filteredCals = calendars.filter(x => x.name.toLowerCase().includes(this.q));
+                let filteredUsers = users.filter(x => x.name.toLowerCase().includes(this.q));
                 switch (this.filter) {
                     case "all":
                         PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], [...filteredCals, ...filteredUsers]);
@@ -223,24 +228,36 @@ export class SearchBar extends HTMLElement {
 
                 switch (this.filter) {
                     case "friends":
-                        PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0]], friends.filter(x.name.toLowerCase().includes(q) || x.email.toLowerCase().includes(q)));
+                        PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0]], friends.filter(x.name.toLowerCase().includes(this.q) || x.email.toLowerCase().includes(q)));
                         break;
                     case "blocked":
-                        PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0]], blocked.filter(x.name.toLowerCase().includes(q) || x.email.toLowerCase().includes(q)));
+                        PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0]], blocked.filter(x.name.toLowerCase().includes(this.q) || x.email.toLowerCase().includes(q)));
                         break;
                     case "request":
-                        PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0]], request.filter(x.name.toLowerCase().includes(q) || x.email.toLowerCase().includes(q)));
+                        PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0]], request.filter(x.name.toLowerCase().includes(this.q) || x.email.toLowerCase().includes(q)));
                         break;
                     default:
-                        PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0]], users.filter(x.name.toLowerCase().includes(q) || x.email.toLowerCase().includes(q)))
+                        PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0]], users.filter(x.name.toLowerCase().includes(this.q) || x.email.toLowerCase().includes(q)))
                 }
 
             }
             else {
-                PubSub.publish(EVENTS.SEARCH.RESULT.USERS, users.filter(x => x.name.toLowerCase().includes(q) || x.email.includes(q)));
+                PubSub.publish(EVENTS.SEARCH.RESULT.USERS, users.filter(x => x.name.toLowerCase().includes(this.q) || x.email.includes(this.q)));
             }
         }
     }
+
+    handleApiSearch(results){
+        if(results.action == this.searchAction) {
+            const res = results.body.filter(x => x.name.toLowerCase().includes(this.q));
+            if (res){
+                PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], res, true);
+            } else {
+                PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], {results: "Not found"}, true);
+            }
+        }
+    }
+    
 
     disconnectedCallback() {
         this.unsubs.forEach(unsub => unsub());

@@ -22,7 +22,7 @@ export class ButtonWithIcon extends HTMLElement{
     render() {
         //Render HTML (via createElement)
         //let btn = document.createElement("button");
-        this.iconType = this.getAttribute("iconType");
+        this.iconType = this.getAttribute("icon-type");
         console.log(this.iconType);
         this.btn.classList.add("btn-with-icon");
 

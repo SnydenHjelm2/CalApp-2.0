@@ -173,7 +173,7 @@ export class EventList extends HTMLElement {
             let eventCard = document.createElement("card-ce");
 
             eventCard.setAttribute("type", "event");
-            eventCard.setAttribute("id", event.id);
+            eventCard.setAttribute("eventId", event.id);
             eventCard.setAttribute("date", event.date);
             eventCard.setAttribute("title", event.name);
             eventCard.setAttribute("time", event.time);

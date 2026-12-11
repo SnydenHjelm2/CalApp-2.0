@@ -71,7 +71,7 @@ export class ButtonWithText extends HTMLElement{
             if(action == "remove-user") {
                 let event = this.dataset.event;
                 let userId = this.dataset.userId;
-                PubSub.publish(event, (userId), true)
+                PubSub.publish(event, {userId}, true)
                 this.dataset.event = EVENTS.BUTTON.USER.ADD;
                 this.dataset.action = "add-user";
                 this.setAttribute("text", "Add");

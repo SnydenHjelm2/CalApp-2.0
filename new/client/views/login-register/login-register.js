@@ -91,9 +91,9 @@ export class LoginRegister extends HTMLElement {
         } else if (version === "register") {
             this.shadowRoot.innerHTML += `
                 <p>Enter the fields to register</p>
-                <input id="lr-name" type="text" placeholder="Name...">
-                <input id="lr-email" type="text" placeholder="Email...">
-                <input id="lr-password" type="password" placeholder="Password...">
+                <text-field id="lr-name" placeholder="Name..."></text-field>
+                <text-field id="lr-email" placeholder="Email..."></text-field>
+                <text-field id="lr-password" inputType="password" placeholder="Password..."></text-field>
                 <button id="lr-register">Register</button>
                 <p class="lr-status"></p>
                 <p class="lr-switch">Already have an account? Log in here!</p>
@@ -102,9 +102,9 @@ export class LoginRegister extends HTMLElement {
                 PubSub.publish(EVENTS.COMPONENT.LOGIN_REGISTER.NAVIGATE.LOGIN, "login");
             });
             this.shadowRoot.querySelector("#lr-register").addEventListener("click", () => {
-                let name = this.shadowRoot.querySelector("#lr-name").value;
-                let email = this.shadowRoot.querySelector("#lr-email").value;
-                let pwd = this.shadowRoot.querySelector("#lr-password").value;
+                let name = this.shadowRoot.querySelector("#lr-name").shadowRoot.querySelector("input").value;
+                let email = this.shadowRoot.querySelector("#lr-email").shadowRoot.querySelector("input").value;
+                let pwd = this.shadowRoot.querySelector("#lr-password").shadowRoot.querySelector("input").value;
 
                 PubSub.publish(EVENTS.AUTH.REGISTER.START, {
                     name: name,
@@ -115,8 +115,8 @@ export class LoginRegister extends HTMLElement {
         } else if (version === "login") {
             this.shadowRoot.innerHTML += `
                 <p>Please enter your credentials to log in</p>
-                <input id="lr-email" type="text" placeholder="Email...">
-                <input id="lr-password" type="password" placeholder="Password...">
+                <text-field id="lr-email" placeholder="Email..."></text-field>
+                <text-field id="lr-password" inputType="password" placeholder="Password..."></text-field>
                 <button id="lr-login">Log in</button>
                 <p class="lr-status"></p>
                 <p class="lr-switch">Don't have an account? Register today!</p>
@@ -125,8 +125,8 @@ export class LoginRegister extends HTMLElement {
                 PubSub.publish(EVENTS.COMPONENT.LOGIN_REGISTER.NAVIGATE.REGISTER, "register");
             });
             this.shadowRoot.querySelector("#lr-login").addEventListener("click", () => {
-                let email = this.shadowRoot.querySelector("#lr-email").value;
-                let pwd = this.shadowRoot.querySelector("#lr-password").value;
+                let email = this.shadowRoot.querySelector("#lr-email").shadowRoot.querySelector("input").value;
+                let pwd = this.shadowRoot.querySelector("#lr-password").shadowRoot.querySelector("input").value;
 
                 PubSub.publish(EVENTS.AUTH.LOGIN.START, {
                     email: email,

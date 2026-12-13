@@ -11,7 +11,7 @@ export class noResultsFound extends HTMLElement {
         this.cssPathMain = "assets/vars.css";
         this.cssPathComponent = "/components/noResultsFound/noResultsFound.css";
 
-        this.unsub = []; 
+        this.unsub = [];
     }
 
     //TODO fixa bilder
@@ -36,10 +36,10 @@ export class noResultsFound extends HTMLElement {
                 },
                 INVITED: {
                     image: "",
-                    title: "Nobody invited you to anything yet...",
-                    description: "Check out the few things you actually got into",
+                    title: "Seems like you already responded to everything",
+                    description: "Or you simply didn't get any invitations...",
                     button: {
-                        text: "Accepted events",
+                        text: "Lets find out which one is correct",
                         event: EVENTS.FILTER.HOME.UPCOMING,
                     },
                 },

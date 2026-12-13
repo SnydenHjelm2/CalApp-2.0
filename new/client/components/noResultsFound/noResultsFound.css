@@ -6,9 +6,16 @@
     gap: 10px;
     width: 100%;
     min-height: 70vh;
+    text-align: center;
+    font-family: var(--font-family);
 
-    h2,
+    h2 {
+        margin: 0;
+        font-size: var(--font-size-title);
+    }
+
     p {
         margin: 0;
+        font-size: var(--font-size-system);
     }
 }

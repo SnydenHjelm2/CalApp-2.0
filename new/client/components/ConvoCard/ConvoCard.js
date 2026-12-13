@@ -12,20 +12,15 @@ export class ConvoCard extends HTMLElement {
         super();
         this.attachShadow({ mode: "open" });
 
-        this.data = null;
-
         this.sub();
     }
 
     connectedCallback() {
-        if (this.data) {
-            this.render();
-        }
+        this.render();
+
     }
 
     formatDateTime(dateStr, timeStr) {
-
-        const today = new Date().toLocaleDateString("se-SE");
 
         const local = `${dateStr}T${timeStr}:00`;
         const seconds = Math.floor(new Date() - new Date(local)) / 1000;
@@ -48,12 +43,8 @@ export class ConvoCard extends HTMLElement {
     }
 
     render() {
-        if (!this.data || !this.data.latest) return;
-        console.log("skapa");
 
-
-
-        const lastMsg = this.data.latest;
+        const lastMsg = this.conversation.latest;
         const date = lastMsg.date;
         const time = lastMsg.time;
         const sentWhen = this.formatDateTime(date, time);
@@ -65,7 +56,7 @@ export class ConvoCard extends HTMLElement {
 
                 <div class="right">
                     <div class="meta">
-                        <h2>${this.data.name}</h2>
+                        <h2>${this.conversation.name}</h2>
                         <p class="textSent">${sentWhen}</p>
                     </div>
                     <p>${lastMsg.content}</p>
@@ -86,22 +77,15 @@ export class ConvoCard extends HTMLElement {
         */
     }
 
-    sub() {
-        PubSub.subscribe(EVENTS.COMPONENT.CONVO_CARD.CREATED, (convoData) => {
-            console.log(convoData.id);
-            console.log(this.dataset.id);
+    onClick() {
 
-            if (convoData.id === this.dataset.id && !this.data) {
-                this.data = convoData;
-                this.render();
-            }
-        });
-
-
-        // Subscribe på....
     }
 
-
+    sub() {
+        // Subscribe på....
+        // uppdaterad conversation / nytt meddelande?
+        // websocket...
+    }
 }
 
 customElements.define("convo-card", ConvoCard);

@@ -70,24 +70,54 @@ export class EventList extends HTMLElement {
 
     getFilteredEvents() {
         const state = store.getState();
+        //Hämtar alla events
         const events = state.events || [];
-        const userEvents = state.user_events //TODO invited ska vara dom man inte har svarat på !!
+        //Hämtar userId
+        const currentUserId = state.user?.id;
+        //Filtrerar users_events så endast de som matchar currentUser sparas
+        const userEvents = (state.users_events || []).filter((usr) => usr.userId === currentUserId);
+        //Hämtar dagens datum
+        const currentTime = new Date();
 
-        let result;
+        //Sparar alla events baserat på filtreringen
+        let result = [];
 
-        //Om användare inte är admin och kalendern är public, visa invited
+        //Om användare inte är admin och ej har svarat på eventet, visa invited
         if (this.activeFilter === EVENTS.FILTER.HOME.INVITED) {
-            result = events.filter((ev) => !ev.isAdmin && !this.isCalPublic(ev.calId));
+            for (let event of events) {
+                for (let userEvent of userEvents) {
+                    if (event.id === userEvent.eventId) {
+                        if (userEvent.isInterested === 0
+                            && userEvent.isComing === 0
+                            && userEvent.isNotComing === 0
+                            && userEvent.isCreator === 0) {
+                            result.push(event);
+                            break;
+                        }
+                    }
+                }
+            }
+            //Filtrerar så det bara är kommande events
+            result = result.filter((ev) => this.getEventDate(ev) > currentTime);
         }
 
         //Om användare är admin, visa hosting
         else if (this.activeFilter === EVENTS.FILTER.HOME.HOSTING) {
-            result = events.filter((ev) => ev.isAdmin);
+            for (let event of events) {
+                for (let userEvent of userEvents) {
+                    if (event.id === userEvent.eventId) {
+                        if (userEvent.isCreator === 1) {
+                            result.push(event);
+                            break;
+                        }
+                    }
+                }
+            }
+            result = result.filter((ev) => this.getEventDate(ev) > currentTime);
         }
 
         //Om eventets datum och tid är senare än tillfället, visa upcoming
         else if (this.activeFilter === EVENTS.FILTER.HOME.UPCOMING) {
-            const currentTime = new Date();
             result = events.filter((ev) => this.getEventDate(ev) > currentTime);
         } else {
             result = events;
@@ -97,15 +127,19 @@ export class EventList extends HTMLElement {
             const kept = [];
 
             for (const ev of result) {
+                //Loopar igenom alla filtrerade events
                 let foundInSearch = false;
 
                 for (const r of this.searchResults) {
+                    //Loppar igenom alla events från sökresultet
                     if (r.id === ev.id) {
+                        //kollar om sökresultens id matchar med filtrerade id.
                         foundInSearch = true;
                     }
                 }
 
                 if (foundInSearch) {
+                    //Lägger till eventet om det fanns bland sökresultaten
                     kept.push(ev);
                 }
             }
@@ -114,7 +148,7 @@ export class EventList extends HTMLElement {
         }
 
         // Sorterar efter närmsta event
-        return result.sort((a, b) => this.getEventDate(a) - this.getEventDate(b));
+        return [...result].sort((a, b) => this.getEventDate(a) - this.getEventDate(b));
     }
 
     getCalName(calId) {
@@ -127,22 +161,6 @@ export class EventList extends HTMLElement {
         }
 
         return false;
-    }
-
-    isCalPublic(calId) {
-        let cals = store.getState().calendars || [];
-        for (let cal of cals) {
-            if (cal.id === calId) {
-                return cal.isPublic === 1;
-            }
-        }
-
-        return false;
-    }
-
-    getMonth(monthNumber) {
-        let months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-        return months[Number(monthNumber) - 1];
     }
 
     render() {
@@ -193,6 +211,7 @@ export class EventList extends HTMLElement {
         if (hasMoreEvents) {
             const showMoreBtn = document.createElement("text-button");
 
+            showMoreBtn.id = "showMoreBtn";
             showMoreBtn.textContent = "Show more";
 
             showMoreBtn.addEventListener("click", () => {

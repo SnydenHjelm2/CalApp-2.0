@@ -5,7 +5,13 @@ import { EVENTS } from "../../core/store/events.js";
 import { apiRequest } from "../../services/api.js";
 import { store } from "../../core/store/store.js";
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const COLORS = [
+    [246, 164, 130],
+    [142, 196, 222],
+    [215, 95, 76],
+    [58, 147, 195],
+];
+const OPACITIES = [1, 0.75, 0.5];
 
 export class SearchList extends HTMLElement {
     constructor() {
@@ -19,6 +25,8 @@ export class SearchList extends HTMLElement {
         this.shadowRoot.appendChild(this.list);
 
         this.unsubs = [];
+
+        this._renderId = 0;
     }
 
     sub() {
@@ -52,8 +60,28 @@ export class SearchList extends HTMLElement {
     }
 
     async renderCards(data) {
-        this.list.replaceChildren();
+        if (data.length == 0 || data == null){
+            return this.notFound();
+        }
+        const renderId = ++this._renderId;
+
         if (this.context == "calendars") {
+            const cards = Promise.all(data.map(async (d) => {
+                let creatorName = "unknown";
+                try{
+                    const creatorId = await this.getCreatorId(d.id);
+                    if (creatorId) {
+                        creatorName = await this.getCreatorName(creatorId);
+                    }
+                }
+                catch (e) {
+                    console.log("Kunde inte hämta skapare för :" + d.id + err);
+                }
+            }))
+
+            if (renderId !== this._renderId) return;
+
+            this.list.replaceChildren();
             for (let d of data) {
                 
                 let creatorId = await this.getCreatorId(d.id);
@@ -91,7 +119,40 @@ export class SearchList extends HTMLElement {
         }
 
         if (this.context =="user") {
-            //Skapa användarkort.
+            this.list.replaceChildren();
+            for (let d of data) {
+
+                let circle = document.createElement("div");
+                circle.classList.add("circle");
+                
+                let a = d.name.split(" ");
+                let initials;
+                if (a.length == 1) {
+                     initials = a[0][0];
+                } else {
+                    initials = `${a[0][0]}${a[1][0]}`
+                }
+                circle.style.backgroundColor = this.getAvatarColor(initials);
+
+                let initialP = document.createElement("p");
+                initialP.textContent = initials;
+                circle.appendChild(initialP);
+
+                let name = document.createElement("h3");
+                name.textContent = d.name;
+
+                let btn = document.createElement("button-with-icon");
+                btn.setAttribute("icon-type", "chat");
+                btn.dataset.action = "open-chat";
+                btn.dataset.event = EVENTS.VIEW.CHAT;
+                btn.dataset.userId = d.id;
+
+                let card = document.createElement("div");
+                card.classList.add("user-card");
+                card.append(circle, name, btn);
+                this.list.appendChild(card);
+            }
+            
         }
 
     }
@@ -108,7 +169,6 @@ export class SearchList extends HTMLElement {
     async getCreatorId(calId) {
         const isCreatorInState = store.getState().users_calendars.find(x => x.calId == calId && x.isCreator == 1);
         if (isCreatorInState) {
-            console.log(isCreatorInState);
             return isCreatorInState.userId;
         }
         const res = await apiRequest(`Search: find creator: ${calId}`, `users_calendars?calId=${calId}`);
@@ -126,7 +186,39 @@ export class SearchList extends HTMLElement {
         return res.body.name;
     }
 
-    
+    notFound(){
+        const div = document.createElement("div");
+        div.classList.add("center");
+
+        const polygon = document.createElement("span");
+        polygon.classList.add("polygon");
+        polygon.style.mask = `url(/assets/Polygon1.svg) center / contain no-repeat`;
+
+        div.appendChild(polygon);
+        
+        const sadface = document.createElement("span");
+        sadface.classList.add("sf");
+        sadface.style.mask = `url(/assets/sadface.svg) center / contain no-repeat`;
+        
+        polygon.appendChild(sadface);
+        
+        const h2 = document.createElement("h2");
+        h2.textContent = `No ${this.context} found.`;
+        div.append(polygon, h2);
+        this.list.replaceChildren(div);
+    }
+
+    getAvatarColor(initials) {
+        let hash = 0;
+        for (const ch of initials.toUpperCase()) {
+            hash = (hash * 31 + ch.codePointAt(0)) >>> 0;
+        }
+
+        const color = COLORS[hash % COLORS.length];
+        const opacity = OPACITIES[Math.floor(hash / COLORS.length) % OPACITIES.length];
+
+        return `rgba(${color.join(",")}, ${opacity})`;
+    }
 
     errorMsg(data) {
         console.log(data);

@@ -253,7 +253,7 @@ export class SearchBar extends HTMLElement {
             if (res){
                 PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], res, true);
             } else {
-                PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], {results: "Not found"}, true);
+                PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], ([]), true);
             }
         }
     }

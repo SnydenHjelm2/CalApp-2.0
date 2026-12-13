@@ -1,4 +1,3 @@
-//Import PubSub and components needed
 import { PubSub } from "../../core/store/pubsub.js";
 import { store } from "../../core/store/store.js";
 import { EVENTS } from "../../core/store/events.js";
@@ -25,17 +24,13 @@ export class MessagesView extends HTMLElement {
             <link rel="stylesheet" href="views/MessagesView/style.css">
 
             <filter-bar filterGroup="CHAT"></filter-bar>
-            <search-bar></search-bar>
+            <search-bar context="CHAT"></search-bar>
             <convo-list></convo-list>
         `;
     }
 
     sub() {
 
-    }
-
-    pubevent(eventName, data = null) {
-        PubSub.publish(eventName, data, true);
     }
 
 }

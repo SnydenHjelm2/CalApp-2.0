@@ -229,7 +229,7 @@ export class Card extends HTMLElement {
     }
 
     publishEvent(){
-        console.log("Hej");
+        console.log("Hej", "cal", this.getAttr("calId"),"ev", this.getAttr("eventId"));
         PubSub.publish(EVENTS.POPUP.OPEN.EVENT, {calId: this.getAttr("calId"), eventId: this.getAttr("eventId")}); // ett för eventVy
     }
 

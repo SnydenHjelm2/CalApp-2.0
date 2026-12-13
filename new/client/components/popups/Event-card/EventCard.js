@@ -18,60 +18,105 @@ export class EventCard extends HTMLElement {
         this.cssPathComponent = "../../../components/popups/Event-card/EventCard.css";
     }
 
-    async checkUser() {
+     checkUser() {
 
         console.log("st", this.stateData);
         let eventId = this.getAttribute("eventid")
-        console.log("attr", eventId);
+        console.log("attr eventid", eventId);
 
-        let htmlForUser
         let eventForRender
-
-
 
         for (let event of this.stateData.users_events) {
 
             if (event.eventId == this.getAttribute("eventId")) {
                 if (event.userId == this.stateData.user.id) {
-                    console.log(event);
-                    eventForRender = event
-                    
+                    console.log("event user",event);
+                    eventForRender = event  
                 };
-
             }
         }
         if (eventForRender.isCreator) {
                         console.log(1);
-                        htmlForUser = await ((await fetch("../../../components/popups/Event-card/event-host.html")).text());
-
+                        this.render("../../../components/popups/Event-card/event-host.html")
                     } else {
                         console.log(0);
-                        htmlForUser = await ((await fetch("../../../components/popups/Event-card/event-guest.html")).text());
-
+                        this.render("../../../components/popups/Event-card/event-guest.html");
                     }
-
-
-        return htmlForUser
-
     }
 
-    async render() {
-        let userHTML = await this.checkUser()
-        let calId = this.getAttribute("calId");
+    async render(htmlForUser) {
+        console.log(htmlForUser);
+        
+        let userHTML = await ((await fetch(htmlForUser)).text());
 
         this.shadowRoot.innerHTML = `
             <link rel="stylesheet" href="${this.cssPathMain}">
             <link rel="stylesheet" href="${this.cssPathComponent}">
-            <h1 data-event="close">${calId}</h1>
+            <h1 data-event="close">${this.stateData.calendars.find((cal)=>{return (cal.id == this.getAttribute("calId"))}).name}</h1>
 
             ${userHTML}
             `;
+
+        let eventData 
+        for(let event of this.stateData.events){
+            if(event.id == this.getAttribute("eventId")){
+                eventData = event
+            }
+        }
+        console.log("event itself",eventData);
+        
+        let htmlElements = this.shadowRoot.querySelectorAll("[data-event]");
+        console.log(htmlElements);
+
+        Object.entries(eventData).forEach(([key, value]) =>{
+            for(let element of htmlElements){
+                if(element.dataset.event == key){
+                    element.textContent = value
+                }
+            }
+        })
+        for(let element of htmlElements){
+            if(element.dataset.event == "people"){
+                this.countPeople(element)}
+        }
+
 
         this.shadowRoot.addEventListener("click", (e) => {
             console.log(e.target);
             this.pub(e)
         })
 
+    }
+
+    countPeople(element){
+        console.log(element);
+        
+        let peopleNumber = 0
+        let fromCal = 0
+        for (let event of this.stateData.users_events) {
+            if (event.eventId == this.getAttribute("eventId") && event.isComing) {
+                    peopleNumber++;  
+                    console.log("userid event", event);
+
+                    for(let cal of this.stateData.users_calendars){
+                        if(event.userId == cal.userId && this.getAttribute("calId") == cal.calId){
+                            fromCal++
+                            console.log("user cal",cal);
+                            break
+                        }
+                    }
+                }
+            }
+
+        element.querySelector("h2").textContent = `${peopleNumber} is coming`;
+        element.querySelector("#event-people>div").innerHTML = `
+            <person-widget>${fromCal} from kalender</person-widget>
+            <person-widget>${peopleNumber - fromCal} quests</person-widget>
+            `
+
+        return element
+
+        
     }
 
     sub() {
@@ -109,7 +154,7 @@ export class EventCard extends HTMLElement {
         //     let type = this.getAttribute("type");
         //     if (type === "create") this.create();
         // });
-        this.render()
+        this.checkUser()
 
     }
 

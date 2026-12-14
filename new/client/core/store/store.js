@@ -40,9 +40,9 @@ class Store {
             return false;
         }
 
-        //Actions that do not update state should return early. 
-        // Don't know if there are other than "register".
-        if (responseData.action === "register") return false;
+        const noUpdate = ["register", "search"];
+        //Actions that do not update state should return early. Add them to noUpdate array
+        if (noUpdate.includes(responseData.action)) return false;
 
         //Removes keys from newState that do not exist in state
         for (let key in newState) {

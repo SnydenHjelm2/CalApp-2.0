@@ -160,7 +160,7 @@ export class EventCard extends HTMLElement {
                 PubSub.publish(EVENTS.POPUP.CLOSE.EVENT, null)
                 break
 
-            case "comming":
+            case "comming": {
                 //PubSub.publish(EVENTS.POPUP.CLOSE.EVENT, null)
                 let body = {
                     "userId": this.stateData.user.id,
@@ -171,8 +171,9 @@ export class EventCard extends HTMLElement {
                 }
                 let sendEventUpdate = await apiRequest("User_EventUpdate", "users_events", "PATCH", body)
                 break
+            }
 
-            case "intrested":
+            case "intrested": {
                 // PubSub.publish(EVENTS.POPUP.CLOSE.EVENT, null)
                 let body = {
                     "userId": this.stateData.user.id,
@@ -182,6 +183,11 @@ export class EventCard extends HTMLElement {
                     "isNotComing": 0,
                 }
                 let sendEventUpdate = await apiRequest("User_EventUpdate", "users_events", "PATCH", body)
+                break
+            }
+
+            case "not-comming": {
+                //PubSub.publish(EVENTS.POPUP.CLOSE.EVENT, null)
                 let body = {
                     "userId": this.stateData.user.id,
                     "eventId": this.getAttribute("eventId"),
@@ -192,10 +198,7 @@ export class EventCard extends HTMLElement {
                 let sendEventUpdate = await apiRequest("User_EventUpdate", "users_events", "PATCH", body)
 
                 break
-
-            case "not-comming":
-                PubSub.publish(EVENTS.POPUP.CLOSE.EVENT, null)
-                break
+            }
 
 
         }

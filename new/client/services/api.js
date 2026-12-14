@@ -36,6 +36,9 @@ export const apiRequest = async (action, endpoint, method = "GET", body = null) 
         if (resp.ok) {
             PubSub.publish(EVENTS.API.RESPONSE.RECEIVED.SUCCESS, obj);
             //Only updates state if response was good. store.setState() handles the rest
+            if (action == "search"){
+                return;
+            }
             let state = {};
             state[endpoint.split("?")[0]] = obj.body;
             store.setState(state, obj);

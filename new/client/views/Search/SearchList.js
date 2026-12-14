@@ -49,7 +49,7 @@ export class SearchList extends HTMLElement {
             PubSub.subscribe(EVENTS.SEARCH.RESULT.USERS, (data) => { this.renderCards(data) }),
 
             PubSub.subscribe(EVENTS.API.REQUEST.SENT, (req) => {
-                if (req.action == "Search action in: SEARCH"){
+                if (req.action == "search"){
                     this.loadingScreen();
                 }
             }),

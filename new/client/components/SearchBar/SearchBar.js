@@ -19,7 +19,6 @@ export class SearchBar extends HTMLElement {
     constructor() {
         super();
         this.attachShadow({ mode: "open" });
-        this.sub();
         this.context;
         this.searchResult;
         this.input = document.createElement("input");
@@ -79,6 +78,7 @@ export class SearchBar extends HTMLElement {
     }
 
     sub() {
+        this.filter = "default";
         const filters = EVENTS.FILTER[this.context];
         const map = FILTER_RESOURCES[this.context];
         if (!filters || !map) return;
@@ -87,7 +87,7 @@ export class SearchBar extends HTMLElement {
             this.unsubs.push(
                 PubSub.subscribe(eventName, () => {
                     this.setResources(map[key] ?? map.default);
-                    this.filter = eventName.split("::")[2];
+                    this.filter = key.toLowerCase();
                 })
                 )
         }
@@ -108,7 +108,7 @@ export class SearchBar extends HTMLElement {
                 
     connectedCallback() {
         this.context = this.getAttribute("context");
-        this.searchAction = `Search action in: ${this.context}`;
+        this.searchAction = `search`;
         this.sub();
         this.render();
     }
@@ -164,7 +164,6 @@ export class SearchBar extends HTMLElement {
                 for (const x of resource) {
                     x.isPublic == 1 ? publicCals.push(x) : privateCals.push(x);
                 }
-
                 switch (this.filter) {
                     case "public": 
                         let filteredPublic = publicCals.filter(x => x.toLowerCase().includes(this.q));
@@ -187,16 +186,16 @@ export class SearchBar extends HTMLElement {
                 let filteredUsers = users.filter(x => x.name.toLowerCase().includes(this.q));
                 switch (this.filter) {
                     case "all":
-                        PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], [...filteredCals, ...filteredUsers]);
+                        PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], [...filteredCals, ...filteredUsers], true);
                         break;
                     case "dm":
-                        PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], filteredUsers);
+                        PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], {filteredUsers}, true);
                         break;
                     case "cal": 
-                        PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], filteredCals);
+                        PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], filteredCals, true);
                         break;
                     default:
-                        PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], [...filteredCals, ...filteredUsers]);
+                        PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], [...filteredCals, ...filteredUsers], true);
                         break;
                 }   
             } else if (this.context == "PEOPLE") {
@@ -245,6 +244,7 @@ export class SearchBar extends HTMLElement {
                 PubSub.publish(EVENTS.SEARCH.RESULT.USERS, users.filter(x => x.name.toLowerCase().includes(this.q) || x.email.includes(this.q)));
             }
         }
+        console.log(store.getState());
     }
 
     handleApiSearch(results){
@@ -253,7 +253,7 @@ export class SearchBar extends HTMLElement {
             if (res){
                 PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], res, true);
             } else {
-                PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], ([]), true);
+                PubSub.publish(EVENTS.SEARCH.RESULT[this.resources[0].toUpperCase()], null, true);
             }
         }
     }

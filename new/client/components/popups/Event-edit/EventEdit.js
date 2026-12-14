@@ -19,7 +19,7 @@ export class EventEdit extends HTMLElement {
     }
 
     async render() {
-        const html = await ((await fetch("../../../components/popups/Event-edit/draft.html")).text());
+        const html = await ((await fetch("../../../components/popups/Event-edit/event-edit.html")).text());
 
         this.shadowRoot.innerHTML = `
             <link rel="stylesheet" href="${this.cssPathMain}">
